@@ -384,6 +384,14 @@ function initEvents() {
     const progressEl = document.getElementById('load-progress');
     const barEl      = document.getElementById('load-progress-bar');
     const labelEl    = document.getElementById('load-progress-label');
+    const errorEl    = document.getElementById('load-error');
+    const errorMsgEl = document.getElementById('load-error-message');
+    const hideLoadError = () => { if (errorEl) errorEl.style.display = 'none'; };
+    const showLoadError = (msg) => {
+      if (!errorEl) return;
+      if (errorMsgEl) errorMsgEl.textContent = msg || '';
+      errorEl.style.display = '';
+    };
     const showProgress = (desc, n, total) => {
       if (!progressEl) return;
       progressEl.style.display = '';
@@ -397,6 +405,7 @@ function initEvents() {
 
     setStatus('Loading dataset...');
     hideProgress();
+    hideLoadError();
 
     // Open SSE stream before the POST so no events are missed.
     let sseResolve;
@@ -427,7 +436,8 @@ function initEvents() {
     } catch (err) {
       await sseDone;
       hideProgress();
-      setStatus(String(err), true);
+      setStatus('Failed to load dataset — see the dialog for details.', true);
+      showLoadError(String(err));
     }
   });
 

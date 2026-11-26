@@ -179,6 +179,12 @@
               <div id="load-progress-bar" class="progress-bar" role="progressbar" style="width:0%;"></div>
             </div>
           </div>
+          <div id="load-error" class="alert alert-danger mt-3" style="display:none;" role="alert">
+            <strong>Failed to read the folder.</strong>
+            <p class="mb-1" id="load-error-message"></p>
+            <hr class="my-2" />
+            <p class="mb-0 small">The <strong>auto</strong> format detection can sometimes fail to recognise the folder structure. Try selecting a specific format from the <em>Format</em> drop-down above and load again.</p>
+          </div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
