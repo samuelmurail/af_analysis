@@ -290,6 +290,21 @@ If you use the code of this package, please cite:
 }
 ```
 
+- Murail S. pdb_cpp: a C ++ library with Python bindings for fast parsing, interface analysis and docking evaluation of macromolecular complexes. <br>
+  Bioinformatics (20246) doi: [10.1093/bioinformatics/btag872](https://doi.org/10.1093/bioinformatics/btag872)
+
+```bibtex
+@Article{murail_pdb_cpp_2024,
+	title = {pdb_cpp: a {C} ++ library with {Python} bindings for fast parsing, interface analysis and docking evaluation of macromolecular complexes},
+	shorttitle = {pdb_cpp},
+	url = {https://doi.org/10.1093/bioinformatics/btag872},
+	doi = {10.1093/bioinformatics/btag872},
+	language = {en},
+	journal = {Bioinformatics},
+	author = {Murail, Samuel},
+}
+```
+
 ## License
 
 This project is licensed under the GNU General Public License version 2 - see the `LICENSE` file for details.
