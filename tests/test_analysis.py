@@ -1160,3 +1160,14 @@ def test_get_pae_formats(tmp_path):
     for name in ["pae.npy", "pae.npz", "pae.json", "pae_list.json"]:
         assert np.allclose(analysis.get_pae(str(tmp_path / name)), pae), name
     assert analysis.get_pae(None) is None
+
+
+@pytest.mark.parametrize("last", [[[5.0, 6.0], [7.0, 8.0]], None])
+def test_set_matrix_column_twice(last):
+    """Matrix columns can be recomputed, including with missing matrices."""
+    df = pd.DataFrame({"query": ["a", "b"]}, index=[3, 7])
+    matrices = [[[1.0, 2.0], [3.0, 4.0]], last]
+
+    for _ in range(2):
+        analysis._set_matrix_column(df, "matrix", matrices)
+        assert df["matrix"].tolist() == matrices

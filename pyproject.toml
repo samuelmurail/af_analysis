@@ -62,3 +62,10 @@ dependencies = {file = ["requirements.txt"]}
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+filterwarnings = [
+    # Harmless MDAnalysis messages: predicted models have no time step,
+    # unit cell or formal charges.
+    "ignore:Reader has no dt information:UserWarning",
+    "ignore:Unit cell dimensions not found:UserWarning",
+    "ignore:Found no information for attr:UserWarning",
+]

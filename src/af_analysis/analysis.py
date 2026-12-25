@@ -58,6 +58,16 @@ __email__ = "samuel.murail@u-paris.fr"
 __status__ = "Beta"
 
 
+def _set_matrix_column(df, column, matrices):
+    """Store one matrix (or None) per row in a dataframe column.
+
+    `df.loc[:, column] = matrices` is not used because pandas may interpret
+    the nested lists as a 2D block of values, which fails when the column
+    already exists (pandas >= 3.1) or when some matrices are None.
+    """
+    df[column] = pd.Series(matrices, index=df.index, dtype=object)
+
+
 def get_pae(data_file):
     """Get the PAE matrix from a json/npz file.
 
@@ -714,7 +724,7 @@ def LIS_matrix(data, pae_cutoff=12.0):
         LIS_matrix_list.append(LIS_matrix)
 
     assert len(LIS_matrix_list) == len(data.df["query"])
-    data.df.loc[:, "LIS"] = LIS_matrix_list
+    _set_matrix_column(data.df, "LIS", LIS_matrix_list)
 
 
 def cLIS_matrix(data, pae_cutoff=12.0, dist_cutoff=8.0):
@@ -768,7 +778,7 @@ def cLIS_matrix(data, pae_cutoff=12.0, dist_cutoff=8.0):
 
     assert len(LIA_matrix_list) == len(data.df["query"])
 
-    data.df.loc[:, "cLIS"] = LIA_matrix_list
+    _set_matrix_column(data.df, "cLIS", LIA_matrix_list)
 
 
 def compute_cLIS_matrix(
@@ -1315,7 +1325,7 @@ def ipTM_d0(data):
     for col in iptm_d0_df.columns:
         data.df.loc[:, col] = iptm_d0_df.loc[:, col].to_numpy()
 
-    data.df.loc[:, "ipTM_d0_matrix"] = iptm_d0_matrix_list
+    _set_matrix_column(data.df, "ipTM_d0_matrix", iptm_d0_matrix_list)
 
 
 def compute_iptm_d0_values(pae_array, chain_ids, chain_length, chain_type):
@@ -1472,7 +1482,7 @@ def ipSAE(data, pae_cutoff=10.0):
     for col in ipSAE_df.columns:
         data.df.loc[:, col] = ipSAE_df.loc[:, col].to_numpy()
 
-    data.df.loc[:, "ipSAE_matrix"] = ipSAE_matrix_list
+    _set_matrix_column(data.df, "ipSAE_matrix", ipSAE_matrix_list)
 
 
 def compute_ipSAE_matrix(pae_array, pae_cutoff, chain_ids, chain_length, chain_type):
@@ -1684,9 +1694,10 @@ def compute_iptm_d0_interface_values(
         if np.isnan(matrix).all():
             return 0.0
 
-        matrix_res = np.zeros(matrix.shape[0])
+        # Rows without any valid value stay NaN and are ignored by nanargmax
+        matrix_res = np.full(matrix.shape[0], np.nan)
 
-        for i in range(matrix.shape[0]):
+        for i in np.flatnonzero(~np.isnan(matrix).all(axis=1)):
             matrix_res[i] = np.nanmean(matrix[i, :])
 
         max_index = np.nanargmax(matrix_res)

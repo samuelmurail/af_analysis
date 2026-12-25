@@ -9,6 +9,7 @@ from MDAnalysis.analysis import align, diffusionmap, pca
 from MDAnalysis.coordinates.memory import MemoryReader
 import pandas as pd
 import pdb_cpp
+import inspect
 import logging
 import os
 import shutil
@@ -33,6 +34,21 @@ The module contains functions to cluster AlphaFold models.
 
 # Logging
 logger = logging.getLogger(__name__)
+
+
+def _precomputed_mds(n_components=2):
+    """Return an MDS estimator taking a precomputed distance matrix.
+
+    Recent scikit-learn versions renamed `dissimilarity` to `metric` and added
+    the `init` parameter. Values are set explicitly to keep the same behaviour
+    (4 random initialisations) whatever the version.
+    """
+    kwargs = {"n_components": n_components, "n_init": 4}
+    if "metric_mds" in inspect.signature(sklearn.manifold.MDS).parameters:
+        kwargs.update(metric="precomputed", init="random")
+    else:
+        kwargs["dissimilarity"] = "precomputed"
+    return sklearn.manifold.MDS(**kwargs)
 
 
 def read_numerous_pdb(pdb_files, batch_size=1000):
@@ -314,7 +330,7 @@ def hierarchical(
 
         # Add Multidimensional scaling coordinates from the distance matrix
         if MDS_coors:
-            mds = sklearn.manifold.MDS(dissimilarity="precomputed", n_components=2)
+            mds = _precomputed_mds(n_components=2)
             coordinates = mds.fit_transform(dist_matrix)
             MDS_1 += coordinates.T[0].tolist()
             MDS_2 += coordinates.T[1].tolist()
