@@ -46,7 +46,7 @@ let _currentOptions = {};
 
 export const state = {
   selectedModel: 0,
-  selectedRows: new Set(),  // rows highlighted in superpose mode
+  selectedRows: new Set(),  // rows overlaid in superpose mode; the first one is the reference
   hoveredRow: null,          // row index hovered in Mol* superpose view
   selectedResidues: [],
   paeSelection: null,   // { xResidues, yResidues } | null
@@ -384,7 +384,9 @@ export function renderTable(columns, rows, onRowClick, options = {}) {
         : `<td${styleAttr}>${_fmtCell(row[dc])}</td>`;
     }).join("");
     tr.appendChild(dataCells.content);
-    tr.addEventListener("click", () => onRowClick(Number(row.row), columns, rows));
+    // Shift+click extends the model selection, not the text selection.
+    tr.addEventListener("mousedown", (e) => { if (e.shiftKey) e.preventDefault(); });
+    tr.addEventListener("click", (e) => onRowClick(rowNum, e, filtered.map(r => Number(r.row))));
     body.appendChild(tr);
   });
 

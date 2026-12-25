@@ -1,11 +1,12 @@
 import { api, setStatus } from './api.js';
 import { state, renderTable, renderSelectedResidues } from './table.js';
 import { renderPlot, renderPaePlot, renderLisPlot, highlightPlotResidues, clearPlotSelection, reapplyPaePlotOverlay, getPlotZoom } from './plot.js';
-import { loadStructure, highlightResidues, hoverResidues, unhoverResidues, applyPaeColors, clearPaeColors, clearMolstarSelection, subscribeToMolstarHover, subscribeToSuperposeHover, loadSuperpose, setClusterColor, getSuperposeState } from './molstar.js';
+import { loadStructure, highlightResidues, hoverResidues, unhoverResidues, applyPaeColors, clearPaeColors, clearMolstarSelection, subscribeToMolstarHover, subscribeToSuperposeHover, loadSuperpose, setClusterColor, getSuperposeState, loadAligned, setActiveModel, highlightInModels } from './molstar.js';
 import { initResizableLayout } from './resize.js';
 
 // Track the last rendered plot type so we only restore zoom when staying on the same type.
 let _lastPlotType = null;
+let _lastPlotLength = null;
 
 // Look up the CLUSTER_PALETTE hex integer for a given row index.
 // Returns null if clustering data is not available or the row has no cluster.
@@ -34,6 +35,137 @@ const _SUPERPOSE_PALETTE_INT = [
   0x19d3f3, 0xff6692, 0xb6e880, 0xff97ff, 0xfecb52,
 ];
 
+// ── Overlay of the models selected in the table ─────────────────────────────
+
+// More models would be unreadable, and slow to load in the browser.
+const MAX_OVERLAY = 20;
+// Settings of the overlay currently displayed in Mol*, to avoid useless reloads.
+let _overlayKey = null;
+let _schemeBeforeOverlay = null;
+let _anchorRow = 0;  // start of a Shift+click range
+
+function _isOverlay() { return state.selectedRows.size > 1; }
+
+function _queryOfRow(row) {
+  return _tableRows.find(r => Number(r.row) === row)?.query;
+}
+
+// Update the row selection after a click in the table.
+// Ctrl/Cmd toggles a row, Shift selects a range in the displayed order.
+function _selectRow(row, event, displayedRows) {
+  const toggle = event?.ctrlKey || event?.metaKey;
+  if (!toggle && !event?.shiftKey) {
+    state.selectedRows = new Set();
+    state.selectedModel = _anchorRow = row;
+    return;
+  }
+
+  let rows = state.selectedRows.size ? [...state.selectedRows] : [state.selectedModel];
+  if (toggle) {
+    rows = rows.includes(row) ? rows.filter(r => r !== row) : [...rows, row];
+    _anchorRow = row;
+  } else {
+    const from = Math.max(displayedRows.indexOf(_anchorRow), 0);
+    const to = displayedRows.indexOf(row);
+    rows = displayedRows.slice(Math.min(from, to), Math.max(from, to) + 1);
+    if (to < from) rows.reverse();  // the anchor stays the reference
+  }
+  if (!rows.length) return;  // keep at least one model
+  if (rows.length > MAX_OVERLAY) {
+    setStatus(`Only ${MAX_OVERLAY} models can be overlaid: ${rows.length - MAX_OVERLAY} ignored.`, true);
+    rows = rows.slice(0, MAX_OVERLAY);
+  }
+  state.selectedModel = rows.includes(row) ? row : rows[rows.length - 1];
+  state.selectedRows = rows.length > 1 ? new Set(rows) : new Set();
+}
+
+// Colour (hex int) of each overlaid model, shared by Mol*, the plot and the legend.
+function _overlayColors(rows) {
+  const byCluster = document.getElementById('color-scheme')?.value === 'cluster';
+  const clusterColors = byCluster ? _frameColorsForRows(rows) : null;
+  return new Map(rows.map((r, i) => [
+    r, clusterColors?.[i] ?? _SUPERPOSE_PALETTE_INT[i % _SUPERPOSE_PALETTE_INT.length],
+  ]));
+}
+
+function _cssColor(hexInt) { return `#${hexInt.toString(16).padStart(6, '0')}`; }
+
+// Show or hide the controls that only make sense for overlaid models.
+function _setOverlayControls(visible) {
+  const scheme = document.getElementById('color-scheme');
+  const option = document.getElementById('opt-color-model');
+  const wasVisible = !option.disabled;
+  option.hidden = option.disabled = !visible;
+  document.getElementById('align-control').style.display = visible ? '' : 'none';
+  if (!visible) {
+    document.getElementById('superpose-legend').style.display = 'none';
+    _overlayKey = null;
+    if (scheme.value === 'model') scheme.value = _schemeBeforeOverlay || 'af-plddt';
+  } else if (!wasVisible && scheme.value !== 'cluster') {
+    _schemeBeforeOverlay = scheme.value;
+    scheme.value = 'model';
+  }
+}
+
+function _renderOverlayLegend(models, colors) {
+  const legend = document.getElementById('superpose-legend');
+  const uniform = ['model', 'cluster'].includes(document.getElementById('color-scheme').value);
+  const aligned = document.getElementById('align-chain').value !== 'none';
+  legend.replaceChildren(...models.map((m) => {
+    const item = document.createElement('span');
+    if (uniform) {
+      const swatch = document.createElement('span');
+      swatch.className = 'swatch';
+      swatch.style.background = _cssColor(colors.get(m.row));
+      item.append(swatch);
+    }
+    let text = `M${m.row}`;
+    if (m.error) text += ' (not loaded)';
+    else if (m.reference) text += aligned ? ' (reference)' : '';
+    else if (m.aligned) text += ` ${m.rmsd.toFixed(2)} Å`;
+    else if (aligned) text += ' (not aligned)';
+    item.append(text);
+    item.title = m.error || `${_queryOfRow(m.row) ?? ''}`
+      + (m.aligned ? ` — RMSD to the reference on ${m.n_aligned} residues (CA / C4')` : '');
+    return item;
+  }));
+  legend.style.display = '';
+}
+
+function _updateAlignChains(chains) {
+  const select = document.getElementById('align-chain');
+  const current = select.value;
+  const wanted = chains.length > 1 ? chains.map(c => `chain:${c}`) : [];
+  for (const opt of [...select.options]) {
+    if (opt.value.startsWith('chain:')) opt.remove();
+  }
+  for (const value of wanted) {
+    select.add(new Option(`Chain ${value.slice(6)}`, value), select.options.length - 1);
+  }
+  select.value = [...select.options].some(o => o.value === current) ? current : 'all';
+}
+
+// Are these models already displayed, superposed by the clustering?
+function _isClusterSuperpose(rows) {
+  const sp = getSuperposeState();
+  return !!sp && !sp.aligned && String(sp.rows) === String(rows);
+}
+
+async function _loadOverlay(rows, plddtByRow) {
+  if (_isClusterSuperpose(rows)) return;
+  const colors = _overlayColors(rows);
+  const align = document.getElementById('align-chain').value;
+  const key = JSON.stringify([rows, align, document.getElementById('color-scheme').value]);
+  if (key === _overlayKey) return;
+
+  _overlayKey = null;
+  const payload = await loadAligned(rows, { chainInfo: plddtByRow, colors, align });
+  _overlayKey = key;
+  _updateAlignChains(payload.chains);
+  _renderOverlayLegend(payload.models, colors);
+  _attachSuperposeHover();
+}
+
 // Prepare molstar cluster coloring for the given row before loadStructure.
 function _applyClusterColorForRow(rowIdx) {
   if (document.getElementById('color-scheme')?.value !== 'cluster') return;
@@ -53,6 +185,7 @@ function getClusterView() {
 function enableToolbarButtons() {
   document.getElementById('toolbar-compute-btn')?.removeAttribute('disabled');
   document.getElementById('toolbar-cluster-btn')?.removeAttribute('disabled');
+  document.getElementById('toolbar-plots-btn')?.removeAttribute('disabled');
 }
 
 function _hideDialog(id) {
@@ -163,13 +296,12 @@ function renderCurrentTable(columns, rows) {
   _tableColumns = columns;
   _tableRows = rows;
   const cellStyleFn = _makeClusterCellStyleFn();
-  renderTable(columns, rows, async (selectedRow) => {
-    state.selectedModel = Number(selectedRow);
-    state.selectedRows = new Set();  // clear superpose highlight on single-model click
+  renderTable(columns, rows, async (selectedRow, event, displayedRows) => {
+    _selectRow(selectedRow, event, displayedRows);
     state.hoveredRow = null;
     // Switch away from cluster coloring when viewing a single model.
     const schemeEl = document.getElementById('color-scheme');
-    if (schemeEl?.value === 'cluster') schemeEl.value = 'chain-id';
+    if (schemeEl?.value === 'cluster' && !_isOverlay()) schemeEl.value = 'chain-id';
     renderCurrentTable(columns, rows);
     await refreshModelPanels();
   }, { cellStyleFn });
@@ -184,35 +316,77 @@ function _waitSse(sseDone, es, ms = 3000) {
   ]);
 }
 
-async function refreshModelPanels() {
+// Selections can change faster than the structures are loaded. Refreshes never
+// run concurrently (Mol* would mix the models), and only the last one matters.
+let _refreshPromise = null;
+let _refreshQueued = false;
+
+function refreshModelPanels() {
+  _refreshQueued = true;
+  _refreshPromise ??= (async () => {
+    try {
+      while (_refreshQueued) {
+        _refreshQueued = false;
+        try {
+          await _refreshModelPanels();
+        } catch (e) {
+          if (!_refreshQueued) throw e;
+        }
+      }
+    } finally {
+      _refreshPromise = null;
+    }
+  })();
+  return _refreshPromise;
+}
+
+async function _fetchPlddt(row) {
+  try {
+    return await api(`/api/plddt?index=${row}`);
+  } catch (e) {
+    return { residues: [], plddt: [], chain_boundaries: [], unavailable: String(e?.message || e) };
+  }
+}
+
+async function _refreshModelPanels() {
   const plotType = document.getElementById('plot-type')?.value || 'plddt';
 
   // Capture zoom before re-rendering, but only restore it when staying on the same plot type.
-  const savedZoom = (plotType === _lastPlotType) ? getPlotZoom() : null;
+  let savedZoom = (plotType === _lastPlotType) ? getPlotZoom() : null;
   _lastPlotType = plotType;
+
+  const selectedModel = state.selectedModel;
+  const overlay = _isOverlay();
+  const rows = overlay ? [...state.selectedRows] : [selectedModel];
+  // Set the controls first: they define the colours of the models.
+  _setOverlayControls(overlay && !_isClusterSuperpose(rows));
 
   // A pLDDT failure (e.g. missing data file) must not block the structure
   // viewer or the other panels; only the pLDDT plot is affected.
-  let plddtPayload = null;
-  let plddtError = null;
-  try {
-    plddtPayload = await api(`/api/plddt?index=${state.selectedModel}`);
-  } catch (e) {
-    plddtError = e;
-  }
-  state.chainIds = plddtPayload?.chain_ids || [];
-  state.chainLengths = plddtPayload?.chain_lengths || [];
-  state.chainTypes = plddtPayload?.chain_types || [];
-  if (!plddtPayload) {
-    plddtPayload = {
-      residues: [], plddt: [], chain_boundaries: [],
-      unavailable: String(plddtError?.message || plddtError),
-    };
-  }
+  const plotRows = rows.slice(0, MAX_OVERLAY);
+  if (!plotRows.includes(selectedModel)) plotRows.push(selectedModel);
+  const plddtByRow = new Map(
+    await Promise.all(plotRows.map(async r => [r, await _fetchPlddt(r)]))
+  );
+  const plddtPayload = plddtByRow.get(selectedModel);
+  state.chainIds = plddtPayload.chain_ids || [];
+  state.chainLengths = plddtPayload.chain_lengths || [];
+  state.chainTypes = plddtPayload.chain_types || [];
+
+  const colors = overlay ? _overlayColors(rows) : null;
+  const plddtModels = !overlay
+    ? [{ payload: plddtPayload }]
+    : rows.slice(0, MAX_OVERLAY).map(r => ({
+      row: r, label: `M${r}`, color: _cssColor(colors.get(r)), payload: plddtByRow.get(r),
+    }));
+  // The zoom is meaningless on models of another length.
+  const nResidues = Math.max(...plddtModels.map(m => m.payload.residues.length));
+  if (nResidues !== _lastPlotLength) savedZoom = null;
+  _lastPlotLength = nResidues;
 
   if (plotType === 'pae') {
     try {
-      const paePayload = await api(`/api/pae?index=${state.selectedModel}`);
+      const paePayload = await api(`/api/pae?index=${selectedModel}`);
       renderPaePlot(paePayload, makePaeHandlers(), savedZoom);
       if (state.paeSelection) {
         const { xResidues, yResidues } = state.paeSelection;
@@ -221,32 +395,34 @@ async function refreshModelPanels() {
         if (el) el.textContent = `Scored: [${xResidues.join(", ")}] | Aligned: [${yResidues.join(", ")}]`;
       }
     } catch (e) {
-      renderPlot(plddtPayload, makePlddtHandlers(), savedZoom);
-      document.getElementById('plot-type').value = 'plddt';
+      renderPlot(plddtModels, makePlddtHandlers());
+      document.getElementById('plot-type').value = _lastPlotType = 'plddt';
     }
   } else if (['lis', 'lia', 'iptm_d0_matrix', 'ipsae_matrix'].includes(plotType)) {
     const LIS_API = { lis: 'lis', lia: 'lia', iptm_d0_matrix: 'iptm_d0', ipsae_matrix: 'ipsae' };
     try {
-      const payload = await api(`/api/${LIS_API[plotType]}?index=${state.selectedModel}`);
+      const payload = await api(`/api/${LIS_API[plotType]}?index=${selectedModel}`);
       renderLisPlot(payload, makeLisHandlers());
     } catch (e) {
-      renderPlot(plddtPayload, makePlddtHandlers());
+      renderPlot(plddtModels, makePlddtHandlers());
       document.getElementById('plot-type').value = 'plddt';
     }
   } else if (plotType !== 'mds' && plotType !== 'dendrogram') {
-    renderPlot(plddtPayload, makePlddtHandlers(), savedZoom);
+    renderPlot(plddtModels, makePlddtHandlers(), savedZoom);
   }
 
   if (plotType !== 'mds' && plotType !== 'dendrogram') renderSelectedResidues();
-  _applyClusterColorForRow(state.selectedModel);
+  _applyClusterColorForRow(selectedModel);
   const molSpinner = document.getElementById('molstar-spinner');
   if (molSpinner) molSpinner.style.display = '';
   try {
-    await loadStructure(state.selectedModel);
+    if (overlay) await _loadOverlay(rows, plddtByRow);
+    else await loadStructure(selectedModel);
   } finally {
     if (molSpinner) molSpinner.style.display = 'none';
   }
   if (plotType === 'pae' && state.paeSelection) {
+    setActiveModel(selectedModel);
     await applyPaeColors(state.paeSelection.xResidues, state.paeSelection.yResidues);
   }
   _renderClusterPlot();
@@ -261,6 +437,7 @@ function makePaeHandlers() {
       state.paeSelection = { xResidues: [residue], yResidues: [] };
       const el = document.getElementById("selected-residues");
       if (el) el.textContent = `Scored: [${residue}] | Aligned: []`;
+      setActiveModel(state.selectedModel);
       applyPaeColors([residue], []);
     },
     onPaeSelect: ({ xResidues, yResidues }) => {
@@ -268,6 +445,7 @@ function makePaeHandlers() {
         ? { xResidues, yResidues } : null;
       const el = document.getElementById("selected-residues");
       if (el) el.textContent = `Scored: [${xResidues.join(", ")}] | Aligned: [${yResidues.join(", ")}]`;
+      setActiveModel(state.selectedModel);
       if (xResidues.length > 0 || yResidues.length > 0) {
         applyPaeColors(xResidues, yResidues);
       }
@@ -277,6 +455,7 @@ function makePaeHandlers() {
       clearPaeColors();
     },
     onHover: ({ xResidue, yResidue }) => {
+      setActiveModel(state.selectedModel);
       const residues = [...new Set([xResidue, yResidue].filter(Number.isInteger))];
       hoverResidues(residues);
     },
@@ -287,6 +466,7 @@ function makePaeHandlers() {
 }
 
 function _chainIdsToResidues(chainIds) {
+  setActiveModel(state.selectedModel);
   const ids = state.chainIds || [];
   const lengths = state.chainLengths || [];
   const starts = [];
@@ -324,18 +504,30 @@ function makeLisHandlers() {
 
 function makePlddtHandlers() {
   return {
-    onClick: (residue) => {
-      state.selectedResidues = [residue];
-      renderSelectedResidues();
-      applyPaeColors([residue], []);
-    },
-    onSelect: (residues) => {
+    onClick: (byRow) => {
+      const [[row, residues]] = byRow;
       state.selectedResidues = residues;
       renderSelectedResidues();
-      if (residues.length > 0) applyPaeColors(residues, []);
+      if (_isOverlay()) {
+        // Show the same residue in all the models of the same query.
+        const query = _queryOfRow(row);
+        const rows = [...state.selectedRows].filter(r => _queryOfRow(r) === query);
+        highlightInModels(new Map(rows.map(r => [r, residues])));
+      } else {
+        applyPaeColors(residues, []);
+      }
+    },
+    onSelect: (byRow) => {
+      const residues = [...new Set([...byRow.values()].flat())].sort((a, b) => a - b);
+      state.selectedResidues = residues;
+      renderSelectedResidues();
+      if (_isOverlay()) highlightInModels(byRow);
+      else if (residues.length > 0) applyPaeColors(residues, []);
       else clearPaeColors();
     },
-    onHover: (residues) => {
+    onHover: (byRow) => {
+      const [[row, residues]] = byRow;
+      setActiveModel(row);
       hoverResidues(residues);
     },
     onUnhover: () => {
@@ -368,13 +560,45 @@ async function refreshTableAndPanels() {
   try {
     const table = await api('/api/table');
     state.tableRows = table.rows;
-    state.selectedModel = 0;
+    state.selectedModel = _anchorRow = 0;
+    state.selectedRows = new Set();
     _updateLisOption(!!table.has_lis, !!table.has_lia, !!table.has_iptm_d0_matrix, !!table.has_ipsae_matrix);
     renderCurrentTable(table.columns, table.rows);
   } finally {
     if (tableSpinner) tableSpinner.style.display = 'none';
   }
   await refreshModelPanels();
+}
+
+// Save the plots of all models as PNG files, on the server side.
+async function _generateAllGraphs(event) {
+  const btn = event.currentTarget;
+  btn.disabled = true;
+  setStatus('Generating graphs…');
+  // Open SSE stream before the POST so no events are missed.
+  let sseResolve;
+  const sseDone = new Promise(r => { sseResolve = r; });
+  const es = new EventSource('/api/progress/stream');
+  es.onmessage = (ev) => {
+    const d = JSON.parse(ev.data);
+    if (d.desc === '__end__') { es.close(); sseResolve(); }
+    else setStatus(`${d.desc}: ${d.n} / ${d.total} models`);
+  };
+  es.onerror = () => { es.close(); sseResolve(); };
+  try {
+    const res = await api('/api/export_plots', { method: 'POST' });
+    await _waitSse(sseDone, es);
+    const counts = Object.entries(res.counts).filter(([, n]) => n > 0)
+      .map(([name, n]) => `${n} ${name}`).join(', ');
+    if (res.errors.length) console.warn('[export_plots]', res.errors);
+    const failed = res.errors.length ? ` — ${res.errors.length} failed (see the browser console)` : '';
+    setStatus(`Graphs saved in ${res.directory}: ${counts || 'none available'}${failed}`, res.errors.length > 0);
+  } catch (err) {
+    es.close();
+    setStatus(String(err), true);
+  } finally {
+    btn.disabled = false;
+  }
 }
 
 function initEvents() {
@@ -506,7 +730,9 @@ function initEvents() {
   document.getElementById('color-scheme')?.addEventListener('change', async () => {
     const sp = getSuperposeState();
     const molSpinner = document.getElementById('molstar-spinner');
-    if (sp) {
+    if (sp?.aligned) {
+      await refreshModelPanels();
+    } else if (sp) {
       if (molSpinner) molSpinner.style.display = '';
       try {
         await loadSuperpose(sp.rows, sp.query, sp.frameColors);
@@ -524,6 +750,10 @@ function initEvents() {
       }
     }
   });
+
+  document.getElementById('align-chain')?.addEventListener('change', () => refreshModelPanels());
+
+  document.getElementById('toolbar-plots-btn')?.addEventListener('click', _generateAllGraphs);
 
   document.getElementById('export-csv-btn')?.addEventListener('click', () => {
     const a = document.createElement('a');
@@ -635,6 +865,8 @@ function initEvents() {
     };
     const hideProgress = () => { if (progressEl) progressEl.style.display = 'none'; };
 
+    const errorEl = document.getElementById('cluster-error');
+    if (errorEl) errorEl.style.display = 'none';
     if (statusEl) { statusEl.textContent = 'Clustering…'; statusEl.style.color = '#2d3a57'; }
     hideProgress();
 
@@ -670,12 +902,12 @@ function initEvents() {
     } catch (err) {
       await _waitSse(sseDone, es);
       hideProgress();
-      _hideDialog('cluster-dialog');
-      if (statusEl) {
-        statusEl.style.color = '#a11927';
-        statusEl.title = err.details || '';
-        statusEl.textContent = String(err);
-      }
+      if (statusEl) statusEl.textContent = '';
+      // The dialog stays open, so that the selections can be corrected.
+      document.getElementById('cluster-error-message').textContent = err.message;
+      // 400: invalid or empty atom selection.
+      document.getElementById('cluster-error-hint').style.display = err.status === 400 ? '' : 'none';
+      errorEl.style.display = '';
     }
   });
 }
@@ -821,6 +1053,7 @@ function _renderMdsPlot(plotDiv, q) {
       const schemeEl = document.getElementById('color-scheme');
       if (schemeEl) schemeEl.value = 'cluster';
       state.selectedRows = new Set(rows);
+      _setOverlayControls(false);
       renderCurrentTable(_tableColumns, _tableRows);
       await loadSuperpose(rows, queryVal, _frameColorsForRows(rows));
       _attachSuperposeHover();
@@ -1005,6 +1238,7 @@ function _renderDendrogram(plotDiv, q) {
       const schemeEl = document.getElementById('color-scheme');
       if (schemeEl) schemeEl.value = 'cluster';
       state.selectedRows = new Set(leaves);
+      _setOverlayControls(false);
       renderCurrentTable(_tableColumns, _tableRows);
       await loadSuperpose(leaves, queryVal, _frameColorsForRows(leaves));
       _attachSuperposeHover();
@@ -1024,6 +1258,7 @@ function _renderDendrogram(plotDiv, q) {
       const schemeEl = document.getElementById('color-scheme');
       if (schemeEl) schemeEl.value = 'cluster';
       state.selectedRows = new Set(rows);
+      _setOverlayControls(false);
       renderCurrentTable(_tableColumns, _tableRows);
       await loadSuperpose(rows, queryVal, _frameColorsForRows(rows));
       _attachSuperposeHover();
@@ -1152,11 +1387,31 @@ function initTableLayoutToggle() {
   });
 }
 
+// Tooltips explaining the atom selections of the clustering dialog.
+function initSelectionHelp() {
+  if (typeof bootstrap === 'undefined') return;
+  const purpose = {
+    align: 'Atoms used to superpose the models.',
+    distance: 'Atoms used to compute the RMSD between the superposed models. '
+      + 'For example, align on the receptor and measure the distance on the peptide.',
+  };
+  const syntax = document.getElementById('selection-help-content').innerHTML;
+  for (const btn of document.querySelectorAll('[data-selection-help]')) {
+    new bootstrap.Tooltip(btn, {
+      title: `<p class="mb-1"><strong>${purpose[btn.dataset.selectionHelp]}</strong></p>${syntax}`,
+      html: true,
+      placement: 'bottom',
+      customClass: 'selection-tooltip',
+    });
+  }
+}
+
 async function main() {
   initResizableLayout();
   initTableLayoutToggle();
   initEvents();
   initBrowser();
+  initSelectionHelp();
   renderSelectedResidues();
 
   // If the server already has data loaded (e.g. --directory CLI arg), populate

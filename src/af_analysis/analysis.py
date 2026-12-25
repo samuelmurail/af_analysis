@@ -1328,6 +1328,11 @@ def ipTM_d0(data):
     _set_matrix_column(data.df, "ipTM_d0_matrix", iptm_d0_matrix_list)
 
 
+def _ptm_func(pae, d0):
+    """Convert PAE values (number or array) to pTM scores."""
+    return 1.0 / (1 + (pae / d0) ** 2.0)
+
+
 def compute_iptm_d0_values(pae_array, chain_ids, chain_length, chain_type):
     """Compute the ipTM_d0 score from the PAE matrix.
 
@@ -1347,12 +1352,6 @@ def compute_iptm_d0_values(pae_array, chain_ids, chain_length, chain_type):
     list
         ipTM_d0 score
     """
-
-    # Define the ptm and d0 functions
-    def ptm_func(x, d0):
-        return 1.0 / (1 + (x / d0) ** 2.0)
-
-    ptm_func_vec = np.vectorize(ptm_func)  # vector version
 
     # Define the d0 functions for numbers and arrays; minimum value = 1.0; from Yang and Skolnick, PROTEINS: Structure, Function, and Bioinformatics 57:702–710 (2004)
     def calc_d0(L, pair_type):
@@ -1393,7 +1392,7 @@ def compute_iptm_d0_values(pae_array, chain_ids, chain_length, chain_type):
             )
 
             d0 = calc_d0(do_chain, type)
-            iptm_d0_matrix = ptm_func_vec(
+            iptm_d0_matrix = _ptm_func(
                 pae_array[
                     chain_len_sums[i] : chain_len_sums[i + 1],
                     chain_len_sums[j] : chain_len_sums[j + 1],
@@ -1507,12 +1506,6 @@ def compute_ipSAE_matrix(pae_array, pae_cutoff, chain_ids, chain_length, chain_t
         ipSAE score matrix
     """
 
-    # Define the ptm and d0 functions
-    def ptm_func(x, d0):
-        return 1.0 / (1 + (x / d0) ** 2.0)
-
-    ptm_func_vec = np.vectorize(ptm_func)  # vector version
-
     def calc_d0_array(L, pair_type):
         # Convert L to a NumPy array if it isn't already one (enables flexibility in input types)
         L = np.array(L, dtype=float)
@@ -1568,7 +1561,7 @@ def compute_ipSAE_matrix(pae_array, pae_cutoff, chain_ids, chain_length, chain_t
             # )
 
             for k in range(chain_length[i]):
-                ptm_row_d0res = ptm_func_vec(sub_pae_array[k], d0_res[k])
+                ptm_row_d0res = _ptm_func(sub_pae_array[k], d0_res[k])
                 if valid_pairs_matrix[k].any():
                     ipsae_d0res_byres[k] = ptm_row_d0res[valid_pairs_matrix[k]].mean()
                 else:
@@ -1670,12 +1663,6 @@ def compute_iptm_d0_interface_values(
         ipTM_d0 score
     """
 
-    # Define the ptm and d0 functions
-    def ptm_func(x, d0):
-        return 1.0 / (1 + (x / d0) ** 2.0)
-
-    ptm_func_vec = np.vectorize(ptm_func)  # vector version
-
     # Define the d0 functions for numbers and arrays; minimum value = 1.0; from Yang and Skolnick, PROTEINS: Structure, Function, and Bioinformatics 57:702–710 (2004)
     def calc_d0(L, pair_type):
         L = float(L)
@@ -1727,7 +1714,7 @@ def compute_iptm_d0_interface_values(
                 )
 
                 d0 = calc_d0(do_chain, type)
-                iptm_d0_matrix = ptm_func_vec(
+                iptm_d0_matrix = _ptm_func(
                     pae_array[
                         chain_len_sums[i] : chain_len_sums[i + 1],
                         chain_len_sums[j] : chain_len_sums[j + 1],

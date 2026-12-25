@@ -1,17 +1,38 @@
-export function renderPlot(plddtPayload, handlers, savedZoom = null) {
-  const plotlyConfig = { responsive: true };
+// AlphaFold confidence intervals, with the colours of the 'af-plddt' Mol* theme.
+const PLDDT_BANDS = [
+  { y0: 0, y1: 50, color: "#FF7D45" },    // very low
+  { y0: 50, y1: 70, color: "#FFDB13" },   // low
+  { y0: 70, y1: 90, color: "#65CBF3" },   // confident
+  { y0: 90, y1: 100, color: "#0053D6" },  // very high
+];
 
-  const trace = {
-    x: plddtPayload.residues,
-    y: plddtPayload.plddt,
+// models: array of { payload, row, label, color }. `row`, `label` and `color`
+// are only needed when several models are overlaid.
+// Handlers receive the residues grouped by model row: Map(row → [residues]).
+export function renderPlot(models, handlers, savedZoom = null) {
+  const plotlyConfig = { responsive: true };
+  const overlay = models.length > 1;
+
+  const traces = models.map(({ payload, label, color }) => ({
+    x: payload.residues,
+    y: payload.plddt,
     type: "scatter",
     mode: "lines+markers",
-    marker: { size: 5 },
-    line: { width: 2 },
-    name: "pLDDT"
-  };
+    marker: { size: overlay ? 3 : 5, ...(color && { color }) },
+    line: { width: overlay ? 1.5 : 2, ...(color && { color }) },
+    name: label ?? "pLDDT"
+  }));
 
-  const shapes = (plddtPayload.chain_boundaries || []).map((x) => ({
+  // Chain limits are only meaningful if they are shared by all the models.
+  const boundaries = models[0].payload.chain_boundaries || [];
+  const sameChains = models.every(
+    ({ payload }) => String(payload.chain_boundaries || []) === String(boundaries)
+  );
+  const bands = PLDDT_BANDS.map(({ y0, y1, color }) => ({
+    type: "rect", xref: "paper", x0: 0, x1: 1, y0, y1,
+    fillcolor: color, opacity: 0.15, line: { width: 0 }, layer: "below",
+  }));
+  const chainLines = (sameChains ? boundaries : []).map((x) => ({
     type: "line",
     x0: x + 0.5,
     x1: x + 0.5,
@@ -19,6 +40,7 @@ export function renderPlot(plddtPayload, handlers, savedZoom = null) {
     y1: 100,
     line: { color: "#333", width: 1 }
   }));
+  const shapes = [...bands, ...chainLines];
 
   const layout = {
     margin: { l: 40, r: 10, t: 38, b: 40 },
@@ -26,12 +48,16 @@ export function renderPlot(plddtPayload, handlers, savedZoom = null) {
     yaxis: { title: "pLDDT", range: [0, 100] },
     clickmode: "event+select",
     dragmode: "pan",
+    showlegend: overlay,
     shapes
   };
-  if (plddtPayload.unavailable) {
-    // pLDDT could not be loaded for this model: show an empty plot with a note.
+  const unavailable = models.filter(({ payload }) => payload.unavailable);
+  if (unavailable.length) {
+    // pLDDT could not be loaded for some models: add a note to the plot.
     layout.annotations = [{
-      text: `pLDDT unavailable: ${String(plddtPayload.unavailable).replace(/[<>]/g, "")}`,
+      text: unavailable.map(({ payload, label }) =>
+        `pLDDT unavailable${overlay ? ` (${label})` : ""}: ${String(payload.unavailable).replace(/[<>]/g, "")}`
+      ).join("<br>"),
       xref: "paper", yref: "paper", x: 0.5, y: 0.5, showarrow: false,
     }];
   }
@@ -39,11 +65,11 @@ export function renderPlot(plddtPayload, handlers, savedZoom = null) {
   const selEl = document.getElementById("selected-residues");
   if (selEl) selEl.style.display = "";
 
-  // Store chain-boundary shapes so highlightPlotResidues can append hover
+  // Store the permanent shapes so highlightPlotResidues can append hover
   // lines to them without needing to read custom properties back from Plotly.
-  _plddtChainShapes = shapes;
+  _plddtBaseShapes = shapes;
 
-  Plotly.newPlot("plddt-plot", [trace], layout, plotlyConfig).then(() => {
+  Plotly.newPlot("plddt-plot", traces, layout, plotlyConfig).then(() => {
     if (savedZoom?.xRange) {
       Plotly.relayout("plddt-plot", { 'xaxis.range': savedZoom.xRange, 'xaxis.autorange': false });
     }
@@ -52,17 +78,26 @@ export function renderPlot(plddtPayload, handlers, savedZoom = null) {
 
   const plotDiv = document.getElementById("plddt-plot");
 
+  const residuesByRow = (points) => {
+    const byRow = new Map();
+    for (const p of points || []) {
+      const residue = Number(p.x);
+      if (!Number.isInteger(residue)) continue;
+      const row = models[p.curveNumber]?.row;
+      if (!byRow.has(row)) byRow.set(row, []);
+      byRow.get(row).push(residue);
+    }
+    return byRow;
+  };
+
   plotDiv.on("plotly_click", (ev) => {
-    const residue = Number(ev.points[0].x);
-    if (!Number.isInteger(residue)) return;
-    if (handlers?.onClick) handlers.onClick(residue);
+    const byRow = residuesByRow(ev?.points?.slice(0, 1));
+    if (byRow.size && handlers?.onClick) handlers.onClick(byRow);
   });
 
   plotDiv.on("plotly_hover", (ev) => {
-    if (!ev?.points?.length) return;
-    const residue = Number(ev.points[0].x);
-    if (!Number.isInteger(residue)) return;
-    if (handlers?.onHover) handlers.onHover([residue]);
+    const byRow = residuesByRow(ev?.points?.slice(0, 1));
+    if (byRow.size && handlers?.onHover) handlers.onHover(byRow);
   });
 
   plotDiv.on("plotly_unhover", () => {
@@ -70,18 +105,14 @@ export function renderPlot(plddtPayload, handlers, savedZoom = null) {
   });
 
   plotDiv.on("plotly_selected", (ev) => {
-    const pts = ev?.points || [];
-    const residues = Array.from(new Set(pts.map((p) => Number(p.x)).filter((x) => Number.isInteger(x)))).sort(
-      (a, b) => a - b
-    );
-    if (handlers?.onSelect) handlers.onSelect(residues);
+    if (handlers?.onSelect) handlers.onSelect(residuesByRow(ev?.points));
   });
 }
 
-// Base shapes for the pLDDT scatter plot (chain boundaries).
+// Base shapes for the pLDDT scatter plot (confidence bands, chain boundaries).
 // Stored here so highlightPlotResidues never needs to read them back from
 // _fullLayout.shapes (where Plotly strips unknown custom properties).
-let _plddtChainShapes = [];
+let _plddtBaseShapes = [];
 
 // Debounce timer for hover-driven plot updates.
 let _hoverHighlightTimer = null;
@@ -409,8 +440,8 @@ export function clearPlotSelection() {
   if (!plotDiv?._fullLayout) return;
   const traceType = plotDiv._fullData?.[0]?.type;
   if (traceType === 'scatter') {
-    Plotly.restyle('plddt-plot', { selectedpoints: [[]] }, [0]);
-    Plotly.relayout('plddt-plot', { shapes: _plddtChainShapes });
+    Plotly.restyle('plddt-plot', { selectedpoints: [[]] });
+    Plotly.relayout('plddt-plot', { shapes: _plddtBaseShapes });
   } else if (traceType === 'heatmap' && plotDiv.classList.contains('pae-active')) {
     _clearPaeOverlay();
   }
@@ -434,14 +465,14 @@ function _doHighlightPlotResidues(globalResidues) {
   const traceType = plotDiv._fullData?.[0]?.type;
 
   if (traceType === 'scatter') {
-    // _plddtChainShapes is set by renderPlot and never includes hover lines,
+    // _plddtBaseShapes is set by renderPlot and never includes hover lines,
     // so we can safely append/remove without relying on Plotly preserving any
     // custom marker property on shapes.
     if (!globalResidues?.length) {
-      // Remove hover shapes by restoring chain-boundary-only shapes.
+      // Remove hover shapes by restoring the base shapes only.
       const cur = plotDiv._fullLayout.shapes || [];
-      if (cur.length > _plddtChainShapes.length) {
-        Plotly.relayout('plddt-plot', { shapes: _plddtChainShapes });
+      if (cur.length > _plddtBaseShapes.length) {
+        Plotly.relayout('plddt-plot', { shapes: _plddtBaseShapes });
       }
       return;
     }
@@ -459,7 +490,7 @@ function _doHighlightPlotResidues(globalResidues) {
         fillcolor: 'rgba(249,115,22,0.15)',
         line: { color: '#f97316', width: 1 }, layer: 'above' }];
     }
-    Plotly.relayout('plddt-plot', { shapes: [..._plddtChainShapes, ...hoverShapes] });
+    Plotly.relayout('plddt-plot', { shapes: [..._plddtBaseShapes, ...hoverShapes] });
   } else if (traceType === 'heatmap') {
     if (!_paeState) return;
     const residues = _paeState.payload.residues || [];

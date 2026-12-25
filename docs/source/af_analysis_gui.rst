@@ -77,7 +77,9 @@ Typical Workflow
 
       A loaded dataset with a selected model displayed in the viewer and plot panel.
 
-4. Compute additional metrics when the current dataset does not yet contain ``pdockq2``, ``LIS``, ``LIA``, ``ipTM_d0``, or ``ipSAE`` values.
+4. To compare models, ``Ctrl``/``Cmd``\ +click rows to add or remove them from the selection, or ``Shift``\ +click to select a range. The structures and the pLDDT curves of the selected models are overlaid.
+
+5. Compute additional metrics when the current dataset does not yet contain ``pdockq2``, ``LIS``, ``LIA``, ``ipTM_d0``, or ``ipSAE`` values.
 
    .. figure:: _static/af_analysis_gui/gui_overview_score.png
       :alt: Compute scores dialog in af_analysis_gui with options for pdockq2, LIS and LIA, and ipTM_d0 and ipSAE calculations.
@@ -86,7 +88,7 @@ Typical Workflow
 
       The score computation dialog for adding derived metrics to the loaded dataset.
 
-5. Run clustering to generate MDS coordinates, cluster labels, dendrogram data, and superposed multi-model views.
+6. Run clustering to generate MDS coordinates, cluster labels, dendrogram data, and superposed multi-model views.
 
    .. figure:: _static/af_analysis_gui/gui_overview_cluster.png
       :alt: Clustering dialog in af_analysis_gui with controls for RMSD threshold, alignment selection, and distance selection.
@@ -133,16 +135,33 @@ Structure viewer
 
 The Mol* panel loads the structure corresponding to the selected row and supports multiple coloring schemes, including pLDDT, chain ID, cluster label, secondary structure, sequence ID, and element type.
 
+Model overlay
+~~~~~~~~~~~~~
+
+When several rows are selected (up to 20), the structures are superposed on the first selected model and colored by model, with the same colors as the pLDDT curves. The RMSD to the reference is given above the viewer.
+
+The ``Align`` menu sets which residues (CA, or C4' for nucleic acids) are used for the superposition:
+
+* ``All chains`` compares the whole complexes.
+* ``Chain X`` uses a single chain. For example, align on the receptor to compare the positions of a peptide or of a ligand.
+* ``Off`` keeps the original coordinates.
+
+Chains are matched by name. Models of different queries are matched by sequence alignment, and are not superposed when their chains have less than 30% identity. PAE and score matrices are shown for the last clicked model only.
+
+This superposition is independent from the clustering: models selected in the MDS plot or in the dendrogram keep the alignment computed by the clustering.
+
 Plots
 ~~~~~
 
 The plot panel can display:
 
-* Per-residue pLDDT curves.
+* Per-residue pLDDT curves, overlaid when several models are selected. The background shows the AlphaFold confidence intervals: very low (< 50, orange), low (50-70, yellow), confident (70-90, light blue) and very high (> 90, dark blue).
 * PAE matrices.
 * LIS and cLIS matrices when those scores are present.
 * ``ipTM_d0`` and ``ipSAE`` matrices when they have been computed.
 * MDS scatter plots and dendrograms after clustering.
+
+The ``Generate all graphs`` button saves the plots of all the models as PNG files, in an ``af_analysis_plots`` sub-folder of the results directory: pLDDT, PAE and, when they have been computed, the LIS, cLIS, ``ipTM_d0`` and ``ipSAE`` matrices. Files are named ``<plot>_M<row>_<query>.png``, where ``row`` is the row number in the table. Files of a previous export with the same name are overwritten.
 
 Computed metrics
 ~~~~~~~~~~~~~~~~
@@ -157,6 +176,8 @@ Clustering
 ~~~~~~~~~~
 
 The clustering dialog runs hierarchical clustering on the loaded dataset with configurable threshold, alignment selection, distance selection, and optional RMSD normalization. The GUI stores the resulting universes so selected clustered frames can also be returned as an already superposed multi-model PDB.
+
+Selections use the `MDAnalysis syntax <https://docs.mdanalysis.org/stable/documentation_pages/selections.html>`_ and must match atoms in every query. Otherwise, the dialog stays open and shows the error with the faulty selection and query.
 
 
 Command-Line Usage
@@ -217,9 +238,15 @@ The browser interface is backed by a small JSON API implemented in ``af_analysis
    * - ``/api/superpose``
      - ``GET``
      - Return a superposed multi-model PDB for selected clustered rows.
+   * - ``/api/align``
+     - ``GET``
+     - Return the structures of any selected rows, superposed on the first one.
    * - ``/api/progress/stream``
      - ``GET``
      - Stream progress updates as server-sent events.
+   * - ``/api/export_plots``
+     - ``POST``
+     - Save the plots of all models as PNG files next to the results.
    * - ``/api/export_csv`` and ``/api/health``
      - ``GET``
      - Export the current dataset or report application state.

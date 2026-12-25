@@ -34,6 +34,7 @@
         <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#load-dialog">Load</button>
         <button class="btn btn-sm btn-outline-secondary" id="toolbar-compute-btn" data-bs-toggle="modal" data-bs-target="#compute-dialog" disabled>Compute</button>
         <button class="btn btn-sm btn-outline-secondary" id="toolbar-cluster-btn" data-bs-toggle="modal" data-bs-target="#cluster-dialog" disabled>Cluster</button>
+        <button class="btn btn-sm btn-outline-secondary" id="toolbar-plots-btn" title="Save the pLDDT, PAE and computed score matrices of all models as PNG files, in the af_analysis_plots sub-folder of the results" disabled>Generate all graphs</button>
       </div>
     </nav>
 
@@ -45,6 +46,7 @@
         <div class="table-toolbar">
           <strong>Dataset</strong>
           <span class="table-info" id="table-info"></span>
+          <span class="table-info" title="Ctrl/Cmd+click adds or removes a model, Shift+click selects a range. The first selected model is the alignment reference.">Ctrl/Cmd or Shift+click to overlay models</span>
           <div class="dropdown" id="col-picker-wrap" style="display:none;">
             <button class="btn btn-outline-secondary btn-xs dropdown-toggle" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" title="Choose visible columns">
               <i class="bi bi-layout-three-columns"></i> Columns
@@ -86,14 +88,23 @@
                 <option value="chain-id">Chain</option>
                 <option selected value="af-plddt">pLDDT</option>
                 <option value="cluster">Cluster</option>
+                <option value="model" id="opt-color-model" hidden disabled>Model</option>
                 <option value="sequence-id">Sequence ID</option>
                 <option value="element-symbol">Element</option>
                 <option value="secondary-structure">Secondary structure</option>
               </select>
             </label>
+            <label class="panel-control" id="align-control" style="display:none;" title="Chain(s) used to superpose the selected models on the first one">
+              Align
+              <select id="align-chain" class="panel-select">
+                <option value="all">All chains</option>
+                <option value="none">Off</option>
+              </select>
+            </label>
             <button id="clear-selection-btn" class="btn btn-outline-secondary btn-xs">Clear</button>
             <button id="toggle-plot-btn" class="btn btn-outline-secondary btn-xs ms-auto" title="Toggle plot panel"><i class="bi bi-bar-chart-line"></i> Plot</button>
           </div>
+          <div id="superpose-legend" style="display:none;"></div>
           <div id="molstar-viewer"></div>
           <div id="molstar-spinner" class="panel-spinner" style="display:none;">
             <div class="spinner-border text-primary spinner-border-sm" role="status"></div>
@@ -286,11 +297,13 @@
               </div>
             </div>
             <div>
-              <label for="cluster-align-sel" class="form-label small" title="MDAnalysis selection string for alignment">Align:</label>
+              <label for="cluster-align-sel" class="form-label small">Align:</label>
+              <button type="button" class="selection-help" data-selection-help="align" aria-label="Help on the align selection"><i class="bi bi-question-circle"></i></button>
               <input type="text" class="form-control form-control-sm" id="cluster-align-sel" value="backbone" style="width:120px;">
             </div>
             <div>
-              <label for="cluster-dist-sel" class="form-label small" title="MDAnalysis selection string for distance matrix">Distance:</label>
+              <label for="cluster-dist-sel" class="form-label small">Distance:</label>
+              <button type="button" class="selection-help" data-selection-help="distance" aria-label="Help on the distance selection"><i class="bi bi-question-circle"></i></button>
               <input type="text" class="form-control form-control-sm" id="cluster-dist-sel" value="backbone" style="width:120px;">
             </div>
           </div>
@@ -298,6 +311,14 @@
             <div class="small text-muted mb-1" id="cluster-progress-label"></div>
             <div class="progress" style="height:8px;">
               <div id="cluster-progress-bar" class="progress-bar" role="progressbar" style="width:0%;"></div>
+            </div>
+          </div>
+          <div id="cluster-error" class="alert alert-danger mt-3 mb-0" style="display:none;" role="alert">
+            <strong>Clustering failed.</strong>
+            <p class="mb-0 text-break" id="cluster-error-message"></p>
+            <div id="cluster-error-hint">
+              <hr class="my-2" />
+              <p class="mb-0 small">Selections use the <a href="https://docs.mdanalysis.org/stable/documentation_pages/selections.html" target="_blank" rel="noopener">MDAnalysis syntax</a> and must match atoms in every query, e.g. <code>backbone</code>, <code>name CA</code> or <code>backbone and chainID A</code>.</p>
             </div>
           </div>
         </div>
@@ -308,6 +329,19 @@
       </div>
     </div>
   </div>
+
+  <!-- Content of the help tooltips of the atom selections -->
+  <template id="selection-help-content"><!-- Bootstrap removes <table> from tooltips -->
+    <p class="mb-1">Written in the MDAnalysis selection language:</p>
+    <ul>
+      <li><code>backbone</code>: protein backbone</li>
+      <li><code>name CA</code>: one atom per residue</li>
+      <li><code>chainID A</code>: a single chain</li>
+      <li><code>resid 10:50</code>: a range of residues</li>
+      <li><code>nucleic</code>: DNA and RNA</li>
+    </ul>
+    <p class="mt-1 mb-0">Combine with <code>and</code>, <code>or</code>, <code>not</code> and parentheses, e.g. <code>backbone and chainID A</code>. Names are case-sensitive.</p>
+  </template>
 
   <!-- ═══ Directory Browser (custom modal) ═══ -->
   <div id="browse-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:1065; align-items:center; justify-content:center;">

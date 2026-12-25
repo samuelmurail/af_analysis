@@ -10,6 +10,40 @@ let _paeSelection = null; // { scored: Set<"chainId:seqId">, aligned: Set<"chain
 // or Plotly.Fx.hover re-firing plotly_hover → hoverResidues → lociHighlights).
 let _programmaticHighlight = false;
 
+// Models overlaid by loadAligned: row → { data, chainIds, chainLengths,
+// chainTypes, residueMap, reverseResidueMap }, or null in the other modes.
+let _models = null;
+let _activeRow = null;
+
+// Residue lookups and highlights apply to a single model: when several models
+// are overlaid, choose which one. Does nothing in single-model mode.
+export function setActiveModel(row) {
+  const m = _models?.get(row);
+  if (!m) return false;
+  _activeRow = row;
+  state.chainIds = m.chainIds;
+  state.chainLengths = m.chainLengths;
+  state.chainTypes = m.chainTypes;
+  state.residueMap = m.residueMap;
+  state._reverseResidueMap = m.reverseResidueMap;
+  return true;
+}
+
+function activeStructureData(plugin) {
+  return _models?.get(_activeRow)?.data
+    ?? plugin.managers.structure.hierarchy.current.structures[0]?.cell?.obj?.data;
+}
+
+// Row of the overlaid model containing a loci, or null.
+function _rowFromLoci(loci) {
+  const unit = loci?.elements?.[0]?.unit ?? loci?.bonds?.[0]?.aUnit;
+  if (!unit || !_models) return null;
+  for (const [row, m] of _models) {
+    if (m.data.models.some(model => model.id === unit.model.id)) return row;
+  }
+  return null;
+}
+
 // The CDN viewer bundle exposes structure exports under window.molstar.lib.structure.
 function getStructLib() {
   return window.molstar?.lib?.structure ?? {};
@@ -35,7 +69,7 @@ function selectAtomsByIds(plugin, atomCifIds) {
   if (!Script?.getStructureSelection || !StructureSelection?.toLociWithSourceUnits) {
     return null;
   }
-  const data = plugin.managers.structure.hierarchy.current.structures[0]?.cell?.obj?.data;
+  const data = activeStructureData(plugin);
   if (!data) return null;
   try {
     const ids = atomCifIds.map(Number);
@@ -86,7 +120,7 @@ function buildMultiResidueLoci(plugin, targets) {
   const sl = getStructLib();
   const StructureElement = sl.StructureElement;
   const StructureProperties = sl.StructureProperties;
-  const data = plugin.managers.structure.hierarchy.current.structures[0]?.cell?.obj?.data;
+  const data = activeStructureData(plugin);
 
   if (!StructureElement || !StructureProperties || !data) {
     console.warn("[molstar] buildMultiResidueLoci: unavailable —",
@@ -189,7 +223,7 @@ function buildResidueMapFromStructure(plugin) {
     const sl = getStructLib();
     const StructureElement = sl.StructureElement;
     const StructureProperties = sl.StructureProperties;
-    const data = plugin.managers.structure.hierarchy.current.structures[0]?.cell?.obj?.data;
+    const data = activeStructureData(plugin);
     if (!StructureElement || !StructureProperties || !data) return [];
     const loc = StructureElement.Location.create(data);
     const seen = new Set();
@@ -232,6 +266,7 @@ export function subscribeToSuperposeHover(callback) {
       const loci = hoverState?.current?.loci;
       if (!loci || loci.kind === 'empty-loci') { callback(null); return; }
       if (!_superposeState) { callback(null); return; }
+      if (_models) { callback(_rowFromLoci(loci)); return; }
       // Extract the model number from the unit (Mol* uses 1-based MODEL numbers from PDB).
       let unit = null;
       if (loci.kind === 'element-loci' && loci.elements?.length) {
@@ -285,6 +320,7 @@ export function subscribeToMolstarHover(callback) {
 
       // pp-editor pattern: clear hover immediately on empty loci.
       if (!loci || loci.kind === 'empty-loci') { callback([]); return; }
+      if (_models) setActiveModel(_rowFromLoci(loci));
       if (!StructureElement || !StructureProperties || !state._reverseResidueMap) { callback([]); return; }
 
       let chainId, seqId;
@@ -327,7 +363,7 @@ function _manualFirstLocation(StructureElement, loci) {
   if (!loci.elements?.length) return null;
   const { unit, indices } = loci.elements[0];
   if (!indices?.length) return null;
-  const data = state.plugin.managers.structure.hierarchy.current.structures[0]?.cell?.obj?.data;
+  const data = activeStructureData(state.plugin);
   if (!data) return null;
   const loc = StructureElement.Location.create(data);
   loc.unit = unit;
@@ -391,6 +427,37 @@ export function highlightResidue(globalResidue) {
   return highlightResidues([globalResidue]);
 }
 
+// For ligand atoms, atomName gives an atom-precise target.
+function _residueTargets(globalResidues) {
+  return globalResidues.map(g => {
+    const { chainId, localResidue, ligandAtomIdx, atomName } = mapGlobalResidue(g);
+    if (!chainId || localResidue == null) return { chainId: null, seqId: Number(g) };
+    const t = { chainId, seqId: localResidue };
+    if (ligandAtomIdx !== undefined) t.ligandAtomIdx = ligandAtomIdx;
+    if (atomName !== undefined) t.atomName = atomName;
+    return t;
+  });
+}
+
+// Select residues in several overlaid models. residuesByRow: Map(row → [residues]).
+export function highlightInModels(residuesByRow) {
+  if (!state.plugin || !_models) return;
+  const { lociSelects, lociHighlights } = state.plugin.managers.interactivity;
+  lociSelects.deselectAll();
+  lociHighlights.clearHighlights();
+  const allLoci = [];
+  for (const [row, residues] of residuesByRow) {
+    if (!setActiveModel(row)) continue;
+    const loci = buildMultiResidueLoci(state.plugin, _residueTargets(residues));
+    if (!loci) continue;
+    lociSelects.select({ loci });
+    allLoci.push(loci);
+  }
+  if (allLoci.length && document.getElementById('auto-focus')?.checked) {
+    state.plugin.managers.camera.focusLoci(allLoci, { extraRadius: 2 });
+  }
+}
+
 // Transiently highlight (glow) residues on pointer-hover from an external source
 // (e.g. Plotly). Uses lociHighlights only — no selection state change, no camera move.
 export function hoverResidues(globalResidues) {
@@ -401,16 +468,7 @@ export function hoverResidues(globalResidues) {
       try { state.plugin.managers.interactivity.lociHighlights.clearHighlights(); } catch {}
       return;
     }
-    const targets = globalResidues.map(g => {
-      const { chainId, localResidue, ligandAtomIdx, atomName } = mapGlobalResidue(g);
-      if (chainId && localResidue != null) {
-        const t = { chainId, seqId: localResidue };
-        if (ligandAtomIdx !== undefined) t.ligandAtomIdx = ligandAtomIdx;
-        if (atomName !== undefined) t.atomName = atomName;
-        return t;
-      }
-      return { chainId: null, seqId: Number(g) };
-    });
+    const targets = _residueTargets(globalResidues);
     const loci = buildMultiResidueLoci(state.plugin, targets);
     if (loci) {
       state.plugin.managers.interactivity.lociHighlights.highlightOnly({ loci });
@@ -494,6 +552,11 @@ async function _recolorRepr(colorName) {
 //   scored residues (x-axis) → green, aligned (y-axis) → orange, both → pink, rest → white.
 export async function applyPaeColors(xResidues, yResidues) {
   if (!state.plugin) return;
+  if (_models) {
+    // Recoloring would hide which model is which: select the residues instead.
+    highlightResidues([...new Set([...xResidues, ...yResidues])]);
+    return;
+  }
   const scored  = new Set();
   const aligned = new Set();
   for (const g of xResidues) {
@@ -658,6 +721,21 @@ function registerPaeSelection(plugin) {
   }
 }
 
+// The full screen button of Mol* puts the whole page in full screen, without
+// changing the size of the viewer. Expand the viewer over the page with it, and
+// restore it when leaving full screen (with the button or the Esc key).
+function _linkFullscreenToViewer(plugin) {
+  const { layout } = plugin;
+  let wasFullscreen = false;
+  layout.events.updated.subscribe(() => {
+    const fullscreen = layout.state.expandToFullscreen;
+    if (fullscreen === wasFullscreen) return;
+    wasFullscreen = fullscreen;
+    document.getElementById('molstar-viewer')?.classList.toggle('viewer-fullscreen', fullscreen);
+    layout.setProps({ isExpanded: fullscreen });
+  });
+}
+
 export async function ensureViewer() {
   if (state.viewer) return;
   state.viewer = await molstar.Viewer.create("molstar-viewer", {
@@ -675,6 +753,82 @@ export async function ensureViewer() {
   state.plugin = state.viewer.plugin;
   registerAfPlddt(state.plugin);
   registerPaeSelection(state.plugin);
+  _linkFullscreenToViewer(state.plugin);
+}
+
+// Fill state.residueMap and state._reverseResidueMap for the active structure.
+function _buildResidueMaps() {
+  state.residueMap = buildResidueMapFromStructure(state.plugin);
+
+  // For ligand chains the PAE/pLDDT arrays have one entry per heavy atom,
+  // but buildResidueMapFromStructure only stores one entry per unique residue.
+  // Expand ligand entries so the residueMap index aligns with pLDDT/PAE positions.
+  const _cIds   = state.chainIds   || [];
+  const _cLens  = state.chainLengths || [];
+  const _cTypes = state.chainTypes  || [];
+  if (_cTypes.includes('ligand')) {
+    const perChain = {};
+    for (const e of state.residueMap) {
+      if (!perChain[e.chainId]) perChain[e.chainId] = [];
+      perChain[e.chainId].push(e);
+    }
+    const expanded = [];
+    // For atom-level ligand highlighting we need per-atom entries with ligandAtomIdx.
+    // Build these directly from the Mol* structure so the ordering matches the CIF file
+    // (= PAE/pLDDT atom order).
+    const _sl = getStructLib();
+    const _SE = _sl.StructureElement;
+    const _SP = _sl.StructureProperties;
+    const _structData = activeStructureData(state.plugin);
+    for (let i = 0; i < _cIds.length; i++) {
+      const entries = perChain[_cIds[i]] || [];
+      if (_cTypes[i] === 'ligand') {
+        // Build one entry per heavy atom using Mol* atom order (= PAE order).
+        if (_SE && _SP && _structData) {
+          const loc = _SE.Location.create(_structData);
+          const ligAtoms = [];
+          for (const unit of _structData.units) {
+            loc.unit = unit;
+            for (let k = 0; k < unit.elements.length; k++) {
+              loc.element = unit.elements[k];
+              if (_SP.chain.label_asym_id(loc) !== _cIds[i]) continue;
+              ligAtoms.push({
+                chainId: _cIds[i],
+                seqId: _SP.residue.label_seq_id(loc),
+                ligandAtomIdx: ligAtoms.length,
+                // Store CIF _atom_site.id (via StructureProperties.atom.id if available,
+                // otherwise fall back to ElementIndex). Used for Script-based selection
+                // and for the 'element'-granularity pae-selection color theme.
+                atomName: String(_SP.atom.id?.(loc) ?? loc.element),
+              });
+            }
+          }
+          if (ligAtoms.length > 0) {
+            expanded.push(...ligAtoms);
+            continue;
+          }
+        }
+        // Fallback: repeat the single-residue entry without atom-precision
+        const atomCount = Number(_cLens[i] || entries.length || 1);
+        const template = entries[0] || { chainId: _cIds[i], seqId: 1 };
+        for (let j = 0; j < atomCount; j++) expanded.push({ ...template });
+      } else {
+        expanded.push(...entries);
+      }
+    }
+    state.residueMap = expanded;
+  }
+
+  // Pre-build the reverse map (chainId:seqId → array of 1-based global indices).
+  // Storing arrays means hovering a ligand in Mol* highlights all its PAE/pLDDT rows.
+  const rm = new Map();
+  state.residueMap.forEach((e, i) => {
+    const key = `${e.chainId}:${e.seqId}`;
+    const existing = rm.get(key);
+    if (existing === undefined) rm.set(key, [i + 1]);
+    else existing.push(i + 1);
+  });
+  state._reverseResidueMap = rm;
 }
 
 export async function loadStructure(index) {
@@ -683,6 +837,7 @@ export async function loadStructure(index) {
 
   _paeSelection = null;
   _superposeState = null;  // leaving superpose mode
+  _models = null;
   state.residueMap = null;
   state._reverseResidueMap = null;
   state.polymerCell = null;
@@ -745,77 +900,7 @@ export async function loadStructure(index) {
     });
   }
 
-  state.residueMap = buildResidueMapFromStructure(state.plugin);
-
-  // For ligand chains the PAE/pLDDT arrays have one entry per heavy atom,
-  // but buildResidueMapFromStructure only stores one entry per unique residue.
-  // Expand ligand entries so the residueMap index aligns with pLDDT/PAE positions.
-  const _cIds   = state.chainIds   || [];
-  const _cLens  = state.chainLengths || [];
-  const _cTypes = state.chainTypes  || [];
-  if (_cTypes.includes('ligand')) {
-    const perChain = {};
-    for (const e of state.residueMap) {
-      if (!perChain[e.chainId]) perChain[e.chainId] = [];
-      perChain[e.chainId].push(e);
-    }
-    const expanded = [];
-    // For atom-level ligand highlighting we need per-atom entries with ligandAtomIdx.
-    // Build these directly from the Mol* structure so the ordering matches the CIF file
-    // (= PAE/pLDDT atom order).
-    const _sl = getStructLib();
-    const _SE = _sl.StructureElement;
-    const _SP = _sl.StructureProperties;
-    const _structData = state.plugin.managers.structure.hierarchy.current.structures[0]?.cell?.obj?.data;
-    for (let i = 0; i < _cIds.length; i++) {
-      const entries = perChain[_cIds[i]] || [];
-      if (_cTypes[i] === 'ligand') {
-        // Build one entry per heavy atom using Mol* atom order (= PAE order).
-        if (_SE && _SP && _structData) {
-          const loc = _SE.Location.create(_structData);
-          const ligAtoms = [];
-          for (const unit of _structData.units) {
-            loc.unit = unit;
-            for (let k = 0; k < unit.elements.length; k++) {
-              loc.element = unit.elements[k];
-              if (_SP.chain.label_asym_id(loc) !== _cIds[i]) continue;
-              ligAtoms.push({
-                chainId: _cIds[i],
-                seqId: _SP.residue.label_seq_id(loc),
-                ligandAtomIdx: ligAtoms.length,
-                // Store CIF _atom_site.id (via StructureProperties.atom.id if available,
-                // otherwise fall back to ElementIndex). Used for Script-based selection
-                // and for the 'element'-granularity pae-selection color theme.
-                atomName: String(_SP.atom.id?.(loc) ?? loc.element),
-              });
-            }
-          }
-          if (ligAtoms.length > 0) {
-            expanded.push(...ligAtoms);
-            continue;
-          }
-        }
-        // Fallback: repeat the single-residue entry without atom-precision
-        const atomCount = Number(_cLens[i] || entries.length || 1);
-        const template = entries[0] || { chainId: _cIds[i], seqId: 1 };
-        for (let j = 0; j < atomCount; j++) expanded.push({ ...template });
-      } else {
-        expanded.push(...entries);
-      }
-    }
-    state.residueMap = expanded;
-  }
-
-  // Pre-build the reverse map (chainId:seqId → array of 1-based global indices).
-  // Storing arrays means hovering a ligand in Mol* highlights all its PAE/pLDDT rows.
-  const rm = new Map();
-  state.residueMap.forEach((e, i) => {
-    const key = `${e.chainId}:${e.seqId}`;
-    const existing = rm.get(key);
-    if (existing === undefined) rm.set(key, [i + 1]);
-    else existing.push(i + 1);
-  });
-  state._reverseResidueMap = rm;
+  _buildResidueMaps();
 
   if (state.selectedResidues.length > 0) {
     highlightResidues(state.selectedResidues);
@@ -838,6 +923,7 @@ export function getSuperposeState() { return _superposeState; }
 export async function loadSuperpose(rows, query, frameColors = null) {
   if (!rows || !rows.length) return;
   _superposeState = { rows, query, frameColors };
+  _models = null;
 
   const payload = await api(
     `/api/superpose?query=${encodeURIComponent(query)}&rows=${rows.join(',')}`
@@ -900,4 +986,69 @@ export async function loadSuperpose(rows, query, frameColors = null) {
   }
   state.plugin.managers.camera.reset();
   setMolstarNote(`Superposing ${nFrames} model${nFrames > 1 ? 's' : ''}`);
+}
+
+// Overlay independent models, superposed by the server on the first row.
+//   chainInfo: Map(row → { chain_ids, chain_lengths, chain_types })
+//   colors:    Map(row → hex int), used by the 'model' and 'cluster' schemes
+//   align:     'all', 'none' or 'chain:<id>'
+// Returns the server payload, without the structures.
+export async function loadAligned(rows, { chainInfo, colors, align = 'all' }) {
+  const params = new URLSearchParams({ rows: rows.join(',') });
+  if (align === 'none') params.set('align', '0');
+  else if (align.startsWith('chain:')) params.set('chain', align.slice(6));
+  const payload = await api(`/api/align?${params}`);
+  await ensureViewer();
+
+  _paeSelection = null;
+  _superposeState = { rows, aligned: true };
+  _models = new Map();
+  _activeRow = null;
+  state.residueMap = null;
+  state._reverseResidueMap = null;
+  state.polymerCell = state.reprCell = null;
+  state.ionCell = state.ionReprCell = null;
+  state.ligandCell = state.ligandReprCell = null;
+  try { await state.plugin.clear(); } catch (_) {}
+
+  const { data: dataBuilder, structure: builder } = state.plugin.builders;
+  const colorScheme = document.getElementById('color-scheme')?.value || 'chain-id';
+  const useUniform = colorScheme === 'model' || colorScheme === 'cluster';
+
+  for (const m of payload.models) {
+    if (m.error) continue;
+    try {
+      const raw = await dataBuilder.rawData({ data: m.structure_text, label: `M${m.row}` });
+      const trajectory = await builder.parseTrajectory(raw, m.structure_format);
+      const structure = await builder.createStructure(await builder.createModel(trajectory));
+      const color = useUniform
+        ? { color: 'uniform', colorParams: { value: colors.get(m.row) } }
+        : { color: colorScheme };
+      for (const [component, type] of [
+        ['polymer', 'cartoon'], ['ion', 'spacefill'], ['ligand', 'ball-and-stick'],
+      ]) {
+        const cell = await builder.tryCreateComponentStatic(structure, component);
+        if (cell) await builder.representation.addRepresentation(cell, { type, ...color });
+      }
+
+      const info = chainInfo.get(m.row) || {};
+      const model = {
+        data: structure.cell?.obj?.data ?? structure.data,
+        chainIds: info.chain_ids || [],
+        chainLengths: info.chain_lengths || [],
+        chainTypes: info.chain_types || [],
+      };
+      _models.set(m.row, model);
+      setActiveModel(m.row);
+      _buildResidueMaps();
+      model.residueMap = state.residueMap;
+      model.reverseResidueMap = state._reverseResidueMap;
+    } catch (e) {
+      console.warn(`[molstar] Failed to load model ${m.row}:`, e);
+      m.error = String(e);
+    }
+    delete m.structure_text;
+  }
+  state.plugin.managers.camera.reset();
+  return payload;
 }

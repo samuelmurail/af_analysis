@@ -24,6 +24,9 @@ from flask import (
 import af_analysis
 from af_analysis.data import concat_data
 
+from .export_plots import export_plots
+from .superpose import superpose_files
+
 APP_DIR = Path(__file__).resolve().parent
 # cLIS matrix column written by analysis.cLIS_matrix ("LIA" in older CSVs).
 _LIA_COLUMNS = ("cLIS", "LIA")
@@ -636,6 +639,40 @@ def api_export_csv():
     )
 
 
+@app.post("/api/export_plots")
+def api_export_plots():
+    """Save the plots of all models as PNG, in a sub-folder of the results."""
+    try:
+        data = _require_data()
+    except RuntimeError as exc:
+        return jsonify({"error": str(exc)}), 404
+
+    # Drain stale progress events from any previous operation.
+    while not _PROGRESS_QUEUE.empty():
+        try:
+            _PROGRESS_QUEUE.get_nowait()
+        except queue.Empty:
+            break
+
+    try:
+        result = export_plots(
+            data, progress=lambda models: _TqdmStream(models, desc="Generating graphs")
+        )
+    except OSError as exc:
+        return (
+            jsonify(
+                {
+                    "error": f"Could not write the graphs: {exc}",
+                    "details": traceback.format_exc(),
+                }
+            ),
+            500,
+        )
+    finally:
+        _push_end_event()
+    return jsonify({"ok": True, **result})
+
+
 @app.get("/api/progress/stream")
 def api_progress_stream():
     """Server-Sent Events stream of tqdm progress from the current computation."""
@@ -765,6 +802,7 @@ def api_cluster():
     import pandas as pd
     import tqdm as _tqdm_mod
     import af_analysis.clustering as _clust_mod
+    from MDAnalysis import SelectionError
 
     try:
         data = _require_data()
@@ -810,12 +848,20 @@ def api_cluster():
 
         if isinstance(universes, dict):
             STATE.cluster_universes = universes
-    except Exception:
+    except SelectionError as exc:
+        _push_end_event()
+        return jsonify({"error": str(exc), "details": traceback.format_exc()}), 400
+    except Exception as exc:
         _clust_mod.tqdm = _orig_clust
         _tqdm_mod.auto.tqdm = _orig_auto
         _push_end_event()
         return (
-            jsonify({"error": "Clustering failed", "details": traceback.format_exc()}),
+            jsonify(
+                {
+                    "error": f"Clustering failed: {type(exc).__name__}: {exc}",
+                    "details": traceback.format_exc(),
+                }
+            ),
             500,
         )
     finally:
@@ -1008,6 +1054,46 @@ def api_superpose():
             "structure_text": pdb_text,
             "structure_format": "pdb",
             "n_frames": len(frame_indices),
+        }
+    )
+
+
+@app.get("/api/align")
+def api_align():
+    """Return the structures of selected rows, superposed on the first one.
+
+    Contrary to `/api/superpose`, no clustering is needed and the rows can
+    belong to different queries.
+
+    Query params: rows=<comma-separated int indices>
+                  chain=<chain used for the superposition, default: all>
+                  align=<0 to keep the original coordinates>
+    """
+    try:
+        data = _require_data()
+    except RuntimeError as exc:
+        return jsonify({"error": str(exc)}), 404
+
+    try:
+        rows = [int(r) for r in request.args.get("rows", "").split(",") if r.strip()]
+    except ValueError:
+        return jsonify({"error": "Invalid rows parameter"}), 400
+    if not rows:
+        return jsonify({"error": "No rows specified"}), 400
+    if min(rows) < 0 or max(rows) >= len(data.df):
+        return jsonify({"error": "Model index out of range"}), 400
+
+    models, chains = superpose_files(
+        [data.df.iloc[row].get("pdb") for row in rows],
+        chain=request.args.get("chain") or None,
+        align=request.args.get("align", "1") != "0",
+    )
+    if all("error" in model for model in models):
+        return jsonify({"error": models[0]["error"]}), 404
+    return jsonify(
+        {
+            "models": [{"row": row, **model} for row, model in zip(rows, models)],
+            "chains": chains,
         }
     )
 

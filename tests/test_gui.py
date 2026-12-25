@@ -255,11 +255,236 @@ def test_cluster_and_superpose(loaded_client):
     assert res.status_code == 404
 
 
-def test_cluster_failure_is_reported(loaded_client):
-    res = loaded_client.post(
-        "/api/cluster", json={"align_selection": "not a valid selection ((("}
+def _coordinates(model, tmp_path):
+    import numpy as np
+    import pdb_cpp
+
+    ext = "pdb" if model["structure_format"] == "pdb" else "cif"
+    path = tmp_path / f"model_{model['row']}.{ext}"
+    path.write_text(model["structure_text"])
+    coor = pdb_cpp.Coor(str(path))
+    mask = np.array(coor.name_str) == "CA"
+    return np.asarray(coor.xyz)[mask], np.array(coor.chain_str)[mask]
+
+
+def test_align_without_clustering(loaded_client, tmp_path):
+    import numpy as np
+
+    df = flask_app.STATE.af_data.df
+    query = df["query"].value_counts().index[0]
+    rows = np.flatnonzero(df["query"] == query).tolist()
+    url = "/api/align?rows=" + ",".join(map(str, rows))
+
+    payload = loaded_client.get(url).get_json()
+    models = payload["models"]
+    assert payload["chains"] == ["A", "B"]
+    assert [m["row"] for m in models] == rows
+    assert models[0]["reference"] and models[0]["rmsd"] is None
+    # The reference is returned untouched.
+    raw = loaded_client.get(f"/api/structure?index={rows[0]}").get_json()
+    assert models[0]["structure_text"] == raw["structure_text"]
+
+    ref_xyz, ref_chain = _coordinates(models[0], tmp_path)
+    for model in models[1:]:
+        assert model["aligned"] and model["n_aligned"] == len(ref_xyz)
+        xyz, _ = _coordinates(model, tmp_path)
+        rmsd = np.sqrt(((xyz - ref_xyz) ** 2).sum(axis=1).mean())
+        assert rmsd == pytest.approx(model["rmsd"], abs=1e-2)
+
+    # Aligning on one chain gives the lowest RMSD on this chain.
+    on_a = loaded_client.get(url + "&chain=A").get_json()["models"][1]
+    assert on_a["n_aligned"] == (ref_chain == "A").sum()
+    xyz_all, _ = _coordinates(models[1], tmp_path)
+    all_on_a = np.sqrt(((xyz_all - ref_xyz)[ref_chain == "A"] ** 2).sum(axis=1).mean())
+    assert on_a["rmsd"] <= all_on_a + 1e-3
+
+    # Without alignment, the original coordinates are kept.
+    off = loaded_client.get(url + "&align=0").get_json()["models"][1]
+    raw = loaded_client.get(f"/api/structure?index={rows[1]}").get_json()
+    assert off["aligned"] is False
+    assert off["structure_text"] == raw["structure_text"]
+
+
+def test_align_errors(loaded_client):
+    assert loaded_client.get("/api/align?rows=").status_code == 400
+    assert loaded_client.get("/api/align?rows=a").status_code == 400
+    assert loaded_client.get("/api/align?rows=0,99").status_code == 400
+    assert loaded_client.get("/api/align?rows=-1").status_code == 400
+
+    # A missing file is reported for its row only, the next one is the reference.
+    flask_app.STATE.af_data.df.loc[0, "pdb"] = None
+    models = loaded_client.get("/api/align?rows=0,1,2").get_json()["models"]
+    assert "error" in models[0]
+    assert models[1]["reference"] is True
+    assert loaded_client.get("/api/align?rows=0").status_code == 404
+
+
+@pytest.mark.parametrize("ext", ["pdb", "cif"])
+def test_superpose_recovers_rigid_motion(ext, tmp_path):
+    """A moved copy goes back on the original, all other fields unchanged."""
+    import glob
+
+    import numpy as np
+
+    from af_analysis_gui import superpose
+
+    pattern = {
+        "pdb": "beta_amyloid_dimer_cf_1.5.5/*.pdb",
+        "cif": "fold_test_protein_arn_atp_mn/*.cif",
+    }[ext]
+    source = sorted(glob.glob(os.path.join(TEST_FILE_PATH, pattern)))[0]
+    with open(source) as handle:
+        text = handle.read()
+    c, s = np.cos(1.0), np.sin(1.0)
+    rotation = np.array([[c, s, 0], [-s, c, 0], [0, 0, 1]])
+    file_format = superpose.structure_format(source)
+    moved = tmp_path / f"moved.{ext}"
+    moved.write_text(
+        superpose.transform_text(text, file_format, rotation, np.array([5, -3, 8]))
     )
+
+    (_, model), _ = superpose.superpose_files([source, str(moved)])
+    assert model["rmsd"] < 0.01
+    back = model["structure_text"].splitlines()
+    assert len(back) == len(text.splitlines())
+    n_atoms = 0
+    for old, new in zip(text.splitlines(), back):
+        if not old.startswith(("ATOM", "HETATM")):
+            assert old == new
+            continue
+        n_atoms += 1
+        if ext == "pdb":
+            assert (old[:30], old[54:]) == (new[:30], new[54:])
+            old = [old[k : k + 8] for k in (30, 38, 46)]
+            new = [new[k : k + 8] for k in (30, 38, 46)]
+        else:
+            old, new = old.split(), new.split()
+        for a, b in zip(old, new):
+            assert a == b or float(a) == pytest.approx(float(b), abs=0.01)
+    assert n_atoms > 0
+
+
+def test_superpose_different_sequences(loaded_client, tmp_path):
+    """Related sequences are matched by alignment, unrelated ones are not."""
+    import glob
+
+    from af_analysis_gui import superpose
+
+    pattern = os.path.join(TEST_FILE_PATH, "beta_amyloid_dimer_cf_1.5.5/*.pdb")
+    source = sorted(glob.glob(pattern))[0]
+    truncated = tmp_path / "truncated.pdb"
+    with open(source) as handle:
+        truncated.write_text(
+            "".join(
+                line
+                for line in handle
+                if not (line.startswith("ATOM") and int(line[22:26]) <= 5)
+            )
+        )
+    (_, model), _ = superpose.superpose_files([source, str(truncated)])
+    assert model["n_aligned"] == 2 * 37
+    assert model["rmsd"] < 0.01
+
+    # Two unrelated proteins of the dataset: no meaningless superposition.
+    df = flask_app.STATE.af_data.df
+    rows = df.drop_duplicates("query").index.tolist()
+    assert len(rows) == 2
+    url = f"/api/align?rows={rows[0]},{rows[1]}"
+    model = loaded_client.get(url).get_json()["models"][1]
+    assert model["aligned"] is False and model["rmsd"] is None
+
+
+PNG_FORMATS = [
+    ("af3_local_prot_pep_complex", "AF3_local", 5),
+    ("boltz2_results_prot_dna_ligand", None, 1),
+    ("chai1_prot_dna_ligand", None, 5),
+    ("fold_test_protein_arn_atp_mn", None, 5),
+    ("protenix_prot_dna_ligand", None, 2),
+]
+
+
+@pytest.mark.parametrize("name, fmt, n_models", PNG_FORMATS)
+def test_export_plots(client, tmp_path, name, fmt, n_models):
+    import shutil
+
+    results = tmp_path / name
+    shutil.copytree(os.path.join(TEST_FILE_PATH, name), results)
+    load = {"directory": str(results), "format": fmt or "auto"}
+    assert client.post("/api/load", json=load).get_json()["rows"] == n_models
+
+    res = client.post("/api/export_plots").get_json()
+    assert res["errors"] == []
+    plot_dir = results.resolve() / "af_analysis_plots"
+    assert res["directory"] == str(plot_dir)
+    assert res["counts"]["pLDDT"] == n_models
+    files = sorted(plot_dir.iterdir())
+    assert len(files) == sum(res["counts"].values())
+    assert all(f.read_bytes().startswith(b"\x89PNG") for f in files)
+
+    # The sub-folder does not disturb the next loading of the results.
+    assert client.post("/api/load", json=load).get_json()["rows"] == n_models
+
+
+def test_export_plots_matrices_and_errors(client, tmp_path, monkeypatch):
+    import shutil
+
+    from af_analysis_gui import export_plots
+
+    assert client.post("/api/export_plots").status_code == 404
+
+    results = tmp_path / "results"
+    shutil.copytree(AF3_DIR, results)
+    client.post("/api/load", json={"directory": str(results), "format": "AF3_local"})
+    counts = client.post("/api/export_plots").get_json()["counts"]
+    assert counts["PAE"] == 5 and counts["LIS"] == counts["ipSAE"] == 0
+
+    for score in ("LIS_LIA", "iptm_d0"):
+        assert client.post("/api/compute", json={"score": score}).status_code == 200
+    flask_app.STATE.af_data.df.loc[0, "data_file"] = "/does/not/exist.json"
+    res = client.post("/api/export_plots").get_json()
+    # A missing file only affects its own plot.
+    assert res["counts"] == {
+        "pLDDT": 5,
+        "PAE": 4,
+        "LIS": 5,
+        "cLIS": 5,
+        "ipTM_d0": 5,
+        "ipSAE": 5,
+    }
+    assert len(res["errors"]) == 1 and "M0 PAE" in res["errors"][0]
+
+    # Merged datasets have no directory.
+    merged = af_analysis.data.concat_data([flask_app.STATE.af_data])
+    assert export_plots.default_plot_dir(merged).name == "af_analysis_plots"
+
+    def fail(*args, **kwargs):
+        raise PermissionError("read-only")
+
+    monkeypatch.setattr(flask_app, "export_plots", fail)
+    res = client.post("/api/export_plots")
+    assert res.status_code == 500 and "read-only" in res.get_json()["error"]
+
+
+@pytest.mark.parametrize("label", ["align", "distance"])
+@pytest.mark.parametrize(
+    "selection, message",
+    [("backbon", "Unknown selection token"), ("chainID Z", "does not match any atom")],
+)
+def test_cluster_selection_error(loaded_client, label, selection, message):
+    res = loaded_client.post("/api/cluster", json={f"{label}_selection": selection})
+    assert res.status_code == 400
+    error = res.get_json()["error"]
+    assert message in error and f"{label} selection '{selection}'" in error
+    assert "(query: 6zn2_a_b_no_peptide_msa_can)" in error
+    # The dataset is left unchanged.
+    assert "cluster" not in flask_app.STATE.af_data.df.columns
+
+
+def test_cluster_failure_is_reported(loaded_client):
+    flask_app.STATE.af_data.df.loc[0, "pdb"] = "/does/not/exist.cif"
+    res = loaded_client.post("/api/cluster", json={})
     assert res.status_code == 500
+    assert res.get_json()["error"].startswith("Clustering failed: ")
 
 
 def test_progress_stream_ends_on_end_marker(client):

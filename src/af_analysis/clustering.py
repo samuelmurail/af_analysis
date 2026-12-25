@@ -166,6 +166,24 @@ def scale(rms, d0=8.5):
     return rms_scale
 
 
+def _check_selection(universe, selection, label):
+    """Raise a `MDAnalysis.SelectionError` if a selection is invalid or empty.
+
+    An empty selection is not an error for MDAnalysis, but would give null
+    distances between all models.
+    """
+    try:
+        n_atoms = universe.select_atoms(selection).n_atoms
+    except mda.SelectionError as exc:
+        raise mda.SelectionError(
+            f"Invalid {label} selection '{selection}': {exc}"
+        ) from exc
+    if n_atoms == 0:
+        raise mda.SelectionError(
+            f"The {label} selection '{selection}' does not match any atom"
+        )
+
+
 def compute_distance_matrix(
     pdb_files,
     align_selection=None,
@@ -202,6 +220,9 @@ def compute_distance_matrix(
     assert u.trajectory.n_frames == len(
         pdb_files
     ), f"Number of frames {u.trajectory.n_frames} different from number of files {len(pdb_files)}"
+
+    _check_selection(u, align_selection, "align")
+    _check_selection(u, distance_selection, "distance")
 
     logger.info("align structures")
     align.AlignTraj(u, u, select=align_selection, in_memory=True).run(verbose=True)
@@ -297,11 +318,14 @@ def hierarchical(
         files = df["pdb"].to_numpy()[query_mask].tolist()
 
         logger.info("Read all structures")
-        dist_matrix, u = compute_distance_matrix(
-            files,
-            align_selection=align_selection[pdb],
-            distance_selection=distance_selection[pdb],
-        )
+        try:
+            dist_matrix, u = compute_distance_matrix(
+                files,
+                align_selection=align_selection[pdb],
+                distance_selection=distance_selection[pdb],
+            )
+        except mda.SelectionError as exc:
+            raise mda.SelectionError(f"{exc} (query: {pdb})") from exc
 
         if rmsd_scale:
             dist_matrix = 1 - scale(dist_matrix)

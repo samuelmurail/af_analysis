@@ -890,6 +890,36 @@ def test_ipSAE():
     )
 
 
+@pytest.mark.parametrize("dtype", [float, np.float32])
+def test_iptm_d0_ipSAE_match_scalar_formula(dtype):
+    """Array computations give the same scores as an element by element one."""
+    lengths, types = [40, 12, 60], ["protein", "nucleic_acid", "protein"]
+    chains, limits = ["A", "B", "C"], np.cumsum([0] + lengths)
+    pae = np.random.default_rng(0).uniform(0.5, 30, (112, 112)).astype(dtype)
+    args = dict(chain_ids=chains, chain_length=lengths, chain_type=types)
+    iptm = analysis.compute_iptm_d0_values(pae, **args)
+    ipsae = analysis.compute_ipSAE_matrix(pae, 10.0, **args)
+
+    def d0(length, min_value):
+        return max(min_value, 1.24 * (max(27, length) - 15) ** (1 / 3) - 1.8)
+
+    for i in range(3):
+        for j in range(3):
+            block = pae[limits[i] : limits[i + 1], limits[j] : limits[j + 1]].tolist()
+            min_d0 = 1.0 if types[i] == types[j] == "protein" else 2.0
+            chain_d0 = d0(lengths[i] + lengths[j], min_d0)
+            iptm_rows, ipsae_rows = [], []
+            for row in block:
+                iptm_rows.append(np.mean([1 / (1 + (x / chain_d0) ** 2) for x in row]))
+                valid = [x for x in row if x <= 10.0]
+                row_d0 = d0(len(valid), min_d0)
+                scores = [1 / (1 + (x / row_d0) ** 2) for x in valid]
+                ipsae_rows.append(np.mean(scores) if scores else 0.0)
+            pair = f"{chains[i]}_{chains[j]}"
+            assert iptm[f"ipTM_d0_{pair}"] == pytest.approx(max(iptm_rows), rel=1e-5)
+            assert ipsae[f"ipSAE_{pair}"] == pytest.approx(max(ipsae_rows), rel=1e-5)
+
+
 def test_ipSAE_af3_webserver_protein_rna_ligand_ion():
     data_path = os.path.join(TEST_FILE_PATH, "fold_test_protein_arn_atp_mn")
     my_data = af_analysis.Data(data_path)

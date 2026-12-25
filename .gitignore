@@ -1,6 +1,7 @@
 # Tmp files
 tmp*
 external/
+tests/inputs/*/af_analysis_plots
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
