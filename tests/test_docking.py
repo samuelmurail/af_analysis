@@ -598,7 +598,7 @@ def test_ipTM_d0_lig_weighted(af3_data):
 
 def test_ipSAE_lig(af3_data):
     docking.ipSAE_lig(af3_data)
-    assert af3_data.df["ipSAE_lig"].iloc[0] == pytest.approx(0.013443, abs=1e-5)
+    assert af3_data.df["ipSAE_lig"].iloc[0] == pytest.approx(0.012467, abs=1e-5)
     assert af3_data.df["ipSAE_lig"].between(0, 1).all()
     docking.ipSAE_lig(af3_data, weight_avg=True)
     assert af3_data.df["ipSAE_lig"].between(0, 1).all()

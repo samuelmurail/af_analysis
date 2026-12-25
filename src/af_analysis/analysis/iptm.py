@@ -63,12 +63,12 @@ def compute_iptm_d0_values(pae_array, chain_ids, chain_length, chain_type):
     # Define the d0 functions for numbers and arrays; minimum value = 1.0; from Yang and Skolnick, PROTEINS: Structure, Function, and Bioinformatics 57:702–710 (2004)
     def calc_d0(L, pair_type):
         L = float(L)
-        if L < 27:
-            L = 27
         min_value = 1.0
         if pair_type == "nucleic_acid":
             min_value = 2.0
-        d0 = 1.24 * (L - 15) ** (1.0 / 3.0) - 1.8
+        # Below 27 residues the formula is not used: `calc_d0` of the
+        # reference implementation returns 1.0 flat.
+        d0 = 1.24 * (L - 15) ** (1.0 / 3.0) - 1.8 if L > 27 else 1.0
         return max(min_value, d0)
 
     def fun(matrix):
@@ -171,7 +171,9 @@ def compute_ipSAE_matrix(pae_array, pae_cutoff, chain_ids, chain_length, chain_t
     def calc_d0_array(L, pair_type):
         # Convert L to a NumPy array if it isn't already one (enables flexibility in input types)
         L = np.array(L, dtype=float)
-        L = np.maximum(27, L)
+        # 26, not 27: `calc_d0_array` of the reference implementation was
+        # fixed on 2026-01-03 so that its floor is 1.00 and not 1.04.
+        L = np.maximum(26, L)
         min_value = 1.0
 
         if pair_type == "nucleic_acid":
@@ -207,7 +209,9 @@ def compute_ipSAE_matrix(pae_array, pae_cutoff, chain_ids, chain_length, chain_t
                 if (chain_type[i] != "protein" or chain_type[j] != "protein")
                 else "protein"
             )
-            valid_pairs_matrix = sub_pae_array <= pae_cutoff
+            # Strict, as in the reference implementation: a pair whose
+            # PAE is exactly the cutoff is not scored.
+            valid_pairs_matrix = sub_pae_array < pae_cutoff
             n0res_byres_all = np.sum(valid_pairs_matrix, axis=1)
             d0_res = calc_d0_array(n0res_byres_all, type)
 

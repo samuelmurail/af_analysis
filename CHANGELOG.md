@@ -4,7 +4,30 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+
+- `analysis.ipSAE()` disagreed with the
+  [reference implementation](https://github.com/DunbrackLab/IPSAE) on two
+  points, both now aligned. The d0 of a residue clamped the pair count to 27
+  before the Yang and Skolnick formula, for a floor of 1.04, where the
+  reference clamps to 26 for a floor of 1.00; upstream made that change on
+  2026-01-03 and af_analysis had kept the earlier behaviour. And pairs whose
+  PAE was exactly the cutoff were scored, where the reference keeps `<`
+  strictly. ipSAE values move by up to 3e-03 on low-confidence pairs, which
+  is where the d0 floor bites; confident pairs are unchanged. `ipTM_d0` and
+  `ipTM_d0_interface` follow the scalar d0 of the reference as well, which is
+  1.0 flat below 27 residues; no test dataset exercised that path, so their
+  values are unchanged. `ipSAE2` has its own reference and is untouched.
+
 ### Added
+
+- `benchmark/` runs the original implementation of pDockQ2, LIS, ipSAE and
+  reactifpTM on every model of `tests/inputs` and compares it with
+  af_analysis, which is how the two ipSAE differences above were found. Each
+  original is downloaded at a pinned commit, never vendored, and its values
+  are committed to `tests/reference_scores.json` so that
+  `tests/test_reference_scores.py` runs offline. Agreement is exact to the
+  precision each original prints; see `benchmark/README.md`.
 
 - `analysis.reactifpTM()` computes the
   [reactifpTM](https://github.com/hlasimpk/reactifptm) score of every model:

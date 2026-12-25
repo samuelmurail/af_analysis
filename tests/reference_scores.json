@@ -1,0 +1,9294 @@
+{
+ "ipsae": {
+  "af3_local_prot_pep_complex/6zn2_a_b_no_peptide_msa_can/seed-1_sample-4/model.cif": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.0873,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 6.84,
+     "d0dom": 2.58,
+     "d0res": 1.0,
+     "dist1": 7.0,
+     "dist2": 2.0,
+     "ipSAE": 0.012467,
+     "ipSAE_d0chn": 0.371165,
+     "ipSAE_d0dom": 0.077389,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.23526,
+     "n0chn": 353.0,
+     "n0dom": 59.0,
+     "n0res": 1.0,
+     "nres1": 55.0,
+     "nres2": 4.0,
+     "pDockQ": 0.2686,
+     "pDockQ2": 0.0207
+    },
+    {
+     "Chn1": "B",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.0519,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 6.84,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 0.0,
+     "dist2": 0.0,
+     "ipSAE": 0.0,
+     "ipSAE_d0chn": 0.0,
+     "ipSAE_d0dom": 0.0,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.117996,
+     "n0chn": 353.0,
+     "n0dom": 0.0,
+     "n0res": 0.0,
+     "nres1": 0.0,
+     "nres2": 0.0,
+     "pDockQ": 0.2686,
+     "pDockQ2": 0.0173
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.0696,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 6.84,
+     "d0dom": 2.58,
+     "d0res": 1.0,
+     "dist1": 7.0,
+     "dist2": 2.0,
+     "ipSAE": 0.012467,
+     "ipSAE_d0chn": 0.371165,
+     "ipSAE_d0dom": 0.077389,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.23526,
+     "n0chn": 353.0,
+     "n0dom": 59.0,
+     "n0res": 1.0,
+     "nres1": 55.0,
+     "nres2": 4.0,
+     "pDockQ": 0.2686,
+     "pDockQ2": 0.0207
+    }
+   ]
+  },
+  "af3_local_prot_pep_complex/6zn2_a_b_no_peptide_msa_can/seed-2_sample-2/model.cif": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.0208,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 6.84,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 0.0,
+     "dist2": 0.0,
+     "ipSAE": 0.0,
+     "ipSAE_d0chn": 0.0,
+     "ipSAE_d0dom": 0.0,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.158771,
+     "n0chn": 353.0,
+     "n0dom": 0.0,
+     "n0res": 0.0,
+     "nres1": 0.0,
+     "nres2": 0.0,
+     "pDockQ": 0.3014,
+     "pDockQ2": 0.0172
+    },
+    {
+     "Chn1": "B",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.0,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 6.84,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 0.0,
+     "dist2": 0.0,
+     "ipSAE": 0.0,
+     "ipSAE_d0chn": 0.0,
+     "ipSAE_d0dom": 0.0,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.095809,
+     "n0chn": 353.0,
+     "n0dom": 0.0,
+     "n0res": 0.0,
+     "nres1": 0.0,
+     "nres2": 0.0,
+     "pDockQ": 0.3014,
+     "pDockQ2": 0.0155
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.0104,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 6.84,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 0.0,
+     "dist2": 0.0,
+     "ipSAE": 0.0,
+     "ipSAE_d0chn": 0.0,
+     "ipSAE_d0dom": 0.0,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.158771,
+     "n0chn": 353.0,
+     "n0dom": 0.0,
+     "n0res": 0.0,
+     "nres1": 0.0,
+     "nres2": 0.0,
+     "pDockQ": 0.3014,
+     "pDockQ2": 0.0172
+    }
+   ]
+  },
+  "af3_local_prot_pep_complex/6zn2_a_b_no_peptide_msa_can/seed-4_sample-1/model.cif": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.0329,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 6.84,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 0.0,
+     "dist2": 0.0,
+     "ipSAE": 0.0,
+     "ipSAE_d0chn": 0.0,
+     "ipSAE_d0dom": 0.0,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.223634,
+     "n0chn": 353.0,
+     "n0dom": 0.0,
+     "n0res": 0.0,
+     "nres1": 0.0,
+     "nres2": 0.0,
+     "pDockQ": 0.2481,
+     "pDockQ2": 0.0163
+    },
+    {
+     "Chn1": "B",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.0369,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 6.84,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 0.0,
+     "dist2": 0.0,
+     "ipSAE": 0.0,
+     "ipSAE_d0chn": 0.0,
+     "ipSAE_d0dom": 0.0,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.092699,
+     "n0chn": 353.0,
+     "n0dom": 0.0,
+     "n0res": 0.0,
+     "nres1": 0.0,
+     "nres2": 0.0,
+     "pDockQ": 0.2481,
+     "pDockQ2": 0.0147
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.0349,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 6.84,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 0.0,
+     "dist2": 0.0,
+     "ipSAE": 0.0,
+     "ipSAE_d0chn": 0.0,
+     "ipSAE_d0dom": 0.0,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.223634,
+     "n0chn": 353.0,
+     "n0dom": 0.0,
+     "n0res": 0.0,
+     "nres1": 0.0,
+     "nres2": 0.0,
+     "pDockQ": 0.2481,
+     "pDockQ2": 0.0163
+    }
+   ]
+  },
+  "af3_local_prot_pep_complex/7adt_a_u_no_peptide_msa_can/seed-1_sample-0/model.cif": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "U",
+     "Dist": 10.0,
+     "LIS": 0.3524,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 4.95,
+     "d0dom": 4.58,
+     "d0res": 1.0,
+     "dist1": 40.0,
+     "dist2": 22.0,
+     "ipSAE": 0.039607,
+     "ipSAE_d0chn": 0.47123,
+     "ipSAE_d0dom": 0.435205,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.426236,
+     "n0chn": 176.0,
+     "n0dom": 151.0,
+     "n0res": 24.0,
+     "nres1": 124.0,
+     "nres2": 27.0,
+     "pDockQ": 0.1923,
+     "pDockQ2": 0.1202
+    },
+    {
+     "Chn1": "U",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.2217,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 4.95,
+     "d0dom": 4.01,
+     "d0res": 3.36,
+     "dist1": 20.0,
+     "dist2": 36.0,
+     "ipSAE": 0.161474,
+     "ipSAE_d0chn": 0.295232,
+     "ipSAE_d0dom": 0.218012,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.235139,
+     "n0chn": 176.0,
+     "n0dom": 118.0,
+     "n0res": 87.0,
+     "nres1": 21.0,
+     "nres2": 97.0,
+     "pDockQ": 0.1923,
+     "pDockQ2": 0.0772
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "U",
+     "Dist": 10.0,
+     "LIS": 0.287,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 4.95,
+     "d0dom": 4.58,
+     "d0res": 3.36,
+     "dist1": 40.0,
+     "dist2": 22.0,
+     "ipSAE": 0.161474,
+     "ipSAE_d0chn": 0.47123,
+     "ipSAE_d0dom": 0.435205,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.426236,
+     "n0chn": 176.0,
+     "n0dom": 151.0,
+     "n0res": 87.0,
+     "nres1": 124.0,
+     "nres2": 27.0,
+     "pDockQ": 0.1923,
+     "pDockQ2": 0.1202
+    }
+   ]
+  },
+  "af3_local_prot_pep_complex/7adt_a_u_no_peptide_msa_can/seed-5_sample-4/model.cif": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "U",
+     "Dist": 10.0,
+     "LIS": 0.337,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 4.95,
+     "d0dom": 4.55,
+     "d0res": 1.0,
+     "dist1": 40.0,
+     "dist2": 24.0,
+     "ipSAE": 0.031868,
+     "ipSAE_d0chn": 0.417929,
+     "ipSAE_d0dom": 0.380234,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.372456,
+     "n0chn": 176.0,
+     "n0dom": 149.0,
+     "n0res": 23.0,
+     "nres1": 124.0,
+     "nres2": 25.0,
+     "pDockQ": 0.2029,
+     "pDockQ2": 0.0972
+    },
+    {
+     "Chn1": "U",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.1948,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 4.95,
+     "d0dom": 3.76,
+     "d0res": 3.08,
+     "dist1": 21.0,
+     "dist2": 32.0,
+     "ipSAE": 0.133469,
+     "ipSAE_d0chn": 0.280494,
+     "ipSAE_d0dom": 0.185346,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.214741,
+     "n0chn": 176.0,
+     "n0dom": 105.0,
+     "n0res": 76.0,
+     "nres1": 22.0,
+     "nres2": 83.0,
+     "pDockQ": 0.2029,
+     "pDockQ2": 0.0628
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "U",
+     "Dist": 10.0,
+     "LIS": 0.2659,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 4.95,
+     "d0dom": 4.55,
+     "d0res": 3.08,
+     "dist1": 40.0,
+     "dist2": 24.0,
+     "ipSAE": 0.133469,
+     "ipSAE_d0chn": 0.417929,
+     "ipSAE_d0dom": 0.380234,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.372456,
+     "n0chn": 176.0,
+     "n0dom": 149.0,
+     "n0res": 76.0,
+     "nres1": 124.0,
+     "nres2": 25.0,
+     "pDockQ": 0.2029,
+     "pDockQ2": 0.0972
+    }
+   ]
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_001_alphafold2_multimer_v3_model_5_seed_002.pdb": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.4633,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 3.0,
+     "d0res": 1.87,
+     "dist1": 27.0,
+     "dist2": 28.0,
+     "ipSAE": 0.309192,
+     "ipSAE_d0chn": 0.529505,
+     "ipSAE_d0dom": 0.492353,
+     "ipTM_af": 0.6,
+     "ipTM_d0chn": 0.518804,
+     "n0chn": 84.0,
+     "n0dom": 73.0,
+     "n0res": 41.0,
+     "nres1": 31.0,
+     "nres2": 42.0,
+     "pDockQ": 0.1383,
+     "pDockQ2": 0.1649
+    },
+    {
+     "Chn1": "B",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.4598,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 3.08,
+     "d0res": 1.87,
+     "dist1": 27.0,
+     "dist2": 27.0,
+     "ipSAE": 0.309226,
+     "ipSAE_d0chn": 0.529211,
+     "ipSAE_d0dom": 0.503041,
+     "ipTM_af": 0.6,
+     "ipTM_d0chn": 0.518532,
+     "n0chn": 84.0,
+     "n0dom": 76.0,
+     "n0res": 41.0,
+     "nres1": 34.0,
+     "nres2": 42.0,
+     "pDockQ": 0.1383,
+     "pDockQ2": 0.1646
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.4616,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.29,
+     "d0dom": 3.08,
+     "d0res": 1.87,
+     "dist1": 27.0,
+     "dist2": 28.0,
+     "ipSAE": 0.309226,
+     "ipSAE_d0chn": 0.529505,
+     "ipSAE_d0dom": 0.503041,
+     "ipTM_af": 0.6,
+     "ipTM_d0chn": 0.518804,
+     "n0chn": 84.0,
+     "n0dom": 76.0,
+     "n0res": 41.0,
+     "nres1": 42.0,
+     "nres2": 42.0,
+     "pDockQ": 0.1383,
+     "pDockQ2": 0.1649
+    }
+   ]
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_002_alphafold2_multimer_v3_model_5_seed_007.pdb": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.4811,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 2.97,
+     "d0res": 1.87,
+     "dist1": 27.0,
+     "dist2": 27.0,
+     "ipSAE": 0.31366,
+     "ipSAE_d0chn": 0.532678,
+     "ipSAE_d0dom": 0.492424,
+     "ipTM_af": 0.6,
+     "ipTM_d0chn": 0.521172,
+     "n0chn": 84.0,
+     "n0dom": 72.0,
+     "n0res": 41.0,
+     "nres1": 31.0,
+     "nres2": 41.0,
+     "pDockQ": 0.1426,
+     "pDockQ2": 0.1773
+    },
+    {
+     "Chn1": "B",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.4828,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 2.97,
+     "d0res": 1.87,
+     "dist1": 27.0,
+     "dist2": 28.0,
+     "ipSAE": 0.314702,
+     "ipSAE_d0chn": 0.533822,
+     "ipSAE_d0dom": 0.4936,
+     "ipTM_af": 0.6,
+     "ipTM_d0chn": 0.522224,
+     "n0chn": 84.0,
+     "n0dom": 72.0,
+     "n0res": 41.0,
+     "nres1": 31.0,
+     "nres2": 41.0,
+     "pDockQ": 0.1426,
+     "pDockQ2": 0.1795
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.4819,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.29,
+     "d0dom": 2.97,
+     "d0res": 1.87,
+     "dist1": 28.0,
+     "dist2": 27.0,
+     "ipSAE": 0.314702,
+     "ipSAE_d0chn": 0.533822,
+     "ipSAE_d0dom": 0.4936,
+     "ipTM_af": 0.6,
+     "ipTM_d0chn": 0.522224,
+     "n0chn": 84.0,
+     "n0dom": 72.0,
+     "n0res": 41.0,
+     "nres1": 41.0,
+     "nres2": 41.0,
+     "pDockQ": 0.1426,
+     "pDockQ2": 0.1795
+    }
+   ]
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_003_alphafold2_multimer_v3_model_5_seed_003.pdb": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.4464,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 2.97,
+     "d0res": 1.87,
+     "dist1": 27.0,
+     "dist2": 28.0,
+     "ipSAE": 0.294852,
+     "ipSAE_d0chn": 0.510804,
+     "ipSAE_d0dom": 0.470271,
+     "ipTM_af": 0.59,
+     "ipTM_d0chn": 0.5003,
+     "n0chn": 84.0,
+     "n0dom": 72.0,
+     "n0res": 41.0,
+     "nres1": 30.0,
+     "nres2": 42.0,
+     "pDockQ": 0.1415,
+     "pDockQ2": 0.164
+    },
+    {
+     "Chn1": "B",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.4464,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 2.97,
+     "d0res": 1.87,
+     "dist1": 27.0,
+     "dist2": 28.0,
+     "ipSAE": 0.294723,
+     "ipSAE_d0chn": 0.510646,
+     "ipSAE_d0dom": 0.470137,
+     "ipTM_af": 0.59,
+     "ipTM_d0chn": 0.500048,
+     "n0chn": 84.0,
+     "n0dom": 72.0,
+     "n0res": 41.0,
+     "nres1": 30.0,
+     "nres2": 42.0,
+     "pDockQ": 0.1415,
+     "pDockQ2": 0.1669
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.4464,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.29,
+     "d0dom": 2.97,
+     "d0res": 1.87,
+     "dist1": 28.0,
+     "dist2": 28.0,
+     "ipSAE": 0.294852,
+     "ipSAE_d0chn": 0.510804,
+     "ipSAE_d0dom": 0.470271,
+     "ipTM_af": 0.59,
+     "ipTM_d0chn": 0.5003,
+     "n0chn": 84.0,
+     "n0dom": 72.0,
+     "n0res": 41.0,
+     "nres1": 42.0,
+     "nres2": 42.0,
+     "pDockQ": 0.1415,
+     "pDockQ2": 0.1669
+    }
+   ]
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_004_alphafold2_multimer_v3_model_5_seed_006.pdb": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.4416,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 2.94,
+     "d0res": 1.87,
+     "dist1": 27.0,
+     "dist2": 29.0,
+     "ipSAE": 0.290246,
+     "ipSAE_d0chn": 0.504399,
+     "ipSAE_d0dom": 0.460199,
+     "ipTM_af": 0.58,
+     "ipTM_d0chn": 0.493823,
+     "n0chn": 84.0,
+     "n0dom": 71.0,
+     "n0res": 41.0,
+     "nres1": 30.0,
+     "nres2": 41.0,
+     "pDockQ": 0.1392,
+     "pDockQ2": 0.1439
+    },
+    {
+     "Chn1": "B",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.4406,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 2.94,
+     "d0res": 1.87,
+     "dist1": 27.0,
+     "dist2": 28.0,
+     "ipSAE": 0.290403,
+     "ipSAE_d0chn": 0.503659,
+     "ipSAE_d0dom": 0.459677,
+     "ipTM_af": 0.58,
+     "ipTM_d0chn": 0.493108,
+     "n0chn": 84.0,
+     "n0dom": 71.0,
+     "n0res": 41.0,
+     "nres1": 30.0,
+     "nres2": 41.0,
+     "pDockQ": 0.1392,
+     "pDockQ2": 0.1462
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.4411,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.29,
+     "d0dom": 2.94,
+     "d0res": 1.87,
+     "dist1": 28.0,
+     "dist2": 29.0,
+     "ipSAE": 0.290403,
+     "ipSAE_d0chn": 0.504399,
+     "ipSAE_d0dom": 0.460199,
+     "ipTM_af": 0.58,
+     "ipTM_d0chn": 0.493823,
+     "n0chn": 84.0,
+     "n0dom": 71.0,
+     "n0res": 41.0,
+     "nres1": 41.0,
+     "nres2": 41.0,
+     "pDockQ": 0.1392,
+     "pDockQ2": 0.1462
+    }
+   ]
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_005_alphafold2_multimer_v3_model_5_seed_004.pdb": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.4351,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 2.89,
+     "d0res": 1.78,
+     "dist1": 26.0,
+     "dist2": 29.0,
+     "ipSAE": 0.255869,
+     "ipSAE_d0chn": 0.488587,
+     "ipSAE_d0dom": 0.435711,
+     "ipTM_af": 0.56,
+     "ipTM_d0chn": 0.459478,
+     "n0chn": 84.0,
+     "n0dom": 69.0,
+     "n0res": 39.0,
+     "nres1": 30.0,
+     "nres2": 39.0,
+     "pDockQ": 0.137,
+     "pDockQ2": 0.1446
+    },
+    {
+     "Chn1": "B",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.4343,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 2.94,
+     "d0res": 1.83,
+     "dist1": 28.0,
+     "dist2": 29.0,
+     "ipSAE": 0.260208,
+     "ipSAE_d0chn": 0.481388,
+     "ipSAE_d0dom": 0.436909,
+     "ipTM_af": 0.56,
+     "ipTM_d0chn": 0.462064,
+     "n0chn": 84.0,
+     "n0dom": 71.0,
+     "n0res": 40.0,
+     "nres1": 31.0,
+     "nres2": 40.0,
+     "pDockQ": 0.137,
+     "pDockQ2": 0.1451
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.4347,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.29,
+     "d0dom": 2.94,
+     "d0res": 1.83,
+     "dist1": 29.0,
+     "dist2": 29.0,
+     "ipSAE": 0.260208,
+     "ipSAE_d0chn": 0.488587,
+     "ipSAE_d0dom": 0.436909,
+     "ipTM_af": 0.56,
+     "ipTM_d0chn": 0.462064,
+     "n0chn": 84.0,
+     "n0dom": 71.0,
+     "n0res": 40.0,
+     "nres1": 40.0,
+     "nres2": 39.0,
+     "pDockQ": 0.137,
+     "pDockQ2": 0.1451
+    }
+   ]
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_006_alphafold2_multimer_v3_model_5_seed_000.pdb": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.4179,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 2.92,
+     "d0res": 1.78,
+     "dist1": 26.0,
+     "dist2": 28.0,
+     "ipSAE": 0.24113,
+     "ipSAE_d0chn": 0.469891,
+     "ipSAE_d0dom": 0.421225,
+     "ipTM_af": 0.54,
+     "ipTM_d0chn": 0.442004,
+     "n0chn": 84.0,
+     "n0dom": 70.0,
+     "n0res": 39.0,
+     "nres1": 31.0,
+     "nres2": 39.0,
+     "pDockQ": 0.1209,
+     "pDockQ2": 0.1197
+    },
+    {
+     "Chn1": "B",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.4178,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 2.92,
+     "d0res": 1.78,
+     "dist1": 26.0,
+     "dist2": 28.0,
+     "ipSAE": 0.239374,
+     "ipSAE_d0chn": 0.467693,
+     "ipSAE_d0dom": 0.419052,
+     "ipTM_af": 0.54,
+     "ipTM_d0chn": 0.440007,
+     "n0chn": 84.0,
+     "n0dom": 70.0,
+     "n0res": 39.0,
+     "nres1": 31.0,
+     "nres2": 39.0,
+     "pDockQ": 0.1209,
+     "pDockQ2": 0.1215
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.4179,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.29,
+     "d0dom": 2.92,
+     "d0res": 1.78,
+     "dist1": 28.0,
+     "dist2": 28.0,
+     "ipSAE": 0.24113,
+     "ipSAE_d0chn": 0.469891,
+     "ipSAE_d0dom": 0.421225,
+     "ipTM_af": 0.54,
+     "ipTM_d0chn": 0.442004,
+     "n0chn": 84.0,
+     "n0dom": 70.0,
+     "n0res": 39.0,
+     "nres1": 39.0,
+     "nres2": 39.0,
+     "pDockQ": 0.1209,
+     "pDockQ2": 0.1215
+    }
+   ]
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_007_alphafold2_multimer_v3_model_5_seed_001.pdb": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1984,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 2.51,
+     "d0res": 1.26,
+     "dist1": 20.0,
+     "dist2": 21.0,
+     "ipSAE": 0.031434,
+     "ipSAE_d0chn": 0.17671,
+     "ipSAE_d0dom": 0.112641,
+     "ipTM_af": 0.33,
+     "ipTM_d0chn": 0.142087,
+     "n0chn": 84.0,
+     "n0dom": 57.0,
+     "n0res": 30.0,
+     "nres1": 26.0,
+     "nres2": 31.0,
+     "pDockQ": 0.0715,
+     "pDockQ2": 0.0253
+    },
+    {
+     "Chn1": "B",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.2014,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 2.54,
+     "d0res": 1.19,
+     "dist1": 20.0,
+     "dist2": 20.0,
+     "ipSAE": 0.028615,
+     "ipSAE_d0chn": 0.178999,
+     "ipSAE_d0dom": 0.116921,
+     "ipTM_af": 0.33,
+     "ipTM_d0chn": 0.141304,
+     "n0chn": 84.0,
+     "n0dom": 58.0,
+     "n0res": 29.0,
+     "nres1": 27.0,
+     "nres2": 31.0,
+     "pDockQ": 0.0715,
+     "pDockQ2": 0.0255
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1999,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.29,
+     "d0dom": 2.54,
+     "d0res": 1.26,
+     "dist1": 20.0,
+     "dist2": 21.0,
+     "ipSAE": 0.031434,
+     "ipSAE_d0chn": 0.178999,
+     "ipSAE_d0dom": 0.116921,
+     "ipTM_af": 0.33,
+     "ipTM_d0chn": 0.142087,
+     "n0chn": 84.0,
+     "n0dom": 58.0,
+     "n0res": 30.0,
+     "nres1": 31.0,
+     "nres2": 31.0,
+     "pDockQ": 0.0715,
+     "pDockQ2": 0.0255
+    }
+   ]
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_008_alphafold2_multimer_v3_model_5_seed_005.pdb": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1863,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 2.29,
+     "d0res": 1.12,
+     "dist1": 19.0,
+     "dist2": 19.0,
+     "ipSAE": 0.023568,
+     "ipSAE_d0chn": 0.168906,
+     "ipSAE_d0dom": 0.091435,
+     "ipTM_af": 0.32,
+     "ipTM_d0chn": 0.132292,
+     "n0chn": 84.0,
+     "n0dom": 51.0,
+     "n0res": 28.0,
+     "nres1": 22.0,
+     "nres2": 29.0,
+     "pDockQ": 0.0823,
+     "pDockQ2": 0.0212
+    },
+    {
+     "Chn1": "B",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.19,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 2.41,
+     "d0res": 1.12,
+     "dist1": 20.0,
+     "dist2": 21.0,
+     "ipSAE": 0.023802,
+     "ipSAE_d0chn": 0.170314,
+     "ipSAE_d0dom": 0.100325,
+     "ipTM_af": 0.32,
+     "ipTM_d0chn": 0.133056,
+     "n0chn": 84.0,
+     "n0dom": 54.0,
+     "n0res": 28.0,
+     "nres1": 25.0,
+     "nres2": 29.0,
+     "pDockQ": 0.0823,
+     "pDockQ2": 0.0215
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1881,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.29,
+     "d0dom": 2.41,
+     "d0res": 1.12,
+     "dist1": 21.0,
+     "dist2": 20.0,
+     "ipSAE": 0.023802,
+     "ipSAE_d0chn": 0.170314,
+     "ipSAE_d0dom": 0.100325,
+     "ipTM_af": 0.32,
+     "ipTM_d0chn": 0.133056,
+     "n0chn": 84.0,
+     "n0dom": 54.0,
+     "n0res": 28.0,
+     "nres1": 29.0,
+     "nres2": 29.0,
+     "pDockQ": 0.0823,
+     "pDockQ2": 0.0215
+    }
+   ]
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_009_alphafold2_multimer_v3_model_4_seed_002.pdb": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1971,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 2.51,
+     "d0res": 1.12,
+     "dist1": 24.0,
+     "dist2": 23.0,
+     "ipSAE": 0.028943,
+     "ipSAE_d0chn": 0.196103,
+     "ipSAE_d0dom": 0.127103,
+     "ipTM_af": 0.31,
+     "ipTM_d0chn": 0.150401,
+     "n0chn": 84.0,
+     "n0dom": 57.0,
+     "n0res": 28.0,
+     "nres1": 29.0,
+     "nres2": 28.0,
+     "pDockQ": 0.0558,
+     "pDockQ2": 0.044
+    },
+    {
+     "Chn1": "B",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.1976,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 2.51,
+     "d0res": 1.04,
+     "dist1": 24.0,
+     "dist2": 23.0,
+     "ipSAE": 0.025488,
+     "ipSAE_d0chn": 0.198395,
+     "ipSAE_d0dom": 0.128555,
+     "ipTM_af": 0.31,
+     "ipTM_d0chn": 0.149085,
+     "n0chn": 84.0,
+     "n0dom": 57.0,
+     "n0res": 27.0,
+     "nres1": 29.0,
+     "nres2": 28.0,
+     "pDockQ": 0.0558,
+     "pDockQ2": 0.0441
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1973,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.29,
+     "d0dom": 2.51,
+     "d0res": 1.12,
+     "dist1": 24.0,
+     "dist2": 24.0,
+     "ipSAE": 0.028943,
+     "ipSAE_d0chn": 0.198395,
+     "ipSAE_d0dom": 0.128555,
+     "ipTM_af": 0.31,
+     "ipTM_d0chn": 0.150401,
+     "n0chn": 84.0,
+     "n0dom": 57.0,
+     "n0res": 28.0,
+     "nres1": 29.0,
+     "nres2": 29.0,
+     "pDockQ": 0.0558,
+     "pDockQ2": 0.0441
+    }
+   ]
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_010_alphafold2_multimer_v3_model_4_seed_004.pdb": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1869,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 2.44,
+     "d0res": 1.0,
+     "dist1": 23.0,
+     "dist2": 22.0,
+     "ipSAE": 0.020843,
+     "ipSAE_d0chn": 0.180829,
+     "ipSAE_d0dom": 0.110231,
+     "ipTM_af": 0.3,
+     "ipTM_d0chn": 0.134582,
+     "n0chn": 84.0,
+     "n0dom": 55.0,
+     "n0res": 26.0,
+     "nres1": 29.0,
+     "nres2": 26.0,
+     "pDockQ": 0.0524,
+     "pDockQ2": 0.0403
+    },
+    {
+     "Chn1": "B",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.1896,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 2.48,
+     "d0res": 1.0,
+     "dist1": 23.0,
+     "dist2": 22.0,
+     "ipSAE": 0.021313,
+     "ipSAE_d0chn": 0.186607,
+     "ipSAE_d0dom": 0.116323,
+     "ipTM_af": 0.3,
+     "ipTM_d0chn": 0.137338,
+     "n0chn": 84.0,
+     "n0dom": 56.0,
+     "n0res": 9.0,
+     "nres1": 29.0,
+     "nres2": 27.0,
+     "pDockQ": 0.0524,
+     "pDockQ2": 0.0405
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1883,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.29,
+     "d0dom": 2.48,
+     "d0res": 1.0,
+     "dist1": 23.0,
+     "dist2": 23.0,
+     "ipSAE": 0.021313,
+     "ipSAE_d0chn": 0.186607,
+     "ipSAE_d0dom": 0.116323,
+     "ipTM_af": 0.3,
+     "ipTM_d0chn": 0.137338,
+     "n0chn": 84.0,
+     "n0dom": 56.0,
+     "n0res": 9.0,
+     "nres1": 29.0,
+     "nres2": 29.0,
+     "pDockQ": 0.0524,
+     "pDockQ2": 0.0405
+    }
+   ]
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_011_alphafold2_multimer_v3_model_4_seed_006.pdb": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1775,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 2.41,
+     "d0res": 1.0,
+     "dist1": 23.0,
+     "dist2": 19.0,
+     "ipSAE": 0.021439,
+     "ipSAE_d0chn": 0.18964,
+     "ipSAE_d0dom": 0.111905,
+     "ipTM_af": 0.27,
+     "ipTM_d0chn": 0.122204,
+     "n0chn": 84.0,
+     "n0dom": 54.0,
+     "n0res": 7.0,
+     "nres1": 29.0,
+     "nres2": 25.0,
+     "pDockQ": 0.0509,
+     "pDockQ2": 0.0361
+    },
+    {
+     "Chn1": "B",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.1774,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 2.41,
+     "d0res": 1.0,
+     "dist1": 23.0,
+     "dist2": 21.0,
+     "ipSAE": 0.021034,
+     "ipSAE_d0chn": 0.185262,
+     "ipSAE_d0dom": 0.109504,
+     "ipTM_af": 0.27,
+     "ipTM_d0chn": 0.123073,
+     "n0chn": 84.0,
+     "n0dom": 54.0,
+     "n0res": 8.0,
+     "nres1": 29.0,
+     "nres2": 25.0,
+     "pDockQ": 0.0509,
+     "pDockQ2": 0.0363
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1774,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.29,
+     "d0dom": 2.41,
+     "d0res": 1.0,
+     "dist1": 23.0,
+     "dist2": 23.0,
+     "ipSAE": 0.021439,
+     "ipSAE_d0chn": 0.18964,
+     "ipSAE_d0dom": 0.111905,
+     "ipTM_af": 0.27,
+     "ipTM_d0chn": 0.123073,
+     "n0chn": 84.0,
+     "n0dom": 54.0,
+     "n0res": 7.0,
+     "nres1": 29.0,
+     "nres2": 29.0,
+     "pDockQ": 0.0509,
+     "pDockQ2": 0.0363
+    }
+   ]
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_012_alphafold2_multimer_v3_model_3_seed_001.pdb": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1717,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 2.01,
+     "d0res": 1.0,
+     "dist1": 16.0,
+     "dist2": 16.0,
+     "ipSAE": 0.016958,
+     "ipSAE_d0chn": 0.15486,
+     "ipSAE_d0dom": 0.064787,
+     "ipTM_af": 0.24,
+     "ipTM_d0chn": 0.089135,
+     "n0chn": 84.0,
+     "n0dom": 44.0,
+     "n0res": 14.0,
+     "nres1": 22.0,
+     "nres2": 22.0,
+     "pDockQ": 0.0485,
+     "pDockQ2": 0.0197
+    },
+    {
+     "Chn1": "B",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.1729,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 2.01,
+     "d0res": 1.0,
+     "dist1": 17.0,
+     "dist2": 16.0,
+     "ipSAE": 0.017311,
+     "ipSAE_d0chn": 0.157957,
+     "ipSAE_d0dom": 0.066124,
+     "ipTM_af": 0.24,
+     "ipTM_d0chn": 0.089808,
+     "n0chn": 84.0,
+     "n0dom": 44.0,
+     "n0res": 13.0,
+     "nres1": 22.0,
+     "nres2": 22.0,
+     "pDockQ": 0.0485,
+     "pDockQ2": 0.0195
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1723,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.29,
+     "d0dom": 2.01,
+     "d0res": 1.0,
+     "dist1": 16.0,
+     "dist2": 17.0,
+     "ipSAE": 0.017311,
+     "ipSAE_d0chn": 0.157957,
+     "ipSAE_d0dom": 0.066124,
+     "ipTM_af": 0.24,
+     "ipTM_d0chn": 0.089808,
+     "n0chn": 84.0,
+     "n0dom": 44.0,
+     "n0res": 13.0,
+     "nres1": 22.0,
+     "nres2": 22.0,
+     "pDockQ": 0.0485,
+     "pDockQ2": 0.0197
+    }
+   ]
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_013_alphafold2_multimer_v3_model_4_seed_003.pdb": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1347,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.83,
+     "d0res": 1.0,
+     "dist1": 17.0,
+     "dist2": 12.0,
+     "ipSAE": 0.01683,
+     "ipSAE_d0chn": 0.154414,
+     "ipSAE_d0dom": 0.053818,
+     "ipTM_af": 0.22,
+     "ipTM_d0chn": 0.088285,
+     "n0chn": 84.0,
+     "n0dom": 40.0,
+     "n0res": 5.0,
+     "nres1": 23.0,
+     "nres2": 17.0,
+     "pDockQ": 0.0419,
+     "pDockQ2": 0.0239
+    },
+    {
+     "Chn1": "B",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.1336,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.78,
+     "d0res": 1.0,
+     "dist1": 16.0,
+     "dist2": 12.0,
+     "ipSAE": 0.016019,
+     "ipSAE_d0chn": 0.147314,
+     "ipSAE_d0dom": 0.048674,
+     "ipTM_af": 0.22,
+     "ipTM_d0chn": 0.088334,
+     "n0chn": 84.0,
+     "n0dom": 39.0,
+     "n0res": 13.0,
+     "nres1": 22.0,
+     "nres2": 17.0,
+     "pDockQ": 0.0419,
+     "pDockQ2": 0.0238
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1342,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.29,
+     "d0dom": 1.83,
+     "d0res": 1.0,
+     "dist1": 17.0,
+     "dist2": 16.0,
+     "ipSAE": 0.01683,
+     "ipSAE_d0chn": 0.154414,
+     "ipSAE_d0dom": 0.053818,
+     "ipTM_af": 0.22,
+     "ipTM_d0chn": 0.088334,
+     "n0chn": 84.0,
+     "n0dom": 40.0,
+     "n0res": 5.0,
+     "nres1": 23.0,
+     "nres2": 22.0,
+     "pDockQ": 0.0419,
+     "pDockQ2": 0.0239
+    }
+   ]
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_014_alphafold2_multimer_v3_model_4_seed_007.pdb": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1217,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.26,
+     "d0res": 1.0,
+     "dist1": 12.0,
+     "dist2": 10.0,
+     "ipSAE": 0.017023,
+     "ipSAE_d0chn": 0.157208,
+     "ipSAE_d0dom": 0.026676,
+     "ipTM_af": 0.2,
+     "ipTM_d0chn": 0.077385,
+     "n0chn": 84.0,
+     "n0dom": 30.0,
+     "n0res": 3.0,
+     "nres1": 16.0,
+     "nres2": 14.0,
+     "pDockQ": 0.0362,
+     "pDockQ2": 0.0208
+    },
+    {
+     "Chn1": "B",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.1217,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.32,
+     "d0res": 1.0,
+     "dist1": 14.0,
+     "dist2": 9.0,
+     "ipSAE": 0.015696,
+     "ipSAE_d0chn": 0.146078,
+     "ipSAE_d0dom": 0.027202,
+     "ipTM_af": 0.2,
+     "ipTM_d0chn": 0.077255,
+     "n0chn": 84.0,
+     "n0dom": 31.0,
+     "n0res": 4.0,
+     "nres1": 18.0,
+     "nres2": 13.0,
+     "pDockQ": 0.0362,
+     "pDockQ2": 0.0209
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1217,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.29,
+     "d0dom": 1.32,
+     "d0res": 1.0,
+     "dist1": 12.0,
+     "dist2": 14.0,
+     "ipSAE": 0.017023,
+     "ipSAE_d0chn": 0.157208,
+     "ipSAE_d0dom": 0.027202,
+     "ipTM_af": 0.2,
+     "ipTM_d0chn": 0.077385,
+     "n0chn": 84.0,
+     "n0dom": 31.0,
+     "n0res": 3.0,
+     "nres1": 16.0,
+     "nres2": 18.0,
+     "pDockQ": 0.0362,
+     "pDockQ2": 0.0209
+    }
+   ]
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_015_alphafold2_multimer_v3_model_3_seed_000.pdb": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.0824,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 6.0,
+     "dist2": 4.0,
+     "ipSAE": 0.014689,
+     "ipSAE_d0chn": 0.138653,
+     "ipSAE_d0dom": 0.014689,
+     "ipTM_af": 0.16,
+     "ipTM_d0chn": 0.055497,
+     "n0chn": 84.0,
+     "n0dom": 11.0,
+     "n0res": 1.0,
+     "nres1": 6.0,
+     "nres2": 5.0,
+     "pDockQ": 0.03,
+     "pDockQ2": 0.0137
+    },
+    {
+     "Chn1": "B",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.0849,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 5.0,
+     "dist2": 4.0,
+     "ipSAE": 0.012309,
+     "ipSAE_d0chn": 0.118204,
+     "ipSAE_d0dom": 0.012309,
+     "ipTM_af": 0.16,
+     "ipTM_d0chn": 0.055898,
+     "n0chn": 84.0,
+     "n0dom": 11.0,
+     "n0res": 2.0,
+     "nres1": 6.0,
+     "nres2": 5.0,
+     "pDockQ": 0.03,
+     "pDockQ2": 0.0136
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.0837,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 6.0,
+     "dist2": 5.0,
+     "ipSAE": 0.014689,
+     "ipSAE_d0chn": 0.138653,
+     "ipSAE_d0dom": 0.014689,
+     "ipTM_af": 0.16,
+     "ipTM_d0chn": 0.055898,
+     "n0chn": 84.0,
+     "n0dom": 11.0,
+     "n0res": 1.0,
+     "nres1": 6.0,
+     "nres2": 6.0,
+     "pDockQ": 0.03,
+     "pDockQ2": 0.0137
+    }
+   ]
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_016_alphafold2_multimer_v3_model_4_seed_000.pdb": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1001,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 7.0,
+     "dist2": 5.0,
+     "ipSAE": 0.014931,
+     "ipSAE_d0chn": 0.140121,
+     "ipSAE_d0dom": 0.014931,
+     "ipTM_af": 0.16,
+     "ipTM_d0chn": 0.061069,
+     "n0chn": 84.0,
+     "n0dom": 15.0,
+     "n0res": 3.0,
+     "nres1": 10.0,
+     "nres2": 5.0,
+     "pDockQ": 0.0297,
+     "pDockQ2": 0.0153
+    },
+    {
+     "Chn1": "B",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.0996,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 8.0,
+     "dist2": 5.0,
+     "ipSAE": 0.01516,
+     "ipSAE_d0chn": 0.142519,
+     "ipSAE_d0dom": 0.01516,
+     "ipTM_af": 0.16,
+     "ipTM_d0chn": 0.060825,
+     "n0chn": 84.0,
+     "n0dom": 16.0,
+     "n0res": 1.0,
+     "nres1": 11.0,
+     "nres2": 5.0,
+     "pDockQ": 0.0297,
+     "pDockQ2": 0.0153
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.0999,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 7.0,
+     "dist2": 8.0,
+     "ipSAE": 0.01516,
+     "ipSAE_d0chn": 0.142519,
+     "ipSAE_d0dom": 0.01516,
+     "ipTM_af": 0.16,
+     "ipTM_d0chn": 0.061069,
+     "n0chn": 84.0,
+     "n0dom": 16.0,
+     "n0res": 1.0,
+     "nres1": 10.0,
+     "nres2": 11.0,
+     "pDockQ": 0.0297,
+     "pDockQ2": 0.0153
+    }
+   ]
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_017_alphafold2_multimer_v3_model_3_seed_006.pdb": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.0966,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 9.0,
+     "dist2": 5.0,
+     "ipSAE": 0.01334,
+     "ipSAE_d0chn": 0.127392,
+     "ipSAE_d0dom": 0.01334,
+     "ipTM_af": 0.15,
+     "ipTM_d0chn": 0.054152,
+     "n0chn": 84.0,
+     "n0dom": 16.0,
+     "n0res": 1.0,
+     "nres1": 9.0,
+     "nres2": 7.0,
+     "pDockQ": 0.0282,
+     "pDockQ2": 0.0135
+    },
+    {
+     "Chn1": "B",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.0948,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 8.0,
+     "dist2": 6.0,
+     "ipSAE": 0.013684,
+     "ipSAE_d0chn": 0.130282,
+     "ipSAE_d0dom": 0.013684,
+     "ipTM_af": 0.15,
+     "ipTM_d0chn": 0.054603,
+     "n0chn": 84.0,
+     "n0dom": 16.0,
+     "n0res": 1.0,
+     "nres1": 9.0,
+     "nres2": 7.0,
+     "pDockQ": 0.0282,
+     "pDockQ2": 0.0136
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.0957,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 9.0,
+     "dist2": 8.0,
+     "ipSAE": 0.013684,
+     "ipSAE_d0chn": 0.130282,
+     "ipSAE_d0dom": 0.013684,
+     "ipTM_af": 0.15,
+     "ipTM_d0chn": 0.054603,
+     "n0chn": 84.0,
+     "n0dom": 16.0,
+     "n0res": 1.0,
+     "nres1": 9.0,
+     "nres2": 9.0,
+     "pDockQ": 0.0282,
+     "pDockQ2": 0.0136
+    }
+   ]
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_018_alphafold2_multimer_v3_model_3_seed_004.pdb": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.0955,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 7.0,
+     "dist2": 4.0,
+     "ipSAE": 0.01304,
+     "ipSAE_d0chn": 0.124844,
+     "ipSAE_d0dom": 0.01304,
+     "ipTM_af": 0.15,
+     "ipTM_d0chn": 0.053644,
+     "n0chn": 84.0,
+     "n0dom": 14.0,
+     "n0res": 1.0,
+     "nres1": 8.0,
+     "nres2": 6.0,
+     "pDockQ": 0.0285,
+     "pDockQ2": 0.0132
+    },
+    {
+     "Chn1": "B",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.095,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 7.0,
+     "dist2": 4.0,
+     "ipSAE": 0.012951,
+     "ipSAE_d0chn": 0.124093,
+     "ipSAE_d0dom": 0.012951,
+     "ipTM_af": 0.15,
+     "ipTM_d0chn": 0.053369,
+     "n0chn": 84.0,
+     "n0dom": 15.0,
+     "n0res": 1.0,
+     "nres1": 9.0,
+     "nres2": 6.0,
+     "pDockQ": 0.0285,
+     "pDockQ2": 0.0132
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.0953,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 7.0,
+     "dist2": 7.0,
+     "ipSAE": 0.01304,
+     "ipSAE_d0chn": 0.124844,
+     "ipSAE_d0dom": 0.01304,
+     "ipTM_af": 0.15,
+     "ipTM_d0chn": 0.053644,
+     "n0chn": 84.0,
+     "n0dom": 14.0,
+     "n0res": 1.0,
+     "nres1": 8.0,
+     "nres2": 9.0,
+     "pDockQ": 0.0285,
+     "pDockQ2": 0.0132
+    }
+   ]
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_019_alphafold2_multimer_v3_model_3_seed_005.pdb": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.0992,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 8.0,
+     "dist2": 5.0,
+     "ipSAE": 0.013909,
+     "ipSAE_d0chn": 0.132169,
+     "ipSAE_d0dom": 0.013909,
+     "ipTM_af": 0.15,
+     "ipTM_d0chn": 0.053684,
+     "n0chn": 84.0,
+     "n0dom": 15.0,
+     "n0res": 1.0,
+     "nres1": 9.0,
+     "nres2": 6.0,
+     "pDockQ": 0.0284,
+     "pDockQ2": 0.0132
+    },
+    {
+     "Chn1": "B",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.1019,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 8.0,
+     "dist2": 5.0,
+     "ipSAE": 0.014445,
+     "ipSAE_d0chn": 0.136633,
+     "ipSAE_d0dom": 0.014445,
+     "ipTM_af": 0.15,
+     "ipTM_d0chn": 0.053834,
+     "n0chn": 84.0,
+     "n0dom": 15.0,
+     "n0res": 1.0,
+     "nres1": 9.0,
+     "nres2": 6.0,
+     "pDockQ": 0.0284,
+     "pDockQ2": 0.0132
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1006,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 8.0,
+     "dist2": 8.0,
+     "ipSAE": 0.014445,
+     "ipSAE_d0chn": 0.136633,
+     "ipSAE_d0dom": 0.014445,
+     "ipTM_af": 0.15,
+     "ipTM_d0chn": 0.053834,
+     "n0chn": 84.0,
+     "n0dom": 15.0,
+     "n0res": 1.0,
+     "nres1": 9.0,
+     "nres2": 9.0,
+     "pDockQ": 0.0284,
+     "pDockQ2": 0.0132
+    }
+   ]
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_020_alphafold2_multimer_v3_model_3_seed_002.pdb": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.0872,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 5.0,
+     "dist2": 4.0,
+     "ipSAE": 0.012357,
+     "ipSAE_d0chn": 0.119018,
+     "ipSAE_d0dom": 0.012357,
+     "ipTM_af": 0.14,
+     "ipTM_d0chn": 0.05181,
+     "n0chn": 84.0,
+     "n0dom": 10.0,
+     "n0res": 1.0,
+     "nres1": 5.0,
+     "nres2": 5.0,
+     "pDockQ": 0.0276,
+     "pDockQ2": 0.0131
+    },
+    {
+     "Chn1": "B",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.0883,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 5.0,
+     "dist2": 4.0,
+     "ipSAE": 0.01272,
+     "ipSAE_d0chn": 0.122124,
+     "ipSAE_d0dom": 0.01272,
+     "ipTM_af": 0.14,
+     "ipTM_d0chn": 0.051247,
+     "n0chn": 84.0,
+     "n0dom": 10.0,
+     "n0res": 1.0,
+     "nres1": 5.0,
+     "nres2": 5.0,
+     "pDockQ": 0.0276,
+     "pDockQ2": 0.0131
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.0878,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 5.0,
+     "dist2": 5.0,
+     "ipSAE": 0.01272,
+     "ipSAE_d0chn": 0.122124,
+     "ipSAE_d0dom": 0.01272,
+     "ipTM_af": 0.14,
+     "ipTM_d0chn": 0.05181,
+     "n0chn": 84.0,
+     "n0dom": 10.0,
+     "n0res": 1.0,
+     "nres1": 5.0,
+     "nres2": 5.0,
+     "pDockQ": 0.0276,
+     "pDockQ2": 0.0131
+    }
+   ]
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_021_alphafold2_multimer_v3_model_3_seed_003.pdb": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.0937,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 6.0,
+     "dist2": 3.0,
+     "ipSAE": 0.012749,
+     "ipSAE_d0chn": 0.122368,
+     "ipSAE_d0dom": 0.012749,
+     "ipTM_af": 0.14,
+     "ipTM_d0chn": 0.052755,
+     "n0chn": 84.0,
+     "n0dom": 15.0,
+     "n0res": 1.0,
+     "nres1": 9.0,
+     "nres2": 6.0,
+     "pDockQ": 0.0252,
+     "pDockQ2": 0.0122
+    },
+    {
+     "Chn1": "B",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.0938,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 6.0,
+     "dist2": 3.0,
+     "ipSAE": 0.012523,
+     "ipSAE_d0chn": 0.120437,
+     "ipSAE_d0dom": 0.012523,
+     "ipTM_af": 0.14,
+     "ipTM_d0chn": 0.052433,
+     "n0chn": 84.0,
+     "n0dom": 15.0,
+     "n0res": 1.0,
+     "nres1": 9.0,
+     "nres2": 6.0,
+     "pDockQ": 0.0252,
+     "pDockQ2": 0.0123
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.0937,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 6.0,
+     "dist2": 6.0,
+     "ipSAE": 0.012749,
+     "ipSAE_d0chn": 0.122368,
+     "ipSAE_d0dom": 0.012749,
+     "ipTM_af": 0.14,
+     "ipTM_d0chn": 0.052755,
+     "n0chn": 84.0,
+     "n0dom": 15.0,
+     "n0res": 1.0,
+     "nres1": 9.0,
+     "nres2": 9.0,
+     "pDockQ": 0.0252,
+     "pDockQ2": 0.0123
+    }
+   ]
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_022_alphafold2_multimer_v3_model_3_seed_007.pdb": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1017,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 6.0,
+     "dist2": 4.0,
+     "ipSAE": 0.013069,
+     "ipSAE_d0chn": 0.125095,
+     "ipSAE_d0dom": 0.013069,
+     "ipTM_af": 0.14,
+     "ipTM_d0chn": 0.05384,
+     "n0chn": 84.0,
+     "n0dom": 14.0,
+     "n0res": 1.0,
+     "nres1": 8.0,
+     "nres2": 6.0,
+     "pDockQ": 0.0254,
+     "pDockQ2": 0.0123
+    },
+    {
+     "Chn1": "B",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.1003,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 6.0,
+     "dist2": 3.0,
+     "ipSAE": 0.013099,
+     "ipSAE_d0chn": 0.125348,
+     "ipSAE_d0dom": 0.013099,
+     "ipTM_af": 0.14,
+     "ipTM_d0chn": 0.053181,
+     "n0chn": 84.0,
+     "n0dom": 14.0,
+     "n0res": 1.0,
+     "nres1": 8.0,
+     "nres2": 6.0,
+     "pDockQ": 0.0254,
+     "pDockQ2": 0.0122
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.101,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 6.0,
+     "dist2": 6.0,
+     "ipSAE": 0.013099,
+     "ipSAE_d0chn": 0.125348,
+     "ipSAE_d0dom": 0.013099,
+     "ipTM_af": 0.14,
+     "ipTM_d0chn": 0.05384,
+     "n0chn": 84.0,
+     "n0dom": 14.0,
+     "n0res": 1.0,
+     "nres1": 8.0,
+     "nres2": 8.0,
+     "pDockQ": 0.0254,
+     "pDockQ2": 0.0123
+    }
+   ]
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_023_alphafold2_multimer_v3_model_1_seed_001.pdb": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1612,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 13.0,
+     "dist2": 9.0,
+     "ipSAE": 0.017791,
+     "ipSAE_d0chn": 0.161516,
+     "ipSAE_d0dom": 0.017791,
+     "ipTM_af": 0.12,
+     "ipTM_d0chn": 0.062476,
+     "n0chn": 84.0,
+     "n0dom": 27.0,
+     "n0res": 7.0,
+     "nres1": 18.0,
+     "nres2": 9.0,
+     "pDockQ": 0.0285,
+     "pDockQ2": 0.0167
+    },
+    {
+     "Chn1": "B",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.1544,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 13.0,
+     "dist2": 9.0,
+     "ipSAE": 0.017738,
+     "ipSAE_d0chn": 0.161164,
+     "ipSAE_d0dom": 0.017738,
+     "ipTM_af": 0.12,
+     "ipTM_d0chn": 0.062233,
+     "n0chn": 84.0,
+     "n0dom": 26.0,
+     "n0res": 7.0,
+     "nres1": 17.0,
+     "nres2": 9.0,
+     "pDockQ": 0.0285,
+     "pDockQ2": 0.0167
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1578,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 13.0,
+     "dist2": 13.0,
+     "ipSAE": 0.017791,
+     "ipSAE_d0chn": 0.161516,
+     "ipSAE_d0dom": 0.017791,
+     "ipTM_af": 0.12,
+     "ipTM_d0chn": 0.062476,
+     "n0chn": 84.0,
+     "n0dom": 27.0,
+     "n0res": 7.0,
+     "nres1": 18.0,
+     "nres2": 17.0,
+     "pDockQ": 0.0285,
+     "pDockQ2": 0.0167
+    }
+   ]
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_024_alphafold2_multimer_v3_model_1_seed_003.pdb": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1287,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 9.0,
+     "dist2": 9.0,
+     "ipSAE": 0.014993,
+     "ipSAE_d0chn": 0.140262,
+     "ipSAE_d0dom": 0.014993,
+     "ipTM_af": 0.1,
+     "ipTM_d0chn": 0.053925,
+     "n0chn": 84.0,
+     "n0dom": 19.0,
+     "n0res": 7.0,
+     "nres1": 10.0,
+     "nres2": 9.0,
+     "pDockQ": 0.0242,
+     "pDockQ2": 0.0137
+    },
+    {
+     "Chn1": "B",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.1319,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 10.0,
+     "dist2": 9.0,
+     "ipSAE": 0.014765,
+     "ipSAE_d0chn": 0.138462,
+     "ipSAE_d0dom": 0.014765,
+     "ipTM_af": 0.1,
+     "ipTM_d0chn": 0.053427,
+     "n0chn": 84.0,
+     "n0dom": 20.0,
+     "n0res": 7.0,
+     "nres1": 11.0,
+     "nres2": 9.0,
+     "pDockQ": 0.0242,
+     "pDockQ2": 0.0136
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1303,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 9.0,
+     "dist2": 10.0,
+     "ipSAE": 0.014993,
+     "ipSAE_d0chn": 0.140262,
+     "ipSAE_d0dom": 0.014993,
+     "ipTM_af": 0.1,
+     "ipTM_d0chn": 0.053925,
+     "n0chn": 84.0,
+     "n0dom": 19.0,
+     "n0res": 7.0,
+     "nres1": 10.0,
+     "nres2": 11.0,
+     "pDockQ": 0.0242,
+     "pDockQ2": 0.0137
+    }
+   ]
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_025_alphafold2_multimer_v3_model_1_seed_006.pdb": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1255,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 7.0,
+     "dist2": 6.0,
+     "ipSAE": 0.014207,
+     "ipSAE_d0chn": 0.133775,
+     "ipSAE_d0dom": 0.014207,
+     "ipTM_af": 0.1,
+     "ipTM_d0chn": 0.051531,
+     "n0chn": 84.0,
+     "n0dom": 16.0,
+     "n0res": 7.0,
+     "nres1": 9.0,
+     "nres2": 7.0,
+     "pDockQ": 0.0231,
+     "pDockQ2": 0.0131
+    },
+    {
+     "Chn1": "B",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.126,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 8.0,
+     "dist2": 6.0,
+     "ipSAE": 0.015013,
+     "ipSAE_d0chn": 0.140585,
+     "ipSAE_d0dom": 0.015013,
+     "ipTM_af": 0.1,
+     "ipTM_d0chn": 0.051745,
+     "n0chn": 84.0,
+     "n0dom": 15.0,
+     "n0res": 6.0,
+     "nres1": 9.0,
+     "nres2": 6.0,
+     "pDockQ": 0.0231,
+     "pDockQ2": 0.0131
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1257,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 7.0,
+     "dist2": 8.0,
+     "ipSAE": 0.015013,
+     "ipSAE_d0chn": 0.140585,
+     "ipSAE_d0dom": 0.015013,
+     "ipTM_af": 0.1,
+     "ipTM_d0chn": 0.051745,
+     "n0chn": 84.0,
+     "n0dom": 15.0,
+     "n0res": 6.0,
+     "nres1": 9.0,
+     "nres2": 9.0,
+     "pDockQ": 0.0231,
+     "pDockQ2": 0.0131
+    }
+   ]
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_026_alphafold2_multimer_v3_model_1_seed_000.pdb": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1104,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 8.0,
+     "dist2": 6.0,
+     "ipSAE": 0.014469,
+     "ipSAE_d0chn": 0.136244,
+     "ipSAE_d0dom": 0.014469,
+     "ipTM_af": 0.08,
+     "ipTM_d0chn": 0.042679,
+     "n0chn": 84.0,
+     "n0dom": 14.0,
+     "n0res": 3.0,
+     "nres1": 8.0,
+     "nres2": 6.0,
+     "pDockQ": 0.0332,
+     "pDockQ2": 0.0119
+    },
+    {
+     "Chn1": "B",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.1075,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 8.0,
+     "dist2": 6.0,
+     "ipSAE": 0.014476,
+     "ipSAE_d0chn": 0.136305,
+     "ipSAE_d0dom": 0.014476,
+     "ipTM_af": 0.08,
+     "ipTM_d0chn": 0.042432,
+     "n0chn": 84.0,
+     "n0dom": 14.0,
+     "n0res": 3.0,
+     "nres1": 8.0,
+     "nres2": 6.0,
+     "pDockQ": 0.0332,
+     "pDockQ2": 0.0119
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1089,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 8.0,
+     "dist2": 8.0,
+     "ipSAE": 0.014476,
+     "ipSAE_d0chn": 0.136305,
+     "ipSAE_d0dom": 0.014476,
+     "ipTM_af": 0.08,
+     "ipTM_d0chn": 0.042679,
+     "n0chn": 84.0,
+     "n0dom": 14.0,
+     "n0res": 3.0,
+     "nres1": 8.0,
+     "nres2": 8.0,
+     "pDockQ": 0.0332,
+     "pDockQ2": 0.0119
+    }
+   ]
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_027_alphafold2_multimer_v3_model_1_seed_002.pdb": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1015,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 7.0,
+     "dist2": 6.0,
+     "ipSAE": 0.013647,
+     "ipSAE_d0chn": 0.129626,
+     "ipSAE_d0dom": 0.013647,
+     "ipTM_af": 0.08,
+     "ipTM_d0chn": 0.041825,
+     "n0chn": 84.0,
+     "n0dom": 13.0,
+     "n0res": 3.0,
+     "nres1": 7.0,
+     "nres2": 6.0,
+     "pDockQ": 0.0332,
+     "pDockQ2": 0.0116
+    },
+    {
+     "Chn1": "B",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.1031,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 7.0,
+     "dist2": 6.0,
+     "ipSAE": 0.013756,
+     "ipSAE_d0chn": 0.130493,
+     "ipSAE_d0dom": 0.013756,
+     "ipTM_af": 0.08,
+     "ipTM_d0chn": 0.042118,
+     "n0chn": 84.0,
+     "n0dom": 13.0,
+     "n0res": 3.0,
+     "nres1": 7.0,
+     "nres2": 6.0,
+     "pDockQ": 0.0332,
+     "pDockQ2": 0.0116
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1023,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 7.0,
+     "dist2": 7.0,
+     "ipSAE": 0.013756,
+     "ipSAE_d0chn": 0.130493,
+     "ipSAE_d0dom": 0.013756,
+     "ipTM_af": 0.08,
+     "ipTM_d0chn": 0.042118,
+     "n0chn": 84.0,
+     "n0dom": 13.0,
+     "n0res": 3.0,
+     "nres1": 7.0,
+     "nres2": 7.0,
+     "pDockQ": 0.0332,
+     "pDockQ2": 0.0116
+    }
+   ]
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_028_alphafold2_multimer_v3_model_2_seed_002.pdb": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1278,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 6.0,
+     "dist2": 6.0,
+     "ipSAE": 0.012767,
+     "ipSAE_d0chn": 0.12242,
+     "ipSAE_d0dom": 0.012767,
+     "ipTM_af": 0.08,
+     "ipTM_d0chn": 0.044316,
+     "n0chn": 84.0,
+     "n0dom": 12.0,
+     "n0res": 5.0,
+     "nres1": 6.0,
+     "nres2": 6.0,
+     "pDockQ": 0.0238,
+     "pDockQ2": 0.0122
+    },
+    {
+     "Chn1": "B",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.1245,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 6.0,
+     "dist2": 6.0,
+     "ipSAE": 0.013297,
+     "ipSAE_d0chn": 0.12678,
+     "ipSAE_d0dom": 0.013297,
+     "ipTM_af": 0.08,
+     "ipTM_d0chn": 0.044199,
+     "n0chn": 84.0,
+     "n0dom": 12.0,
+     "n0res": 3.0,
+     "nres1": 6.0,
+     "nres2": 6.0,
+     "pDockQ": 0.0238,
+     "pDockQ2": 0.0121
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1262,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 6.0,
+     "dist2": 6.0,
+     "ipSAE": 0.013297,
+     "ipSAE_d0chn": 0.12678,
+     "ipSAE_d0dom": 0.013297,
+     "ipTM_af": 0.08,
+     "ipTM_d0chn": 0.044316,
+     "n0chn": 84.0,
+     "n0dom": 12.0,
+     "n0res": 3.0,
+     "nres1": 6.0,
+     "nres2": 6.0,
+     "pDockQ": 0.0238,
+     "pDockQ2": 0.0122
+    }
+   ]
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_029_alphafold2_multimer_v3_model_1_seed_004.pdb": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1168,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 9.0,
+     "dist2": 6.0,
+     "ipSAE": 0.014192,
+     "ipSAE_d0chn": 0.133889,
+     "ipSAE_d0dom": 0.014192,
+     "ipTM_af": 0.08,
+     "ipTM_d0chn": 0.043383,
+     "n0chn": 84.0,
+     "n0dom": 15.0,
+     "n0res": 5.0,
+     "nres1": 9.0,
+     "nres2": 6.0,
+     "pDockQ": 0.0295,
+     "pDockQ2": 0.0119
+    },
+    {
+     "Chn1": "B",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.1187,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 9.0,
+     "dist2": 6.0,
+     "ipSAE": 0.014204,
+     "ipSAE_d0chn": 0.134007,
+     "ipSAE_d0dom": 0.014204,
+     "ipTM_af": 0.08,
+     "ipTM_d0chn": 0.043405,
+     "n0chn": 84.0,
+     "n0dom": 15.0,
+     "n0res": 5.0,
+     "nres1": 9.0,
+     "nres2": 6.0,
+     "pDockQ": 0.0295,
+     "pDockQ2": 0.0118
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1177,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 9.0,
+     "dist2": 9.0,
+     "ipSAE": 0.014204,
+     "ipSAE_d0chn": 0.134007,
+     "ipSAE_d0dom": 0.014204,
+     "ipTM_af": 0.08,
+     "ipTM_d0chn": 0.043405,
+     "n0chn": 84.0,
+     "n0dom": 15.0,
+     "n0res": 5.0,
+     "nres1": 9.0,
+     "nres2": 9.0,
+     "pDockQ": 0.0295,
+     "pDockQ2": 0.0119
+    }
+   ]
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_030_alphafold2_multimer_v3_model_1_seed_005.pdb": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1182,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 9.0,
+     "dist2": 7.0,
+     "ipSAE": 0.014305,
+     "ipSAE_d0chn": 0.134937,
+     "ipSAE_d0dom": 0.014305,
+     "ipTM_af": 0.08,
+     "ipTM_d0chn": 0.043491,
+     "n0chn": 84.0,
+     "n0dom": 16.0,
+     "n0res": 5.0,
+     "nres1": 9.0,
+     "nres2": 7.0,
+     "pDockQ": 0.0291,
+     "pDockQ2": 0.0119
+    },
+    {
+     "Chn1": "B",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.1151,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 9.0,
+     "dist2": 7.0,
+     "ipSAE": 0.014166,
+     "ipSAE_d0chn": 0.133713,
+     "ipSAE_d0dom": 0.014166,
+     "ipTM_af": 0.08,
+     "ipTM_d0chn": 0.043083,
+     "n0chn": 84.0,
+     "n0dom": 16.0,
+     "n0res": 5.0,
+     "nres1": 9.0,
+     "nres2": 7.0,
+     "pDockQ": 0.0291,
+     "pDockQ2": 0.0118
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1167,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 9.0,
+     "dist2": 9.0,
+     "ipSAE": 0.014305,
+     "ipSAE_d0chn": 0.134937,
+     "ipSAE_d0dom": 0.014305,
+     "ipTM_af": 0.08,
+     "ipTM_d0chn": 0.043491,
+     "n0chn": 84.0,
+     "n0dom": 16.0,
+     "n0res": 5.0,
+     "nres1": 9.0,
+     "nres2": 9.0,
+     "pDockQ": 0.0291,
+     "pDockQ2": 0.0119
+    }
+   ]
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_031_alphafold2_multimer_v3_model_1_seed_007.pdb": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1103,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 8.0,
+     "dist2": 7.0,
+     "ipSAE": 0.013422,
+     "ipSAE_d0chn": 0.12745,
+     "ipSAE_d0dom": 0.013422,
+     "ipTM_af": 0.08,
+     "ipTM_d0chn": 0.041877,
+     "n0chn": 84.0,
+     "n0dom": 15.0,
+     "n0res": 5.0,
+     "nres1": 8.0,
+     "nres2": 7.0,
+     "pDockQ": 0.0294,
+     "pDockQ2": 0.0121
+    },
+    {
+     "Chn1": "B",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.1114,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 9.0,
+     "dist2": 7.0,
+     "ipSAE": 0.014377,
+     "ipSAE_d0chn": 0.135442,
+     "ipSAE_d0dom": 0.014377,
+     "ipTM_af": 0.08,
+     "ipTM_d0chn": 0.041823,
+     "n0chn": 84.0,
+     "n0dom": 16.0,
+     "n0res": 4.0,
+     "nres1": 9.0,
+     "nres2": 7.0,
+     "pDockQ": 0.0294,
+     "pDockQ2": 0.0121
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1109,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 8.0,
+     "dist2": 9.0,
+     "ipSAE": 0.014377,
+     "ipSAE_d0chn": 0.135442,
+     "ipSAE_d0dom": 0.014377,
+     "ipTM_af": 0.08,
+     "ipTM_d0chn": 0.041877,
+     "n0chn": 84.0,
+     "n0dom": 16.0,
+     "n0res": 4.0,
+     "nres1": 8.0,
+     "nres2": 9.0,
+     "pDockQ": 0.0294,
+     "pDockQ2": 0.0121
+    }
+   ]
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_032_alphafold2_multimer_v3_model_2_seed_001.pdb": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1125,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 4.0,
+     "dist2": 3.0,
+     "ipSAE": 0.013055,
+     "ipSAE_d0chn": 0.124571,
+     "ipSAE_d0dom": 0.013055,
+     "ipTM_af": 0.07,
+     "ipTM_d0chn": 0.039609,
+     "n0chn": 84.0,
+     "n0dom": 9.0,
+     "n0res": 3.0,
+     "nres1": 4.0,
+     "nres2": 5.0,
+     "pDockQ": 0.0225,
+     "pDockQ2": 0.0109
+    },
+    {
+     "Chn1": "B",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.1143,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 3.0,
+     "dist2": 5.0,
+     "ipSAE": 0.012882,
+     "ipSAE_d0chn": 0.123193,
+     "ipSAE_d0dom": 0.012882,
+     "ipTM_af": 0.07,
+     "ipTM_d0chn": 0.039472,
+     "n0chn": 84.0,
+     "n0dom": 9.0,
+     "n0res": 3.0,
+     "nres1": 4.0,
+     "nres2": 5.0,
+     "pDockQ": 0.0225,
+     "pDockQ2": 0.0111
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1134,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 5.0,
+     "dist2": 3.0,
+     "ipSAE": 0.013055,
+     "ipSAE_d0chn": 0.124571,
+     "ipSAE_d0dom": 0.013055,
+     "ipTM_af": 0.07,
+     "ipTM_d0chn": 0.039609,
+     "n0chn": 84.0,
+     "n0dom": 9.0,
+     "n0res": 3.0,
+     "nres1": 5.0,
+     "nres2": 5.0,
+     "pDockQ": 0.0225,
+     "pDockQ2": 0.0111
+    }
+   ]
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_033_alphafold2_multimer_v3_model_2_seed_007.pdb": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1049,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 4.0,
+     "dist2": 3.0,
+     "ipSAE": 0.0125,
+     "ipSAE_d0chn": 0.119904,
+     "ipSAE_d0dom": 0.0125,
+     "ipTM_af": 0.07,
+     "ipTM_d0chn": 0.038765,
+     "n0chn": 84.0,
+     "n0dom": 9.0,
+     "n0res": 3.0,
+     "nres1": 4.0,
+     "nres2": 5.0,
+     "pDockQ": 0.0206,
+     "pDockQ2": 0.0107
+    },
+    {
+     "Chn1": "B",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.1087,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 3.0,
+     "dist2": 4.0,
+     "ipSAE": 0.01267,
+     "ipSAE_d0chn": 0.121372,
+     "ipSAE_d0dom": 0.01267,
+     "ipTM_af": 0.07,
+     "ipTM_d0chn": 0.039067,
+     "n0chn": 84.0,
+     "n0dom": 9.0,
+     "n0res": 3.0,
+     "nres1": 4.0,
+     "nres2": 5.0,
+     "pDockQ": 0.0206,
+     "pDockQ2": 0.0108
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1068,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 4.0,
+     "dist2": 3.0,
+     "ipSAE": 0.01267,
+     "ipSAE_d0chn": 0.121372,
+     "ipSAE_d0dom": 0.01267,
+     "ipTM_af": 0.07,
+     "ipTM_d0chn": 0.039067,
+     "n0chn": 84.0,
+     "n0dom": 9.0,
+     "n0res": 3.0,
+     "nres1": 5.0,
+     "nres2": 5.0,
+     "pDockQ": 0.0206,
+     "pDockQ2": 0.0108
+    }
+   ]
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_034_alphafold2_multimer_v3_model_2_seed_004.pdb": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1115,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 3.0,
+     "dist2": 3.0,
+     "ipSAE": 0.012679,
+     "ipSAE_d0chn": 0.121421,
+     "ipSAE_d0dom": 0.012679,
+     "ipTM_af": 0.07,
+     "ipTM_d0chn": 0.039051,
+     "n0chn": 84.0,
+     "n0dom": 9.0,
+     "n0res": 3.0,
+     "nres1": 4.0,
+     "nres2": 5.0,
+     "pDockQ": 0.0212,
+     "pDockQ2": 0.0109
+    },
+    {
+     "Chn1": "B",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.112,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 3.0,
+     "dist2": 4.0,
+     "ipSAE": 0.012721,
+     "ipSAE_d0chn": 0.121799,
+     "ipSAE_d0dom": 0.012721,
+     "ipTM_af": 0.07,
+     "ipTM_d0chn": 0.038702,
+     "n0chn": 84.0,
+     "n0dom": 9.0,
+     "n0res": 3.0,
+     "nres1": 4.0,
+     "nres2": 5.0,
+     "pDockQ": 0.0212,
+     "pDockQ2": 0.0109
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1118,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 4.0,
+     "dist2": 3.0,
+     "ipSAE": 0.012721,
+     "ipSAE_d0chn": 0.121799,
+     "ipSAE_d0dom": 0.012721,
+     "ipTM_af": 0.07,
+     "ipTM_d0chn": 0.039051,
+     "n0chn": 84.0,
+     "n0dom": 9.0,
+     "n0res": 3.0,
+     "nres1": 5.0,
+     "nres2": 5.0,
+     "pDockQ": 0.0212,
+     "pDockQ2": 0.0109
+    }
+   ]
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_035_alphafold2_multimer_v3_model_2_seed_006.pdb": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.101,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 2.0,
+     "dist2": 4.0,
+     "ipSAE": 0.012269,
+     "ipSAE_d0chn": 0.117975,
+     "ipSAE_d0dom": 0.012269,
+     "ipTM_af": 0.07,
+     "ipTM_d0chn": 0.038427,
+     "n0chn": 84.0,
+     "n0dom": 9.0,
+     "n0res": 3.0,
+     "nres1": 4.0,
+     "nres2": 5.0,
+     "pDockQ": 0.0203,
+     "pDockQ2": 0.0107
+    },
+    {
+     "Chn1": "B",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.1008,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 4.0,
+     "dist2": 3.0,
+     "ipSAE": 0.012425,
+     "ipSAE_d0chn": 0.119317,
+     "ipSAE_d0dom": 0.012425,
+     "ipTM_af": 0.07,
+     "ipTM_d0chn": 0.038674,
+     "n0chn": 84.0,
+     "n0dom": 9.0,
+     "n0res": 3.0,
+     "nres1": 4.0,
+     "nres2": 5.0,
+     "pDockQ": 0.0203,
+     "pDockQ2": 0.0104
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1009,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 3.0,
+     "dist2": 4.0,
+     "ipSAE": 0.012425,
+     "ipSAE_d0chn": 0.119317,
+     "ipSAE_d0dom": 0.012425,
+     "ipTM_af": 0.07,
+     "ipTM_d0chn": 0.038674,
+     "n0chn": 84.0,
+     "n0dom": 9.0,
+     "n0res": 3.0,
+     "nres1": 5.0,
+     "nres2": 5.0,
+     "pDockQ": 0.0203,
+     "pDockQ2": 0.0107
+    }
+   ]
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_036_alphafold2_multimer_v3_model_2_seed_000.pdb": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1036,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 3.0,
+     "dist2": 4.0,
+     "ipSAE": 0.012349,
+     "ipSAE_d0chn": 0.118609,
+     "ipSAE_d0dom": 0.012349,
+     "ipTM_af": 0.07,
+     "ipTM_d0chn": 0.039011,
+     "n0chn": 84.0,
+     "n0dom": 9.0,
+     "n0res": 3.0,
+     "nres1": 4.0,
+     "nres2": 5.0,
+     "pDockQ": 0.0205,
+     "pDockQ2": 0.0106
+    },
+    {
+     "Chn1": "B",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.1033,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 4.0,
+     "dist2": 3.0,
+     "ipSAE": 0.012351,
+     "ipSAE_d0chn": 0.118948,
+     "ipSAE_d0dom": 0.012351,
+     "ipTM_af": 0.07,
+     "ipTM_d0chn": 0.038808,
+     "n0chn": 84.0,
+     "n0dom": 9.0,
+     "n0res": 3.0,
+     "nres1": 4.0,
+     "nres2": 5.0,
+     "pDockQ": 0.0205,
+     "pDockQ2": 0.0105
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.1035,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 3.0,
+     "dist2": 4.0,
+     "ipSAE": 0.012351,
+     "ipSAE_d0chn": 0.118948,
+     "ipSAE_d0dom": 0.012351,
+     "ipTM_af": 0.07,
+     "ipTM_d0chn": 0.039011,
+     "n0chn": 84.0,
+     "n0dom": 9.0,
+     "n0res": 3.0,
+     "nres1": 5.0,
+     "nres2": 5.0,
+     "pDockQ": 0.0205,
+     "pDockQ2": 0.0106
+    }
+   ]
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_037_alphafold2_multimer_v3_model_2_seed_003.pdb": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.0963,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 2.0,
+     "dist2": 3.0,
+     "ipSAE": 0.011605,
+     "ipSAE_d0chn": 0.112373,
+     "ipSAE_d0dom": 0.011605,
+     "ipTM_af": 0.07,
+     "ipTM_d0chn": 0.036967,
+     "n0chn": 84.0,
+     "n0dom": 8.0,
+     "n0res": 3.0,
+     "nres1": 3.0,
+     "nres2": 5.0,
+     "pDockQ": 0.0211,
+     "pDockQ2": 0.0108
+    },
+    {
+     "Chn1": "B",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.098,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 3.0,
+     "dist2": 3.0,
+     "ipSAE": 0.011822,
+     "ipSAE_d0chn": 0.114217,
+     "ipSAE_d0dom": 0.011822,
+     "ipTM_af": 0.07,
+     "ipTM_d0chn": 0.037127,
+     "n0chn": 84.0,
+     "n0dom": 8.0,
+     "n0res": 3.0,
+     "nres1": 3.0,
+     "nres2": 5.0,
+     "pDockQ": 0.0211,
+     "pDockQ2": 0.0109
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.0972,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 3.0,
+     "dist2": 3.0,
+     "ipSAE": 0.011822,
+     "ipSAE_d0chn": 0.114217,
+     "ipSAE_d0dom": 0.011822,
+     "ipTM_af": 0.07,
+     "ipTM_d0chn": 0.037127,
+     "n0chn": 84.0,
+     "n0dom": 8.0,
+     "n0res": 3.0,
+     "nres1": 5.0,
+     "nres2": 5.0,
+     "pDockQ": 0.0211,
+     "pDockQ2": 0.0109
+    }
+   ]
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_038_alphafold2_multimer_v3_model_2_seed_005.pdb": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.0903,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 3.0,
+     "dist2": 5.0,
+     "ipSAE": 0.011754,
+     "ipSAE_d0chn": 0.113555,
+     "ipSAE_d0dom": 0.011754,
+     "ipTM_af": 0.07,
+     "ipTM_d0chn": 0.037451,
+     "n0chn": 84.0,
+     "n0dom": 9.0,
+     "n0res": 3.0,
+     "nres1": 4.0,
+     "nres2": 5.0,
+     "pDockQ": 0.0204,
+     "pDockQ2": 0.011
+    },
+    {
+     "Chn1": "B",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.0941,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 4.0,
+     "dist2": 4.0,
+     "ipSAE": 0.011845,
+     "ipSAE_d0chn": 0.114392,
+     "ipSAE_d0dom": 0.011845,
+     "ipTM_af": 0.07,
+     "ipTM_d0chn": 0.037425,
+     "n0chn": 84.0,
+     "n0dom": 9.0,
+     "n0res": 3.0,
+     "nres1": 4.0,
+     "nres2": 5.0,
+     "pDockQ": 0.0204,
+     "pDockQ2": 0.0109
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.0922,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 4.0,
+     "dist2": 5.0,
+     "ipSAE": 0.011845,
+     "ipSAE_d0chn": 0.114392,
+     "ipSAE_d0dom": 0.011845,
+     "ipTM_af": 0.07,
+     "ipTM_d0chn": 0.037451,
+     "n0chn": 84.0,
+     "n0dom": 9.0,
+     "n0res": 3.0,
+     "nres1": 5.0,
+     "nres2": 5.0,
+     "pDockQ": 0.0204,
+     "pDockQ2": 0.011
+    }
+   ]
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_039_alphafold2_multimer_v3_model_4_seed_001.pdb": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.0285,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 0.0,
+     "dist2": 0.0,
+     "ipSAE": 0.0,
+     "ipSAE_d0chn": 0.0,
+     "ipSAE_d0dom": 0.0,
+     "ipTM_af": 0.06,
+     "ipTM_d0chn": 0.033116,
+     "n0chn": 84.0,
+     "n0dom": 0.0,
+     "n0res": 0.0,
+     "nres1": 0.0,
+     "nres2": 0.0,
+     "pDockQ": 0.0198,
+     "pDockQ2": 0.0102
+    },
+    {
+     "Chn1": "B",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.0348,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 0.0,
+     "dist2": 0.0,
+     "ipSAE": 0.0,
+     "ipSAE_d0chn": 0.0,
+     "ipSAE_d0dom": 0.0,
+     "ipTM_af": 0.06,
+     "ipTM_d0chn": 0.033935,
+     "n0chn": 84.0,
+     "n0dom": 0.0,
+     "n0res": 0.0,
+     "nres1": 0.0,
+     "nres2": 0.0,
+     "pDockQ": 0.0198,
+     "pDockQ2": 0.0102
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.0317,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 0.0,
+     "dist2": 0.0,
+     "ipSAE": 0.0,
+     "ipSAE_d0chn": 0.0,
+     "ipSAE_d0dom": 0.0,
+     "ipTM_af": 0.06,
+     "ipTM_d0chn": 0.033935,
+     "n0chn": 84.0,
+     "n0dom": 0.0,
+     "n0res": 0.0,
+     "nres1": 0.0,
+     "nres2": 0.0,
+     "pDockQ": 0.0198,
+     "pDockQ2": 0.0102
+    }
+   ]
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_040_alphafold2_multimer_v3_model_4_seed_005.pdb": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.0256,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 0.0,
+     "dist2": 0.0,
+     "ipSAE": 0.0,
+     "ipSAE_d0chn": 0.0,
+     "ipSAE_d0dom": 0.0,
+     "ipTM_af": 0.06,
+     "ipTM_d0chn": 0.033208,
+     "n0chn": 84.0,
+     "n0dom": 0.0,
+     "n0res": 0.0,
+     "nres1": 0.0,
+     "nres2": 0.0,
+     "pDockQ": 0.0207,
+     "pDockQ2": 0.0101
+    },
+    {
+     "Chn1": "B",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.0383,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 0.0,
+     "dist2": 0.0,
+     "ipSAE": 0.0,
+     "ipSAE_d0chn": 0.0,
+     "ipSAE_d0dom": 0.0,
+     "ipTM_af": 0.06,
+     "ipTM_d0chn": 0.032986,
+     "n0chn": 84.0,
+     "n0dom": 0.0,
+     "n0res": 0.0,
+     "nres1": 0.0,
+     "nres2": 0.0,
+     "pDockQ": 0.0207,
+     "pDockQ2": 0.0103
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "B",
+     "Dist": 10.0,
+     "LIS": 0.0319,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.29,
+     "d0dom": 1.0,
+     "d0res": 1.0,
+     "dist1": 0.0,
+     "dist2": 0.0,
+     "ipSAE": 0.0,
+     "ipSAE_d0chn": 0.0,
+     "ipSAE_d0dom": 0.0,
+     "ipTM_af": 0.06,
+     "ipTM_d0chn": 0.033208,
+     "n0chn": 84.0,
+     "n0dom": 0.0,
+     "n0res": 0.0,
+     "nres1": 0.0,
+     "nres2": 0.0,
+     "pDockQ": 0.0207,
+     "pDockQ2": 0.0103
+    }
+   ]
+  },
+  "fold_2024_07_01_12_14_prot_dna_zn/fold_2024_07_01_12_14_prot_dna_zn_model_0.cif": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "E",
+     "Dist": 10.0,
+     "LIS": 0.8556,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.67,
+     "d0dom": 3.54,
+     "d0res": 2.0,
+     "dist1": 30.0,
+     "dist2": 9.0,
+     "ipSAE": 0.803577,
+     "ipSAE_d0chn": 0.931886,
+     "ipSAE_d0dom": 0.927175,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.931886,
+     "n0chn": 101.0,
+     "n0dom": 95.0,
+     "n0res": 11.0,
+     "nres1": 84.0,
+     "nres2": 11.0,
+     "pDockQ": 0.2223,
+     "pDockQ2": 0.9592
+    },
+    {
+     "Chn1": "E",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.8343,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.67,
+     "d0dom": 3.67,
+     "d0res": 3.43,
+     "dist1": 9.0,
+     "dist2": 30.0,
+     "ipSAE": 0.863041,
+     "ipSAE_d0chn": 0.877241,
+     "ipSAE_d0dom": 0.877241,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.877241,
+     "n0chn": 101.0,
+     "n0dom": 101.0,
+     "n0res": 90.0,
+     "nres1": 11.0,
+     "nres2": 90.0,
+     "pDockQ": 0.2223,
+     "pDockQ2": 0.9626
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "E",
+     "Dist": 10.0,
+     "LIS": 0.8449,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.67,
+     "d0dom": 3.54,
+     "d0res": 3.43,
+     "dist1": 30.0,
+     "dist2": 9.0,
+     "ipSAE": 0.863041,
+     "ipSAE_d0chn": 0.931886,
+     "ipSAE_d0dom": 0.927175,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.931886,
+     "n0chn": 101.0,
+     "n0dom": 95.0,
+     "n0res": 90.0,
+     "nres1": 90.0,
+     "nres2": 11.0,
+     "pDockQ": 0.2223,
+     "pDockQ2": 0.9626
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "F",
+     "Dist": 10.0,
+     "LIS": 0.8555,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.67,
+     "d0dom": 3.54,
+     "d0res": 2.0,
+     "dist1": 12.0,
+     "dist2": 8.0,
+     "ipSAE": 0.794138,
+     "ipSAE_d0chn": 0.928026,
+     "ipSAE_d0dom": 0.923072,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.928026,
+     "n0chn": 101.0,
+     "n0dom": 95.0,
+     "n0res": 11.0,
+     "nres1": 84.0,
+     "nres2": 11.0,
+     "pDockQ": 0.0884,
+     "pDockQ2": 0.9517
+    },
+    {
+     "Chn1": "F",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.8152,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.67,
+     "d0dom": 3.67,
+     "d0res": 3.43,
+     "dist1": 8.0,
+     "dist2": 12.0,
+     "ipSAE": 0.832683,
+     "ipSAE_d0chn": 0.849881,
+     "ipSAE_d0dom": 0.849881,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.849881,
+     "n0chn": 101.0,
+     "n0dom": 101.0,
+     "n0res": 90.0,
+     "nres1": 11.0,
+     "nres2": 90.0,
+     "pDockQ": 0.0884,
+     "pDockQ2": 0.936
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "F",
+     "Dist": 10.0,
+     "LIS": 0.8354,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.67,
+     "d0dom": 3.54,
+     "d0res": 3.43,
+     "dist1": 12.0,
+     "dist2": 8.0,
+     "ipSAE": 0.832683,
+     "ipSAE_d0chn": 0.928026,
+     "ipSAE_d0dom": 0.923072,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.928026,
+     "n0chn": 101.0,
+     "n0dom": 95.0,
+     "n0res": 90.0,
+     "nres1": 90.0,
+     "nres2": 11.0,
+     "pDockQ": 0.0884,
+     "pDockQ2": 0.9517
+    },
+    {
+     "Chn1": "E",
+     "Chn2": "F",
+     "Dist": 10.0,
+     "LIS": 0.8705,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 2.0,
+     "d0dom": 2.0,
+     "d0res": 2.0,
+     "dist1": 0.0,
+     "dist2": 0.0,
+     "ipSAE": 0.788257,
+     "ipSAE_d0chn": 0.788257,
+     "ipSAE_d0dom": 0.788257,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.788257,
+     "n0chn": 22.0,
+     "n0dom": 22.0,
+     "n0res": 11.0,
+     "nres1": 11.0,
+     "nres2": 11.0,
+     "pDockQ": 0.0,
+     "pDockQ2": 0.0
+    },
+    {
+     "Chn1": "F",
+     "Chn2": "E",
+     "Dist": 10.0,
+     "LIS": 0.8583,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 2.0,
+     "d0dom": 2.0,
+     "d0res": 2.0,
+     "dist1": 0.0,
+     "dist2": 0.0,
+     "ipSAE": 0.783235,
+     "ipSAE_d0chn": 0.783235,
+     "ipSAE_d0dom": 0.783235,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.783235,
+     "n0chn": 22.0,
+     "n0dom": 22.0,
+     "n0res": 11.0,
+     "nres1": 11.0,
+     "nres2": 11.0,
+     "pDockQ": 0.0,
+     "pDockQ2": 0.0
+    },
+    {
+     "Chn1": "E",
+     "Chn2": "F",
+     "Dist": 10.0,
+     "LIS": 0.8644,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 2.0,
+     "d0dom": 2.0,
+     "d0res": 2.0,
+     "dist1": 0.0,
+     "dist2": 0.0,
+     "ipSAE": 0.788257,
+     "ipSAE_d0chn": 0.788257,
+     "ipSAE_d0dom": 0.788257,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.788257,
+     "n0chn": 22.0,
+     "n0dom": 22.0,
+     "n0res": 11.0,
+     "nres1": 11.0,
+     "nres2": 11.0,
+     "pDockQ": 0.0,
+     "pDockQ2": 0.0
+    }
+   ]
+  },
+  "fold_2024_07_01_12_14_prot_dna_zn/fold_2024_07_01_12_14_prot_dna_zn_model_1.cif": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "E",
+     "Dist": 10.0,
+     "LIS": 0.8566,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.67,
+     "d0dom": 3.54,
+     "d0res": 2.0,
+     "dist1": 28.0,
+     "dist2": 9.0,
+     "ipSAE": 0.809965,
+     "ipSAE_d0chn": 0.93458,
+     "ipSAE_d0dom": 0.930035,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.93458,
+     "n0chn": 101.0,
+     "n0dom": 95.0,
+     "n0res": 11.0,
+     "nres1": 84.0,
+     "nres2": 11.0,
+     "pDockQ": 0.2362,
+     "pDockQ2": 0.9598
+    },
+    {
+     "Chn1": "E",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.8471,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.67,
+     "d0dom": 3.67,
+     "d0res": 3.43,
+     "dist1": 9.0,
+     "dist2": 28.0,
+     "ipSAE": 0.869732,
+     "ipSAE_d0chn": 0.883482,
+     "ipSAE_d0dom": 0.883482,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.883482,
+     "n0chn": 101.0,
+     "n0dom": 101.0,
+     "n0res": 90.0,
+     "nres1": 11.0,
+     "nres2": 90.0,
+     "pDockQ": 0.2362,
+     "pDockQ2": 0.9611
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "E",
+     "Dist": 10.0,
+     "LIS": 0.8519,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.67,
+     "d0dom": 3.54,
+     "d0res": 3.43,
+     "dist1": 28.0,
+     "dist2": 9.0,
+     "ipSAE": 0.869732,
+     "ipSAE_d0chn": 0.93458,
+     "ipSAE_d0dom": 0.930035,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.93458,
+     "n0chn": 101.0,
+     "n0dom": 95.0,
+     "n0res": 90.0,
+     "nres1": 90.0,
+     "nres2": 11.0,
+     "pDockQ": 0.2362,
+     "pDockQ2": 0.9611
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "F",
+     "Dist": 10.0,
+     "LIS": 0.8565,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.67,
+     "d0dom": 3.54,
+     "d0res": 2.0,
+     "dist1": 14.0,
+     "dist2": 8.0,
+     "ipSAE": 0.802221,
+     "ipSAE_d0chn": 0.931357,
+     "ipSAE_d0dom": 0.926612,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.931357,
+     "n0chn": 101.0,
+     "n0dom": 95.0,
+     "n0res": 11.0,
+     "nres1": 84.0,
+     "nres2": 11.0,
+     "pDockQ": 0.0996,
+     "pDockQ2": 0.9541
+    },
+    {
+     "Chn1": "F",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.8284,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.67,
+     "d0dom": 3.67,
+     "d0res": 3.43,
+     "dist1": 8.0,
+     "dist2": 14.0,
+     "ipSAE": 0.84364,
+     "ipSAE_d0chn": 0.859868,
+     "ipSAE_d0dom": 0.859868,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.859868,
+     "n0chn": 101.0,
+     "n0dom": 101.0,
+     "n0res": 90.0,
+     "nres1": 11.0,
+     "nres2": 90.0,
+     "pDockQ": 0.0996,
+     "pDockQ2": 0.9419
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "F",
+     "Dist": 10.0,
+     "LIS": 0.8424,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.67,
+     "d0dom": 3.54,
+     "d0res": 3.43,
+     "dist1": 14.0,
+     "dist2": 8.0,
+     "ipSAE": 0.84364,
+     "ipSAE_d0chn": 0.931357,
+     "ipSAE_d0dom": 0.926612,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.931357,
+     "n0chn": 101.0,
+     "n0dom": 95.0,
+     "n0res": 90.0,
+     "nres1": 90.0,
+     "nres2": 11.0,
+     "pDockQ": 0.0996,
+     "pDockQ2": 0.9541
+    },
+    {
+     "Chn1": "E",
+     "Chn2": "F",
+     "Dist": 10.0,
+     "LIS": 0.8796,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 2.0,
+     "d0dom": 2.0,
+     "d0res": 2.0,
+     "dist1": 0.0,
+     "dist2": 0.0,
+     "ipSAE": 0.798908,
+     "ipSAE_d0chn": 0.798908,
+     "ipSAE_d0dom": 0.798908,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.798908,
+     "n0chn": 22.0,
+     "n0dom": 22.0,
+     "n0res": 11.0,
+     "nres1": 11.0,
+     "nres2": 11.0,
+     "pDockQ": 0.0,
+     "pDockQ2": 0.0
+    },
+    {
+     "Chn1": "F",
+     "Chn2": "E",
+     "Dist": 10.0,
+     "LIS": 0.8658,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 2.0,
+     "d0dom": 2.0,
+     "d0res": 2.0,
+     "dist1": 0.0,
+     "dist2": 0.0,
+     "ipSAE": 0.791659,
+     "ipSAE_d0chn": 0.791659,
+     "ipSAE_d0dom": 0.791659,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.791659,
+     "n0chn": 22.0,
+     "n0dom": 22.0,
+     "n0res": 11.0,
+     "nres1": 11.0,
+     "nres2": 11.0,
+     "pDockQ": 0.0,
+     "pDockQ2": 0.0
+    },
+    {
+     "Chn1": "E",
+     "Chn2": "F",
+     "Dist": 10.0,
+     "LIS": 0.8727,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 2.0,
+     "d0dom": 2.0,
+     "d0res": 2.0,
+     "dist1": 0.0,
+     "dist2": 0.0,
+     "ipSAE": 0.798908,
+     "ipSAE_d0chn": 0.798908,
+     "ipSAE_d0dom": 0.798908,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.798908,
+     "n0chn": 22.0,
+     "n0dom": 22.0,
+     "n0res": 11.0,
+     "nres1": 11.0,
+     "nres2": 11.0,
+     "pDockQ": 0.0,
+     "pDockQ2": 0.0
+    }
+   ]
+  },
+  "fold_2024_07_01_12_14_prot_dna_zn/fold_2024_07_01_12_14_prot_dna_zn_model_2.cif": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "E",
+     "Dist": 10.0,
+     "LIS": 0.8549,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.67,
+     "d0dom": 3.54,
+     "d0res": 2.0,
+     "dist1": 30.0,
+     "dist2": 9.0,
+     "ipSAE": 0.802129,
+     "ipSAE_d0chn": 0.931287,
+     "ipSAE_d0dom": 0.926538,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.931287,
+     "n0chn": 101.0,
+     "n0dom": 95.0,
+     "n0res": 11.0,
+     "nres1": 84.0,
+     "nres2": 11.0,
+     "pDockQ": 0.2081,
+     "pDockQ2": 0.9603
+    },
+    {
+     "Chn1": "E",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.8314,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.67,
+     "d0dom": 3.67,
+     "d0res": 3.43,
+     "dist1": 9.0,
+     "dist2": 30.0,
+     "ipSAE": 0.861265,
+     "ipSAE_d0chn": 0.875527,
+     "ipSAE_d0dom": 0.875527,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.875527,
+     "n0chn": 101.0,
+     "n0dom": 101.0,
+     "n0res": 90.0,
+     "nres1": 11.0,
+     "nres2": 90.0,
+     "pDockQ": 0.2081,
+     "pDockQ2": 0.963
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "E",
+     "Dist": 10.0,
+     "LIS": 0.8431,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.67,
+     "d0dom": 3.54,
+     "d0res": 3.43,
+     "dist1": 30.0,
+     "dist2": 9.0,
+     "ipSAE": 0.861265,
+     "ipSAE_d0chn": 0.931287,
+     "ipSAE_d0dom": 0.926538,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.931287,
+     "n0chn": 101.0,
+     "n0dom": 95.0,
+     "n0res": 90.0,
+     "nres1": 90.0,
+     "nres2": 11.0,
+     "pDockQ": 0.2081,
+     "pDockQ2": 0.963
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "F",
+     "Dist": 10.0,
+     "LIS": 0.8538,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.67,
+     "d0dom": 3.54,
+     "d0res": 2.0,
+     "dist1": 13.0,
+     "dist2": 8.0,
+     "ipSAE": 0.792694,
+     "ipSAE_d0chn": 0.927401,
+     "ipSAE_d0dom": 0.922409,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.927401,
+     "n0chn": 101.0,
+     "n0dom": 95.0,
+     "n0res": 11.0,
+     "nres1": 84.0,
+     "nres2": 11.0,
+     "pDockQ": 0.0777,
+     "pDockQ2": 0.9508
+    },
+    {
+     "Chn1": "F",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.8151,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.67,
+     "d0dom": 3.67,
+     "d0res": 3.43,
+     "dist1": 8.0,
+     "dist2": 13.0,
+     "ipSAE": 0.832835,
+     "ipSAE_d0chn": 0.849812,
+     "ipSAE_d0dom": 0.849812,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.849812,
+     "n0chn": 101.0,
+     "n0dom": 101.0,
+     "n0res": 90.0,
+     "nres1": 11.0,
+     "nres2": 90.0,
+     "pDockQ": 0.0777,
+     "pDockQ2": 0.9335
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "F",
+     "Dist": 10.0,
+     "LIS": 0.8345,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.67,
+     "d0dom": 3.54,
+     "d0res": 3.43,
+     "dist1": 13.0,
+     "dist2": 8.0,
+     "ipSAE": 0.832835,
+     "ipSAE_d0chn": 0.927401,
+     "ipSAE_d0dom": 0.922409,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.927401,
+     "n0chn": 101.0,
+     "n0dom": 95.0,
+     "n0res": 90.0,
+     "nres1": 90.0,
+     "nres2": 11.0,
+     "pDockQ": 0.0777,
+     "pDockQ2": 0.9508
+    },
+    {
+     "Chn1": "E",
+     "Chn2": "F",
+     "Dist": 10.0,
+     "LIS": 0.8683,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 2.0,
+     "d0dom": 2.0,
+     "d0res": 2.0,
+     "dist1": 0.0,
+     "dist2": 0.0,
+     "ipSAE": 0.788016,
+     "ipSAE_d0chn": 0.788016,
+     "ipSAE_d0dom": 0.788016,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.788016,
+     "n0chn": 22.0,
+     "n0dom": 22.0,
+     "n0res": 11.0,
+     "nres1": 11.0,
+     "nres2": 11.0,
+     "pDockQ": 0.0,
+     "pDockQ2": 0.0
+    },
+    {
+     "Chn1": "F",
+     "Chn2": "E",
+     "Dist": 10.0,
+     "LIS": 0.8573,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 2.0,
+     "d0dom": 2.0,
+     "d0res": 2.0,
+     "dist1": 0.0,
+     "dist2": 0.0,
+     "ipSAE": 0.7812,
+     "ipSAE_d0chn": 0.7812,
+     "ipSAE_d0dom": 0.7812,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.7812,
+     "n0chn": 22.0,
+     "n0dom": 22.0,
+     "n0res": 11.0,
+     "nres1": 11.0,
+     "nres2": 11.0,
+     "pDockQ": 0.0,
+     "pDockQ2": 0.0
+    },
+    {
+     "Chn1": "E",
+     "Chn2": "F",
+     "Dist": 10.0,
+     "LIS": 0.8628,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 2.0,
+     "d0dom": 2.0,
+     "d0res": 2.0,
+     "dist1": 0.0,
+     "dist2": 0.0,
+     "ipSAE": 0.788016,
+     "ipSAE_d0chn": 0.788016,
+     "ipSAE_d0dom": 0.788016,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.788016,
+     "n0chn": 22.0,
+     "n0dom": 22.0,
+     "n0res": 11.0,
+     "nres1": 11.0,
+     "nres2": 11.0,
+     "pDockQ": 0.0,
+     "pDockQ2": 0.0
+    }
+   ]
+  },
+  "fold_2024_07_01_12_14_prot_dna_zn/fold_2024_07_01_12_14_prot_dna_zn_model_3.cif": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "E",
+     "Dist": 10.0,
+     "LIS": 0.8543,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.67,
+     "d0dom": 3.54,
+     "d0res": 2.0,
+     "dist1": 29.0,
+     "dist2": 9.0,
+     "ipSAE": 0.800951,
+     "ipSAE_d0chn": 0.930782,
+     "ipSAE_d0dom": 0.926002,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.930782,
+     "n0chn": 101.0,
+     "n0dom": 95.0,
+     "n0res": 11.0,
+     "nres1": 84.0,
+     "nres2": 11.0,
+     "pDockQ": 0.2219,
+     "pDockQ2": 0.9578
+    },
+    {
+     "Chn1": "E",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.8305,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.67,
+     "d0dom": 3.67,
+     "d0res": 3.43,
+     "dist1": 9.0,
+     "dist2": 29.0,
+     "ipSAE": 0.858998,
+     "ipSAE_d0chn": 0.873492,
+     "ipSAE_d0dom": 0.873492,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.873492,
+     "n0chn": 101.0,
+     "n0dom": 101.0,
+     "n0res": 90.0,
+     "nres1": 11.0,
+     "nres2": 90.0,
+     "pDockQ": 0.2219,
+     "pDockQ2": 0.9588
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "E",
+     "Dist": 10.0,
+     "LIS": 0.8424,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.67,
+     "d0dom": 3.54,
+     "d0res": 3.43,
+     "dist1": 29.0,
+     "dist2": 9.0,
+     "ipSAE": 0.858998,
+     "ipSAE_d0chn": 0.930782,
+     "ipSAE_d0dom": 0.926002,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.930782,
+     "n0chn": 101.0,
+     "n0dom": 95.0,
+     "n0res": 90.0,
+     "nres1": 90.0,
+     "nres2": 11.0,
+     "pDockQ": 0.2219,
+     "pDockQ2": 0.9588
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "F",
+     "Dist": 10.0,
+     "LIS": 0.8525,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.67,
+     "d0dom": 3.54,
+     "d0res": 2.0,
+     "dist1": 14.0,
+     "dist2": 8.0,
+     "ipSAE": 0.791247,
+     "ipSAE_d0chn": 0.926823,
+     "ipSAE_d0dom": 0.921794,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.926823,
+     "n0chn": 101.0,
+     "n0dom": 95.0,
+     "n0res": 11.0,
+     "nres1": 84.0,
+     "nres2": 11.0,
+     "pDockQ": 0.0995,
+     "pDockQ2": 0.9511
+    },
+    {
+     "Chn1": "F",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.8124,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.67,
+     "d0dom": 3.67,
+     "d0res": 3.43,
+     "dist1": 8.0,
+     "dist2": 14.0,
+     "ipSAE": 0.82985,
+     "ipSAE_d0chn": 0.847105,
+     "ipSAE_d0dom": 0.847105,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.847105,
+     "n0chn": 101.0,
+     "n0dom": 101.0,
+     "n0res": 90.0,
+     "nres1": 11.0,
+     "nres2": 90.0,
+     "pDockQ": 0.0995,
+     "pDockQ2": 0.9362
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "F",
+     "Dist": 10.0,
+     "LIS": 0.8325,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.67,
+     "d0dom": 3.54,
+     "d0res": 3.43,
+     "dist1": 14.0,
+     "dist2": 8.0,
+     "ipSAE": 0.82985,
+     "ipSAE_d0chn": 0.926823,
+     "ipSAE_d0dom": 0.921794,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.926823,
+     "n0chn": 101.0,
+     "n0dom": 95.0,
+     "n0res": 90.0,
+     "nres1": 90.0,
+     "nres2": 11.0,
+     "pDockQ": 0.0995,
+     "pDockQ2": 0.9511
+    },
+    {
+     "Chn1": "E",
+     "Chn2": "F",
+     "Dist": 10.0,
+     "LIS": 0.8676,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 2.0,
+     "d0dom": 2.0,
+     "d0res": 2.0,
+     "dist1": 0.0,
+     "dist2": 0.0,
+     "ipSAE": 0.783949,
+     "ipSAE_d0chn": 0.783949,
+     "ipSAE_d0dom": 0.783949,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.783949,
+     "n0chn": 22.0,
+     "n0dom": 22.0,
+     "n0res": 11.0,
+     "nres1": 11.0,
+     "nres2": 11.0,
+     "pDockQ": 0.0,
+     "pDockQ2": 0.0
+    },
+    {
+     "Chn1": "F",
+     "Chn2": "E",
+     "Dist": 10.0,
+     "LIS": 0.8553,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 2.0,
+     "d0dom": 2.0,
+     "d0res": 2.0,
+     "dist1": 0.0,
+     "dist2": 0.0,
+     "ipSAE": 0.780619,
+     "ipSAE_d0chn": 0.780619,
+     "ipSAE_d0dom": 0.780619,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.780619,
+     "n0chn": 22.0,
+     "n0dom": 22.0,
+     "n0res": 11.0,
+     "nres1": 11.0,
+     "nres2": 11.0,
+     "pDockQ": 0.0,
+     "pDockQ2": 0.0
+    },
+    {
+     "Chn1": "E",
+     "Chn2": "F",
+     "Dist": 10.0,
+     "LIS": 0.8614,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 2.0,
+     "d0dom": 2.0,
+     "d0res": 2.0,
+     "dist1": 0.0,
+     "dist2": 0.0,
+     "ipSAE": 0.783949,
+     "ipSAE_d0chn": 0.783949,
+     "ipSAE_d0dom": 0.783949,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.783949,
+     "n0chn": 22.0,
+     "n0dom": 22.0,
+     "n0res": 11.0,
+     "nres1": 11.0,
+     "nres2": 11.0,
+     "pDockQ": 0.0,
+     "pDockQ2": 0.0
+    }
+   ]
+  },
+  "fold_2024_07_01_12_14_prot_dna_zn/fold_2024_07_01_12_14_prot_dna_zn_model_4.cif": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "E",
+     "Dist": 10.0,
+     "LIS": 0.853,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.67,
+     "d0dom": 3.54,
+     "d0res": 2.0,
+     "dist1": 29.0,
+     "dist2": 9.0,
+     "ipSAE": 0.798082,
+     "ipSAE_d0chn": 0.929721,
+     "ipSAE_d0dom": 0.92487,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.929721,
+     "n0chn": 101.0,
+     "n0dom": 95.0,
+     "n0res": 11.0,
+     "nres1": 84.0,
+     "nres2": 11.0,
+     "pDockQ": 0.2363,
+     "pDockQ2": 0.959
+    },
+    {
+     "Chn1": "E",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.8332,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.67,
+     "d0dom": 3.67,
+     "d0res": 3.43,
+     "dist1": 9.0,
+     "dist2": 29.0,
+     "ipSAE": 0.860859,
+     "ipSAE_d0chn": 0.875297,
+     "ipSAE_d0dom": 0.875297,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.875297,
+     "n0chn": 101.0,
+     "n0dom": 101.0,
+     "n0res": 90.0,
+     "nres1": 11.0,
+     "nres2": 90.0,
+     "pDockQ": 0.2363,
+     "pDockQ2": 0.9596
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "E",
+     "Dist": 10.0,
+     "LIS": 0.8431,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.67,
+     "d0dom": 3.54,
+     "d0res": 3.43,
+     "dist1": 29.0,
+     "dist2": 9.0,
+     "ipSAE": 0.860859,
+     "ipSAE_d0chn": 0.929721,
+     "ipSAE_d0dom": 0.92487,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.929721,
+     "n0chn": 101.0,
+     "n0dom": 95.0,
+     "n0res": 90.0,
+     "nres1": 90.0,
+     "nres2": 11.0,
+     "pDockQ": 0.2363,
+     "pDockQ2": 0.9596
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "F",
+     "Dist": 10.0,
+     "LIS": 0.8536,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.67,
+     "d0dom": 3.54,
+     "d0res": 2.0,
+     "dist1": 12.0,
+     "dist2": 8.0,
+     "ipSAE": 0.787762,
+     "ipSAE_d0chn": 0.925374,
+     "ipSAE_d0dom": 0.920255,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.925374,
+     "n0chn": 101.0,
+     "n0dom": 95.0,
+     "n0res": 11.0,
+     "nres1": 84.0,
+     "nres2": 11.0,
+     "pDockQ": 0.0779,
+     "pDockQ2": 0.9507
+    },
+    {
+     "Chn1": "F",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.816,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 3.67,
+     "d0dom": 3.67,
+     "d0res": 3.43,
+     "dist1": 8.0,
+     "dist2": 12.0,
+     "ipSAE": 0.833463,
+     "ipSAE_d0chn": 0.850524,
+     "ipSAE_d0dom": 0.850524,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.850524,
+     "n0chn": 101.0,
+     "n0dom": 101.0,
+     "n0res": 90.0,
+     "nres1": 11.0,
+     "nres2": 90.0,
+     "pDockQ": 0.0779,
+     "pDockQ2": 0.9336
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "F",
+     "Dist": 10.0,
+     "LIS": 0.8348,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 3.67,
+     "d0dom": 3.54,
+     "d0res": 3.43,
+     "dist1": 12.0,
+     "dist2": 8.0,
+     "ipSAE": 0.833463,
+     "ipSAE_d0chn": 0.925374,
+     "ipSAE_d0dom": 0.920255,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.925374,
+     "n0chn": 101.0,
+     "n0dom": 95.0,
+     "n0res": 90.0,
+     "nres1": 90.0,
+     "nres2": 11.0,
+     "pDockQ": 0.0779,
+     "pDockQ2": 0.9507
+    },
+    {
+     "Chn1": "E",
+     "Chn2": "F",
+     "Dist": 10.0,
+     "LIS": 0.8677,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 2.0,
+     "d0dom": 2.0,
+     "d0res": 2.0,
+     "dist1": 0.0,
+     "dist2": 0.0,
+     "ipSAE": 0.784516,
+     "ipSAE_d0chn": 0.784516,
+     "ipSAE_d0dom": 0.784516,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.784516,
+     "n0chn": 22.0,
+     "n0dom": 22.0,
+     "n0res": 11.0,
+     "nres1": 11.0,
+     "nres2": 11.0,
+     "pDockQ": 0.0,
+     "pDockQ2": 0.0
+    },
+    {
+     "Chn1": "F",
+     "Chn2": "E",
+     "Dist": 10.0,
+     "LIS": 0.8564,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 2.0,
+     "d0dom": 2.0,
+     "d0res": 2.0,
+     "dist1": 0.0,
+     "dist2": 0.0,
+     "ipSAE": 0.780018,
+     "ipSAE_d0chn": 0.780018,
+     "ipSAE_d0dom": 0.780018,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.780018,
+     "n0chn": 22.0,
+     "n0dom": 22.0,
+     "n0res": 11.0,
+     "nres1": 11.0,
+     "nres2": 11.0,
+     "pDockQ": 0.0,
+     "pDockQ2": 0.0
+    },
+    {
+     "Chn1": "E",
+     "Chn2": "F",
+     "Dist": 10.0,
+     "LIS": 0.862,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 2.0,
+     "d0dom": 2.0,
+     "d0res": 2.0,
+     "dist1": 0.0,
+     "dist2": 0.0,
+     "ipSAE": 0.784516,
+     "ipSAE_d0chn": 0.784516,
+     "ipSAE_d0dom": 0.784516,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.784516,
+     "n0chn": 22.0,
+     "n0dom": 22.0,
+     "n0res": 11.0,
+     "nres1": 11.0,
+     "nres2": 11.0,
+     "pDockQ": 0.0,
+     "pDockQ2": 0.0
+    }
+   ]
+  },
+  "fold_test_protein_arn_atp_mn/fold_test_protein_arn_atp_mn_model_0.cif": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "D",
+     "Dist": 10.0,
+     "LIS": 0.8269,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 7.56,
+     "d0dom": 7.55,
+     "d0res": 2.0,
+     "dist1": 41.0,
+     "dist2": 5.0,
+     "ipSAE": 0.78693,
+     "ipSAE_d0chn": 0.981262,
+     "ipSAE_d0dom": 0.981227,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.981262,
+     "n0chn": 445.0,
+     "n0dom": 444.0,
+     "n0res": 5.0,
+     "nres1": 439.0,
+     "nres2": 5.0,
+     "pDockQ": 0.2959,
+     "pDockQ2": 0.9387
+    },
+    {
+     "Chn1": "D",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.799,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 7.56,
+     "d0dom": 7.56,
+     "d0res": 7.52,
+     "dist1": 5.0,
+     "dist2": 41.0,
+     "ipSAE": 0.941341,
+     "ipSAE_d0chn": 0.941868,
+     "ipSAE_d0dom": 0.941868,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.941868,
+     "n0chn": 445.0,
+     "n0dom": 445.0,
+     "n0res": 440.0,
+     "nres1": 5.0,
+     "nres2": 440.0,
+     "pDockQ": 0.2959,
+     "pDockQ2": 0.9376
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "D",
+     "Dist": 10.0,
+     "LIS": 0.8129,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 7.56,
+     "d0dom": 7.55,
+     "d0res": 7.52,
+     "dist1": 41.0,
+     "dist2": 5.0,
+     "ipSAE": 0.941341,
+     "ipSAE_d0chn": 0.981262,
+     "ipSAE_d0dom": 0.981227,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.981262,
+     "n0chn": 445.0,
+     "n0dom": 444.0,
+     "n0res": 440.0,
+     "nres1": 440.0,
+     "nres2": 5.0,
+     "pDockQ": 0.2959,
+     "pDockQ2": 0.9387
+    }
+   ]
+  },
+  "fold_test_protein_arn_atp_mn/fold_test_protein_arn_atp_mn_model_1.cif": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "D",
+     "Dist": 10.0,
+     "LIS": 0.8158,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 7.56,
+     "d0dom": 7.55,
+     "d0res": 2.0,
+     "dist1": 44.0,
+     "dist2": 5.0,
+     "ipSAE": 0.761207,
+     "ipSAE_d0chn": 0.978312,
+     "ipSAE_d0dom": 0.978271,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.978312,
+     "n0chn": 445.0,
+     "n0dom": 444.0,
+     "n0res": 5.0,
+     "nres1": 439.0,
+     "nres2": 5.0,
+     "pDockQ": 0.2945,
+     "pDockQ2": 0.9325
+    },
+    {
+     "Chn1": "D",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.7852,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 7.56,
+     "d0dom": 7.56,
+     "d0res": 7.52,
+     "dist1": 5.0,
+     "dist2": 44.0,
+     "ipSAE": 0.93394,
+     "ipSAE_d0chn": 0.934527,
+     "ipSAE_d0dom": 0.934527,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.934527,
+     "n0chn": 445.0,
+     "n0dom": 445.0,
+     "n0res": 440.0,
+     "nres1": 5.0,
+     "nres2": 440.0,
+     "pDockQ": 0.2945,
+     "pDockQ2": 0.9317
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "D",
+     "Dist": 10.0,
+     "LIS": 0.8005,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 7.56,
+     "d0dom": 7.55,
+     "d0res": 7.52,
+     "dist1": 44.0,
+     "dist2": 5.0,
+     "ipSAE": 0.93394,
+     "ipSAE_d0chn": 0.978312,
+     "ipSAE_d0dom": 0.978271,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.978312,
+     "n0chn": 445.0,
+     "n0dom": 444.0,
+     "n0res": 440.0,
+     "nres1": 440.0,
+     "nres2": 5.0,
+     "pDockQ": 0.2945,
+     "pDockQ2": 0.9325
+    }
+   ]
+  },
+  "fold_test_protein_arn_atp_mn/fold_test_protein_arn_atp_mn_model_2.cif": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "D",
+     "Dist": 10.0,
+     "LIS": 0.7897,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 7.56,
+     "d0dom": 7.55,
+     "d0res": 2.0,
+     "dist1": 43.0,
+     "dist2": 5.0,
+     "ipSAE": 0.722758,
+     "ipSAE_d0chn": 0.973468,
+     "ipSAE_d0dom": 0.973418,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.973468,
+     "n0chn": 445.0,
+     "n0dom": 444.0,
+     "n0res": 5.0,
+     "nres1": 439.0,
+     "nres2": 5.0,
+     "pDockQ": 0.3019,
+     "pDockQ2": 0.9119
+    },
+    {
+     "Chn1": "D",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.7625,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 7.56,
+     "d0dom": 7.56,
+     "d0res": 7.52,
+     "dist1": 5.0,
+     "dist2": 43.0,
+     "ipSAE": 0.919126,
+     "ipSAE_d0chn": 0.919832,
+     "ipSAE_d0dom": 0.919832,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.919832,
+     "n0chn": 445.0,
+     "n0dom": 445.0,
+     "n0res": 440.0,
+     "nres1": 5.0,
+     "nres2": 440.0,
+     "pDockQ": 0.3019,
+     "pDockQ2": 0.9164
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "D",
+     "Dist": 10.0,
+     "LIS": 0.7761,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 7.56,
+     "d0dom": 7.55,
+     "d0res": 7.52,
+     "dist1": 43.0,
+     "dist2": 5.0,
+     "ipSAE": 0.919126,
+     "ipSAE_d0chn": 0.973468,
+     "ipSAE_d0dom": 0.973418,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.973468,
+     "n0chn": 445.0,
+     "n0dom": 444.0,
+     "n0res": 440.0,
+     "nres1": 440.0,
+     "nres2": 5.0,
+     "pDockQ": 0.3019,
+     "pDockQ2": 0.9164
+    }
+   ]
+  },
+  "fold_test_protein_arn_atp_mn/fold_test_protein_arn_atp_mn_model_3.cif": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "D",
+     "Dist": 10.0,
+     "LIS": 0.8019,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 7.56,
+     "d0dom": 7.55,
+     "d0res": 2.0,
+     "dist1": 44.0,
+     "dist2": 5.0,
+     "ipSAE": 0.741897,
+     "ipSAE_d0chn": 0.975948,
+     "ipSAE_d0dom": 0.975903,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.975948,
+     "n0chn": 445.0,
+     "n0dom": 444.0,
+     "n0res": 5.0,
+     "nres1": 439.0,
+     "nres2": 5.0,
+     "pDockQ": 0.2761,
+     "pDockQ2": 0.9188
+    },
+    {
+     "Chn1": "D",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.7661,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 7.56,
+     "d0dom": 7.56,
+     "d0res": 7.52,
+     "dist1": 5.0,
+     "dist2": 44.0,
+     "ipSAE": 0.922926,
+     "ipSAE_d0chn": 0.923603,
+     "ipSAE_d0dom": 0.923603,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.923603,
+     "n0chn": 445.0,
+     "n0dom": 445.0,
+     "n0res": 440.0,
+     "nres1": 5.0,
+     "nres2": 440.0,
+     "pDockQ": 0.2761,
+     "pDockQ2": 0.9168
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "D",
+     "Dist": 10.0,
+     "LIS": 0.784,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 7.56,
+     "d0dom": 7.55,
+     "d0res": 7.52,
+     "dist1": 44.0,
+     "dist2": 5.0,
+     "ipSAE": 0.922926,
+     "ipSAE_d0chn": 0.975948,
+     "ipSAE_d0dom": 0.975903,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.975948,
+     "n0chn": 445.0,
+     "n0dom": 444.0,
+     "n0res": 440.0,
+     "nres1": 440.0,
+     "nres2": 5.0,
+     "pDockQ": 0.2761,
+     "pDockQ2": 0.9188
+    }
+   ]
+  },
+  "fold_test_protein_arn_atp_mn/fold_test_protein_arn_atp_mn_model_4.cif": {
+   "dist_cutoff": 10.0,
+   "pae_cutoff": 10.0,
+   "rows": [
+    {
+     "Chn1": "A",
+     "Chn2": "D",
+     "Dist": 10.0,
+     "LIS": 0.7933,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 7.56,
+     "d0dom": 7.55,
+     "d0res": 2.0,
+     "dist1": 42.0,
+     "dist2": 5.0,
+     "ipSAE": 0.722758,
+     "ipSAE_d0chn": 0.973468,
+     "ipSAE_d0dom": 0.973418,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.973468,
+     "n0chn": 445.0,
+     "n0dom": 444.0,
+     "n0res": 5.0,
+     "nres1": 439.0,
+     "nres2": 5.0,
+     "pDockQ": 0.3003,
+     "pDockQ2": 0.9125
+    },
+    {
+     "Chn1": "D",
+     "Chn2": "A",
+     "Dist": 10.0,
+     "LIS": 0.7539,
+     "PAE": 10.0,
+     "Type": "asym",
+     "d0chn": 7.56,
+     "d0dom": 7.56,
+     "d0res": 7.52,
+     "dist1": 5.0,
+     "dist2": 42.0,
+     "ipSAE": 0.911821,
+     "ipSAE_d0chn": 0.912585,
+     "ipSAE_d0dom": 0.912585,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.912585,
+     "n0chn": 445.0,
+     "n0dom": 445.0,
+     "n0res": 440.0,
+     "nres1": 5.0,
+     "nres2": 440.0,
+     "pDockQ": 0.3003,
+     "pDockQ2": 0.9082
+    },
+    {
+     "Chn1": "A",
+     "Chn2": "D",
+     "Dist": 10.0,
+     "LIS": 0.7736,
+     "PAE": 10.0,
+     "Type": "max",
+     "d0chn": 7.56,
+     "d0dom": 7.55,
+     "d0res": 7.52,
+     "dist1": 42.0,
+     "dist2": 5.0,
+     "ipSAE": 0.911821,
+     "ipSAE_d0chn": 0.973468,
+     "ipSAE_d0dom": 0.973418,
+     "ipTM_af": 0.0,
+     "ipTM_d0chn": 0.973468,
+     "n0chn": 445.0,
+     "n0dom": 444.0,
+     "n0res": 440.0,
+     "nres1": 440.0,
+     "nres2": 5.0,
+     "pDockQ": 0.3003,
+     "pDockQ2": 0.9125
+    }
+   ]
+  }
+ },
+ "lis": {
+  "af3_local_prot_pep_complex/6zn2_a_b_no_peptide_msa_can/seed-1_sample-4/model.cif": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 103151,
+     "LIS": 0.6910865301031174
+    },
+    "A_B": {
+     "LIA": 1372,
+     "LIS": 0.08731778425655976
+    },
+    "B_A": {
+     "LIA": 22,
+     "LIS": 0.051893939393939374
+    },
+    "B_B": {
+     "LIA": 199,
+     "LIS": 0.5175460636515913
+    }
+   }
+  },
+  "af3_local_prot_pep_complex/6zn2_a_b_no_peptide_msa_can/seed-2_sample-2/model.cif": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 104038,
+     "LIS": 0.6856339350365572
+    },
+    "A_B": {
+     "LIA": 2,
+     "LIS": 0.020833333333333336
+    },
+    "B_A": {
+     "LIA": 0,
+     "LIS": 0.0
+    },
+    "B_B": {
+     "LIA": 156,
+     "LIS": 0.5267628205128206
+    }
+   }
+  },
+  "af3_local_prot_pep_complex/6zn2_a_b_no_peptide_msa_can/seed-4_sample-1/model.cif": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 102886,
+     "LIS": 0.6870328162561798
+    },
+    "A_B": {
+     "LIA": 605,
+     "LIS": 0.03293388429752065
+    },
+    "B_A": {
+     "LIA": 7,
+     "LIS": 0.0369047619047619
+    },
+    "B_B": {
+     "LIA": 282,
+     "LIS": 0.5505910165484633
+    }
+   }
+  },
+  "af3_local_prot_pep_complex/7adt_a_u_no_peptide_msa_can/seed-1_sample-0/model.cif": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 18222,
+     "LIS": 0.5995829217429481
+    },
+    "A_U": {
+     "LIA": 3030,
+     "LIS": 0.35238448844884485
+    },
+    "U_A": {
+     "LIA": 1720,
+     "LIS": 0.22171511627906978
+    },
+    "U_U": {
+     "LIA": 653,
+     "LIS": 0.6459673302705462
+    }
+   }
+  },
+  "af3_local_prot_pep_complex/7adt_a_u_no_peptide_msa_can/seed-5_sample-4/model.cif": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 17897,
+     "LIS": 0.6059614274273155
+    },
+    "A_U": {
+     "LIA": 2879,
+     "LIS": 0.33696017135579487
+    },
+    "U_A": {
+     "LIA": 1553,
+     "LIS": 0.19482721614080278
+    },
+    "U_U": {
+     "LIA": 662,
+     "LIS": 0.6461480362537765
+    }
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_001_alphafold2_multimer_v3_model_5_seed_002.pdb": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 1475,
+     "LIS": 0.5709819209039547
+    },
+    "A_B": {
+     "LIA": 1238,
+     "LIS": 0.46333939149165315
+    },
+    "B_A": {
+     "LIA": 1251,
+     "LIS": 0.4597701838529177
+    },
+    "B_B": {
+     "LIA": 1478,
+     "LIS": 0.5714033603969327
+    }
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_002_alphafold2_multimer_v3_model_5_seed_007.pdb": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 1429,
+     "LIS": 0.5791398413809191
+    },
+    "A_B": {
+     "LIA": 1195,
+     "LIS": 0.48107043235704317
+    },
+    "B_A": {
+     "LIA": 1190,
+     "LIS": 0.48279131652661056
+    },
+    "B_B": {
+     "LIA": 1428,
+     "LIS": 0.5798686974789916
+    }
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_003_alphafold2_multimer_v3_model_5_seed_003.pdb": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 1442,
+     "LIS": 0.5658870781322238
+    },
+    "A_B": {
+     "LIA": 1212,
+     "LIS": 0.44638682618261827
+    },
+    "B_A": {
+     "LIA": 1208,
+     "LIS": 0.44644591611479034
+    },
+    "B_B": {
+     "LIA": 1444,
+     "LIS": 0.5648891966759003
+    }
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_004_alphafold2_multimer_v3_model_5_seed_006.pdb": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 1429,
+     "LIS": 0.5588680895731281
+    },
+    "A_B": {
+     "LIA": 1183,
+     "LIS": 0.4416377852916315
+    },
+    "B_A": {
+     "LIA": 1187,
+     "LIS": 0.44064869418702607
+    },
+    "B_B": {
+     "LIA": 1435,
+     "LIS": 0.5610325203252032
+    }
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_005_alphafold2_multimer_v3_model_5_seed_004.pdb": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 1366,
+     "LIS": 0.5551476329917033
+    },
+    "A_B": {
+     "LIA": 1114,
+     "LIS": 0.43506732495511674
+    },
+    "B_A": {
+     "LIA": 1123,
+     "LIS": 0.4342601662214307
+    },
+    "B_B": {
+     "LIA": 1357,
+     "LIS": 0.5544503807418325
+    }
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_006_alphafold2_multimer_v3_model_5_seed_000.pdb": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 1333,
+     "LIS": 0.5450712678169541
+    },
+    "A_B": {
+     "LIA": 1087,
+     "LIS": 0.4179270162526832
+    },
+    "B_A": {
+     "LIA": 1084,
+     "LIS": 0.41780904059040586
+    },
+    "B_B": {
+     "LIA": 1327,
+     "LIS": 0.5473386083898518
+    }
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_007_alphafold2_multimer_v3_model_5_seed_001.pdb": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 1000,
+     "LIS": 0.4987566666666667
+    },
+    "A_B": {
+     "LIA": 501,
+     "LIS": 0.1983932135728543
+    },
+    "B_A": {
+     "LIA": 495,
+     "LIS": 0.2014141414141414
+    },
+    "B_B": {
+     "LIA": 1000,
+     "LIS": 0.49759833333333336
+    }
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_008_alphafold2_multimer_v3_model_5_seed_005.pdb": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 981,
+     "LIS": 0.4947145769622834
+    },
+    "A_B": {
+     "LIA": 445,
+     "LIS": 0.18626591760299627
+    },
+    "B_A": {
+     "LIA": 448,
+     "LIS": 0.18997767857142858
+    },
+    "B_B": {
+     "LIA": 978,
+     "LIS": 0.49673057259713704
+    }
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_009_alphafold2_multimer_v3_model_4_seed_002.pdb": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 975,
+     "LIS": 0.48941282051282053
+    },
+    "A_B": {
+     "LIA": 558,
+     "LIS": 0.19705645161290325
+    },
+    "B_A": {
+     "LIA": 563,
+     "LIS": 0.19760213143872113
+    },
+    "B_B": {
+     "LIA": 985,
+     "LIS": 0.48863028764805416
+    }
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_010_alphafold2_multimer_v3_model_4_seed_004.pdb": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 1020,
+     "LIS": 0.4853962418300653
+    },
+    "A_B": {
+     "LIA": 545,
+     "LIS": 0.1869067278287462
+    },
+    "B_A": {
+     "LIA": 548,
+     "LIS": 0.18963503649635033
+    },
+    "B_B": {
+     "LIA": 998,
+     "LIS": 0.48941299265197064
+    }
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_011_alphafold2_multimer_v3_model_4_seed_006.pdb": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 935,
+     "LIS": 0.49024331550802147
+    },
+    "A_B": {
+     "LIA": 454,
+     "LIS": 0.1774687958883994
+    },
+    "B_A": {
+     "LIA": 466,
+     "LIS": 0.1773730329041488
+    },
+    "B_B": {
+     "LIA": 948,
+     "LIS": 0.4901555907172996
+    }
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_012_alphafold2_multimer_v3_model_3_seed_001.pdb": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 878,
+     "LIS": 0.4854527334851936
+    },
+    "A_B": {
+     "LIA": 372,
+     "LIS": 0.1716621863799283
+    },
+    "B_A": {
+     "LIA": 370,
+     "LIS": 0.17287612612612613
+    },
+    "B_B": {
+     "LIA": 881,
+     "LIS": 0.4858711691259932
+    }
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_013_alphafold2_multimer_v3_model_4_seed_003.pdb": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 820,
+     "LIS": 0.4976544715447154
+    },
+    "A_B": {
+     "LIA": 269,
+     "LIS": 0.13473358116480794
+    },
+    "B_A": {
+     "LIA": 269,
+     "LIS": 0.13357187112763322
+    },
+    "B_B": {
+     "LIA": 814,
+     "LIS": 0.4962561425061425
+    }
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_014_alphafold2_multimer_v3_model_4_seed_007.pdb": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 775,
+     "LIS": 0.4936268817204301
+    },
+    "A_B": {
+     "LIA": 195,
+     "LIS": 0.12171367521367521
+    },
+    "B_A": {
+     "LIA": 208,
+     "LIS": 0.12168269230769233
+    },
+    "B_B": {
+     "LIA": 790,
+     "LIS": 0.49241561181434595
+    }
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_015_alphafold2_multimer_v3_model_3_seed_000.pdb": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 726,
+     "LIS": 0.48629706152433433
+    },
+    "A_B": {
+     "LIA": 102,
+     "LIS": 0.08237745098039216
+    },
+    "B_A": {
+     "LIA": 105,
+     "LIS": 0.08494444444444443
+    },
+    "B_B": {
+     "LIA": 731,
+     "LIS": 0.4859701322389421
+    }
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_016_alphafold2_multimer_v3_model_4_seed_000.pdb": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 697,
+     "LIS": 0.4926578192252511
+    },
+    "A_B": {
+     "LIA": 99,
+     "LIS": 0.10013468013468017
+    },
+    "B_A": {
+     "LIA": 100,
+     "LIS": 0.09960000000000001
+    },
+    "B_B": {
+     "LIA": 700,
+     "LIS": 0.4894583333333333
+    }
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_017_alphafold2_multimer_v3_model_3_seed_006.pdb": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 696,
+     "LIS": 0.4889463601532567
+    },
+    "A_B": {
+     "LIA": 110,
+     "LIS": 0.09657575757575758
+    },
+    "B_A": {
+     "LIA": 116,
+     "LIS": 0.09478448275862067
+    },
+    "B_B": {
+     "LIA": 706,
+     "LIS": 0.4859596317280453
+    }
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_018_alphafold2_multimer_v3_model_3_seed_004.pdb": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 696,
+     "LIS": 0.48764128352490416
+    },
+    "A_B": {
+     "LIA": 107,
+     "LIS": 0.09550623052959503
+    },
+    "B_A": {
+     "LIA": 107,
+     "LIS": 0.09504672897196262
+    },
+    "B_B": {
+     "LIA": 699,
+     "LIS": 0.48579637577491663
+    }
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_019_alphafold2_multimer_v3_model_3_seed_005.pdb": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 696,
+     "LIS": 0.4885057471264368
+    },
+    "A_B": {
+     "LIA": 108,
+     "LIS": 0.0992283950617284
+    },
+    "B_A": {
+     "LIA": 109,
+     "LIS": 0.10194189602446481
+    },
+    "B_B": {
+     "LIA": 689,
+     "LIS": 0.4913945331398161
+    }
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_020_alphafold2_multimer_v3_model_3_seed_002.pdb": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 693,
+     "LIS": 0.4846620971620972
+    },
+    "A_B": {
+     "LIA": 93,
+     "LIS": 0.08724910394265233
+    },
+    "B_A": {
+     "LIA": 93,
+     "LIS": 0.08833333333333333
+    },
+    "B_B": {
+     "LIA": 698,
+     "LIS": 0.4832079751671442
+    }
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_021_alphafold2_multimer_v3_model_3_seed_003.pdb": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 699,
+     "LIS": 0.4876955174058178
+    },
+    "A_B": {
+     "LIA": 99,
+     "LIS": 0.09368686868686867
+    },
+    "B_A": {
+     "LIA": 98,
+     "LIS": 0.09379251700680272
+    },
+    "B_B": {
+     "LIA": 704,
+     "LIS": 0.48250473484848483
+    }
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_022_alphafold2_multimer_v3_model_3_seed_007.pdb": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 699,
+     "LIS": 0.48754649499284697
+    },
+    "A_B": {
+     "LIA": 91,
+     "LIS": 0.10165750915750917
+    },
+    "B_A": {
+     "LIA": 90,
+     "LIS": 0.10031481481481483
+    },
+    "B_B": {
+     "LIA": 696,
+     "LIS": 0.4878065134099617
+    }
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_023_alphafold2_multimer_v3_model_1_seed_001.pdb": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 734,
+     "LIS": 0.4203167574931881
+    },
+    "A_B": {
+     "LIA": 146,
+     "LIS": 0.16121004566210048
+    },
+    "B_A": {
+     "LIA": 149,
+     "LIS": 0.15442393736017898
+    },
+    "B_B": {
+     "LIA": 733,
+     "LIS": 0.4169429286039108
+    }
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_024_alphafold2_multimer_v3_model_1_seed_003.pdb": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 640,
+     "LIS": 0.43137760416666665
+    },
+    "A_B": {
+     "LIA": 105,
+     "LIS": 0.12865079365079365
+    },
+    "B_A": {
+     "LIA": 105,
+     "LIS": 0.13190476190476189
+    },
+    "B_B": {
+     "LIA": 640,
+     "LIS": 0.4353802083333333
+    }
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_025_alphafold2_multimer_v3_model_1_seed_006.pdb": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 622,
+     "LIS": 0.4388558413719186
+    },
+    "A_B": {
+     "LIA": 95,
+     "LIS": 0.1255175438596491
+    },
+    "B_A": {
+     "LIA": 93,
+     "LIS": 0.12595878136200717
+    },
+    "B_B": {
+     "LIA": 621,
+     "LIS": 0.4368652710681696
+    }
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_026_alphafold2_multimer_v3_model_1_seed_000.pdb": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 604,
+     "LIS": 0.44785182119205297
+    },
+    "A_B": {
+     "LIA": 88,
+     "LIS": 0.11038825757575758
+    },
+    "B_A": {
+     "LIA": 90,
+     "LIS": 0.10748148148148148
+    },
+    "B_B": {
+     "LIA": 605,
+     "LIS": 0.44471074380165293
+    }
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_027_alphafold2_multimer_v3_model_1_seed_002.pdb": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 601,
+     "LIS": 0.4467443150305047
+    },
+    "A_B": {
+     "LIA": 89,
+     "LIS": 0.10146067415730337
+    },
+    "B_A": {
+     "LIA": 92,
+     "LIS": 0.10314311594202896
+    },
+    "B_B": {
+     "LIA": 604,
+     "LIS": 0.4467397902869757
+    }
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_028_alphafold2_multimer_v3_model_2_seed_002.pdb": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 571,
+     "LIS": 0.4556012842965557
+    },
+    "A_B": {
+     "LIA": 77,
+     "LIS": 0.12783549783549783
+    },
+    "B_A": {
+     "LIA": 78,
+     "LIS": 0.12447649572649575
+    },
+    "B_B": {
+     "LIA": 570,
+     "LIS": 0.45575000000000004
+    }
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_029_alphafold2_multimer_v3_model_1_seed_004.pdb": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 577,
+     "LIS": 0.4496201617562103
+    },
+    "A_B": {
+     "LIA": 92,
+     "LIS": 0.11678442028985507
+    },
+    "B_A": {
+     "LIA": 94,
+     "LIS": 0.11865248226950356
+    },
+    "B_B": {
+     "LIA": 583,
+     "LIS": 0.44851915380217267
+    }
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_030_alphafold2_multimer_v3_model_1_seed_005.pdb": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 572,
+     "LIS": 0.45039772727272714
+    },
+    "A_B": {
+     "LIA": 91,
+     "LIS": 0.11824175824175821
+    },
+    "B_A": {
+     "LIA": 91,
+     "LIS": 0.11507326007326009
+    },
+    "B_B": {
+     "LIA": 576,
+     "LIS": 0.44879050925925923
+    }
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_031_alphafold2_multimer_v3_model_1_seed_007.pdb": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 566,
+     "LIS": 0.4548483510011778
+    },
+    "A_B": {
+     "LIA": 89,
+     "LIS": 0.11033707865168539
+    },
+    "B_A": {
+     "LIA": 90,
+     "LIS": 0.11144444444444444
+    },
+    "B_B": {
+     "LIA": 573,
+     "LIS": 0.4512856311809191
+    }
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_032_alphafold2_multimer_v3_model_2_seed_001.pdb": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 543,
+     "LIS": 0.45846071209330874
+    },
+    "A_B": {
+     "LIA": 61,
+     "LIS": 0.1125409836065574
+    },
+    "B_A": {
+     "LIA": 60,
+     "LIS": 0.11433333333333334
+    },
+    "B_B": {
+     "LIA": 546,
+     "LIS": 0.4576678876678877
+    }
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_033_alphafold2_multimer_v3_model_2_seed_007.pdb": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 530,
+     "LIS": 0.4656053459119497
+    },
+    "A_B": {
+     "LIA": 56,
+     "LIS": 0.10486607142857143
+    },
+    "B_A": {
+     "LIA": 54,
+     "LIS": 0.10867283950617282
+    },
+    "B_B": {
+     "LIA": 535,
+     "LIS": 0.4609158878504672
+    }
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_034_alphafold2_multimer_v3_model_2_seed_004.pdb": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 542,
+     "LIS": 0.4566543665436654
+    },
+    "A_B": {
+     "LIA": 55,
+     "LIS": 0.11154545454545454
+    },
+    "B_A": {
+     "LIA": 55,
+     "LIS": 0.11201515151515148
+    },
+    "B_B": {
+     "LIA": 541,
+     "LIS": 0.4581500308071472
+    }
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_035_alphafold2_multimer_v3_model_2_seed_006.pdb": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 537,
+     "LIS": 0.458227808814401
+    },
+    "A_B": {
+     "LIA": 54,
+     "LIS": 0.1010493827160494
+    },
+    "B_A": {
+     "LIA": 55,
+     "LIS": 0.10077272727272725
+    },
+    "B_B": {
+     "LIA": 543,
+     "LIS": 0.4561310620012277
+    }
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_036_alphafold2_multimer_v3_model_2_seed_000.pdb": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 535,
+     "LIS": 0.4598769470404984
+    },
+    "A_B": {
+     "LIA": 55,
+     "LIS": 0.10359090909090911
+    },
+    "B_A": {
+     "LIA": 55,
+     "LIS": 0.1033333333333333
+    },
+    "B_B": {
+     "LIA": 530,
+     "LIS": 0.46249528301886794
+    }
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_037_alphafold2_multimer_v3_model_2_seed_003.pdb": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 538,
+     "LIS": 0.45894361833952907
+    },
+    "A_B": {
+     "LIA": 58,
+     "LIS": 0.09632183908045977
+    },
+    "B_A": {
+     "LIA": 57,
+     "LIS": 0.09802631578947368
+    },
+    "B_B": {
+     "LIA": 535,
+     "LIS": 0.46067289719626164
+    }
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_038_alphafold2_multimer_v3_model_2_seed_005.pdb": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 528,
+     "LIS": 0.4643450126262626
+    },
+    "A_B": {
+     "LIA": 54,
+     "LIS": 0.09029320987654318
+    },
+    "B_A": {
+     "LIA": 51,
+     "LIS": 0.0941339869281046
+    },
+    "B_B": {
+     "LIA": 532,
+     "LIS": 0.4604605263157895
+    }
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_039_alphafold2_multimer_v3_model_4_seed_001.pdb": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 501,
+     "LIS": 0.48920991350632065
+    },
+    "A_B": {
+     "LIA": 4,
+     "LIS": 0.028541666666666687
+    },
+    "B_A": {
+     "LIA": 4,
+     "LIS": 0.034791666666666624
+    },
+    "B_B": {
+     "LIA": 507,
+     "LIS": 0.48522189349112427
+    }
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_040_alphafold2_multimer_v3_model_4_seed_005.pdb": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 498,
+     "LIS": 0.4906107764390897
+    },
+    "A_B": {
+     "LIA": 3,
+     "LIS": 0.025555555555555606
+    },
+    "B_A": {
+     "LIA": 2,
+     "LIS": 0.03833333333333333
+    },
+    "B_B": {
+     "LIA": 506,
+     "LIS": 0.4845932147562583
+    }
+   }
+  },
+  "boltz_results_prot_dna_ligand/predictions/prot_dna_ligand/prot_dna_ligand_model_0.cif": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 338381,
+     "LIS": 0.7817161083221436
+    },
+    "A_B": {
+     "LIA": 15003,
+     "LIS": 0.7776700258255005
+    },
+    "A_C": {
+     "LIA": 7510,
+     "LIS": 0.7818702459335327
+    },
+    "A_D": {
+     "LIA": 7500,
+     "LIS": 0.7746725082397461
+    },
+    "A_E": {
+     "LIA": 10990,
+     "LIS": 0.8216209411621094
+    },
+    "B_A": {
+     "LIA": 15122,
+     "LIS": 0.7220302224159241
+    },
+    "B_B": {
+     "LIA": 671,
+     "LIS": 0.7697439193725586
+    },
+    "B_C": {
+     "LIA": 332,
+     "LIS": 0.7670061588287354
+    },
+    "B_D": {
+     "LIA": 338,
+     "LIS": 0.7670542001724243
+    },
+    "B_E": {
+     "LIA": 494,
+     "LIS": 0.7413913011550903
+    },
+    "C_A": {
+     "LIA": 7608,
+     "LIS": 0.7117570042610168
+    },
+    "C_B": {
+     "LIA": 335,
+     "LIS": 0.757241427898407
+    },
+    "C_C": {
+     "LIA": 169,
+     "LIS": 0.8573817610740662
+    },
+    "C_D": {
+     "LIA": 166,
+     "LIS": 0.6547262072563171
+    },
+    "C_E": {
+     "LIA": 247,
+     "LIS": 0.7192416191101074
+    },
+    "D_A": {
+     "LIA": 7588,
+     "LIS": 0.7078145146369934
+    },
+    "D_B": {
+     "LIA": 336,
+     "LIS": 0.7509319186210632
+    },
+    "D_C": {
+     "LIA": 166,
+     "LIS": 0.6627340912818909
+    },
+    "D_D": {
+     "LIA": 169,
+     "LIS": 0.8544464111328125
+    },
+    "D_E": {
+     "LIA": 247,
+     "LIS": 0.7665343284606934
+    },
+    "E_A": {
+     "LIA": 3406,
+     "LIS": 0.36527615785598755
+    },
+    "E_B": {
+     "LIA": 129,
+     "LIS": 0.3276391923427582
+    },
+    "E_C": {
+     "LIA": 86,
+     "LIS": 0.38766172528266907
+    },
+    "E_D": {
+     "LIA": 59,
+     "LIS": 0.32883620262145996
+    },
+    "E_E": {
+     "LIA": 361,
+     "LIS": 0.7793110609054565
+    }
+   }
+  },
+  "boltz_results_prot_dna_ligand/predictions/prot_dna_ligand/prot_dna_ligand_model_1.cif": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 338462,
+     "LIS": 0.7776323556900024
+    },
+    "A_B": {
+     "LIA": 15004,
+     "LIS": 0.7741191983222961
+    },
+    "A_C": {
+     "LIA": 7509,
+     "LIS": 0.7796939015388489
+    },
+    "A_D": {
+     "LIA": 7506,
+     "LIS": 0.7701036930084229
+    },
+    "A_E": {
+     "LIA": 10994,
+     "LIS": 0.8198756575584412
+    },
+    "B_A": {
+     "LIA": 15127,
+     "LIS": 0.7226315140724182
+    },
+    "B_B": {
+     "LIA": 671,
+     "LIS": 0.7718751430511475
+    },
+    "B_C": {
+     "LIA": 332,
+     "LIS": 0.7697212100028992
+    },
+    "B_D": {
+     "LIA": 338,
+     "LIS": 0.7691015601158142
+    },
+    "B_E": {
+     "LIA": 494,
+     "LIS": 0.7443533539772034
+    },
+    "C_A": {
+     "LIA": 7608,
+     "LIS": 0.7118493318557739
+    },
+    "C_B": {
+     "LIA": 335,
+     "LIS": 0.7590437531471252
+    },
+    "C_C": {
+     "LIA": 169,
+     "LIS": 0.8584768176078796
+    },
+    "C_D": {
+     "LIA": 166,
+     "LIS": 0.6575015187263489
+    },
+    "C_E": {
+     "LIA": 247,
+     "LIS": 0.7209320068359375
+    },
+    "D_A": {
+     "LIA": 7586,
+     "LIS": 0.7123005986213684
+    },
+    "D_B": {
+     "LIA": 336,
+     "LIS": 0.7558232545852661
+    },
+    "D_C": {
+     "LIA": 166,
+     "LIS": 0.6700156331062317
+    },
+    "D_D": {
+     "LIA": 169,
+     "LIS": 0.8570858240127563
+    },
+    "D_E": {
+     "LIA": 247,
+     "LIS": 0.7720488905906677
+    },
+    "E_A": {
+     "LIA": 3395,
+     "LIS": 0.36725112795829773
+    },
+    "E_B": {
+     "LIA": 129,
+     "LIS": 0.33111047744750977
+    },
+    "E_C": {
+     "LIA": 88,
+     "LIS": 0.3840124011039734
+    },
+    "E_D": {
+     "LIA": 59,
+     "LIS": 0.33405911922454834
+    },
+    "E_E": {
+     "LIA": 361,
+     "LIS": 0.7783846259117126
+    }
+   }
+  },
+  "chai1_webserver_prot_dna_ligand/pred.rank_0.cif": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 330244,
+     "LIS": 0.6107999682426453
+    },
+    "A_B": {
+     "LIA": 14633,
+     "LIS": 0.6218159794807434
+    },
+    "A_C": {
+     "LIA": 7426,
+     "LIS": 0.6209840774536133
+    },
+    "A_D": {
+     "LIA": 7197,
+     "LIS": 0.6190155148506165
+    },
+    "A_E": {
+     "LIA": 10986,
+     "LIS": 0.6727307438850403
+    },
+    "B_A": {
+     "LIA": 15207,
+     "LIS": 0.6994397640228271
+    },
+    "B_B": {
+     "LIA": 676,
+     "LIS": 0.8182960748672485
+    },
+    "B_C": {
+     "LIA": 338,
+     "LIS": 0.813461184501648
+    },
+    "B_D": {
+     "LIA": 338,
+     "LIS": 0.8182575106620789
+    },
+    "B_E": {
+     "LIA": 494,
+     "LIS": 0.7431302666664124
+    },
+    "C_A": {
+     "LIA": 7618,
+     "LIS": 0.7076675891876221
+    },
+    "C_B": {
+     "LIA": 338,
+     "LIS": 0.8197779655456543
+    },
+    "C_C": {
+     "LIA": 169,
+     "LIS": 0.899946928024292
+    },
+    "C_D": {
+     "LIA": 169,
+     "LIS": 0.7288793921470642
+    },
+    "C_E": {
+     "LIA": 247,
+     "LIS": 0.7445620894432068
+    },
+    "D_A": {
+     "LIA": 7614,
+     "LIS": 0.6837681531906128
+    },
+    "D_B": {
+     "LIA": 338,
+     "LIS": 0.8143962621688843
+    },
+    "D_C": {
+     "LIA": 169,
+     "LIS": 0.733046293258667
+    },
+    "D_D": {
+     "LIA": 169,
+     "LIS": 0.8989080786705017
+    },
+    "D_E": {
+     "LIA": 247,
+     "LIS": 0.7610931992530823
+    },
+    "E_A": {
+     "LIA": 9050,
+     "LIS": 0.711775004863739
+    },
+    "E_B": {
+     "LIA": 392,
+     "LIS": 0.7309682965278625
+    },
+    "E_C": {
+     "LIA": 196,
+     "LIS": 0.7196169495582581
+    },
+    "E_D": {
+     "LIA": 195,
+     "LIS": 0.7440345287322998
+    },
+    "E_E": {
+     "LIA": 361,
+     "LIS": 0.9318801164627075
+    }
+   }
+  },
+  "chai1_webserver_prot_dna_ligand/pred.rank_1.cif": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 329755,
+     "LIS": 0.6114099621772766
+    },
+    "A_B": {
+     "LIA": 14604,
+     "LIS": 0.6221498250961304
+    },
+    "A_C": {
+     "LIA": 7425,
+     "LIS": 0.620151937007904
+    },
+    "A_D": {
+     "LIA": 7150,
+     "LIS": 0.6220539212226868
+    },
+    "A_E": {
+     "LIA": 10987,
+     "LIS": 0.6724357008934021
+    },
+    "B_A": {
+     "LIA": 15207,
+     "LIS": 0.6992751955986023
+    },
+    "B_B": {
+     "LIA": 676,
+     "LIS": 0.8189353942871094
+    },
+    "B_C": {
+     "LIA": 338,
+     "LIS": 0.8139296174049377
+    },
+    "B_D": {
+     "LIA": 338,
+     "LIS": 0.818679928779602
+    },
+    "B_E": {
+     "LIA": 494,
+     "LIS": 0.7438294291496277
+    },
+    "C_A": {
+     "LIA": 7618,
+     "LIS": 0.7075620889663696
+    },
+    "C_B": {
+     "LIA": 338,
+     "LIS": 0.8199648857116699
+    },
+    "C_C": {
+     "LIA": 169,
+     "LIS": 0.8997694253921509
+    },
+    "C_D": {
+     "LIA": 169,
+     "LIS": 0.7291111350059509
+    },
+    "C_E": {
+     "LIA": 247,
+     "LIS": 0.7453259825706482
+    },
+    "D_A": {
+     "LIA": 7613,
+     "LIS": 0.6835190057754517
+    },
+    "D_B": {
+     "LIA": 338,
+     "LIS": 0.8147696852684021
+    },
+    "D_C": {
+     "LIA": 169,
+     "LIS": 0.7334339022636414
+    },
+    "D_D": {
+     "LIA": 169,
+     "LIS": 0.8990237712860107
+    },
+    "D_E": {
+     "LIA": 247,
+     "LIS": 0.7616550922393799
+    },
+    "E_A": {
+     "LIA": 9094,
+     "LIS": 0.7078018188476562
+    },
+    "E_B": {
+     "LIA": 392,
+     "LIS": 0.7292492985725403
+    },
+    "E_C": {
+     "LIA": 196,
+     "LIS": 0.7171652913093567
+    },
+    "E_D": {
+     "LIA": 195,
+     "LIS": 0.7425978183746338
+    },
+    "E_E": {
+     "LIA": 361,
+     "LIS": 0.9333041906356812
+    }
+   }
+  },
+  "chai1_webserver_prot_dna_ligand/pred.rank_2.cif": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 330191,
+     "LIS": 0.6113969087600708
+    },
+    "A_B": {
+     "LIA": 14638,
+     "LIS": 0.6225059628486633
+    },
+    "A_C": {
+     "LIA": 7427,
+     "LIS": 0.6219497919082642
+    },
+    "A_D": {
+     "LIA": 7169,
+     "LIS": 0.6222520470619202
+    },
+    "A_E": {
+     "LIA": 10993,
+     "LIS": 0.6726398468017578
+    },
+    "B_A": {
+     "LIA": 15207,
+     "LIS": 0.6991045475006104
+    },
+    "B_B": {
+     "LIA": 676,
+     "LIS": 0.8185220956802368
+    },
+    "B_C": {
+     "LIA": 338,
+     "LIS": 0.813308596611023
+    },
+    "B_D": {
+     "LIA": 338,
+     "LIS": 0.8184407353401184
+    },
+    "B_E": {
+     "LIA": 494,
+     "LIS": 0.7432546019554138
+    },
+    "C_A": {
+     "LIA": 7618,
+     "LIS": 0.7077004313468933
+    },
+    "C_B": {
+     "LIA": 338,
+     "LIS": 0.8202399015426636
+    },
+    "C_C": {
+     "LIA": 169,
+     "LIS": 0.899949312210083
+    },
+    "C_D": {
+     "LIA": 169,
+     "LIS": 0.7296329140663147
+    },
+    "C_E": {
+     "LIA": 247,
+     "LIS": 0.7443575263023376
+    },
+    "D_A": {
+     "LIA": 7613,
+     "LIS": 0.6827487945556641
+    },
+    "D_B": {
+     "LIA": 338,
+     "LIS": 0.8144587278366089
+    },
+    "D_C": {
+     "LIA": 169,
+     "LIS": 0.7324095964431763
+    },
+    "D_D": {
+     "LIA": 169,
+     "LIS": 0.8989483714103699
+    },
+    "D_E": {
+     "LIA": 247,
+     "LIS": 0.7599764466285706
+    },
+    "E_A": {
+     "LIA": 9075,
+     "LIS": 0.7095285654067993
+    },
+    "E_B": {
+     "LIA": 392,
+     "LIS": 0.7321205735206604
+    },
+    "E_C": {
+     "LIA": 195,
+     "LIS": 0.7234777212142944
+    },
+    "E_D": {
+     "LIA": 195,
+     "LIS": 0.7434970736503601
+    },
+    "E_E": {
+     "LIA": 361,
+     "LIS": 0.9320761561393738
+    }
+   }
+  },
+  "chai1_webserver_prot_dna_ligand/pred.rank_3.cif": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 330030,
+     "LIS": 0.6118455529212952
+    },
+    "A_B": {
+     "LIA": 14611,
+     "LIS": 0.6227203607559204
+    },
+    "A_C": {
+     "LIA": 7419,
+     "LIS": 0.6211556196212769
+    },
+    "A_D": {
+     "LIA": 7160,
+     "LIS": 0.6218977570533752
+    },
+    "A_E": {
+     "LIA": 10991,
+     "LIS": 0.6725470423698425
+    },
+    "B_A": {
+     "LIA": 15208,
+     "LIS": 0.6996569037437439
+    },
+    "B_B": {
+     "LIA": 676,
+     "LIS": 0.8189744353294373
+    },
+    "B_C": {
+     "LIA": 338,
+     "LIS": 0.8140798807144165
+    },
+    "B_D": {
+     "LIA": 338,
+     "LIS": 0.8186551332473755
+    },
+    "B_E": {
+     "LIA": 494,
+     "LIS": 0.74371337890625
+    },
+    "C_A": {
+     "LIA": 7618,
+     "LIS": 0.7079233527183533
+    },
+    "C_B": {
+     "LIA": 338,
+     "LIS": 0.8201054930686951
+    },
+    "C_C": {
+     "LIA": 169,
+     "LIS": 0.9001927375793457
+    },
+    "C_D": {
+     "LIA": 169,
+     "LIS": 0.7296223044395447
+    },
+    "C_E": {
+     "LIA": 247,
+     "LIS": 0.7451061010360718
+    },
+    "D_A": {
+     "LIA": 7614,
+     "LIS": 0.6840199828147888
+    },
+    "D_B": {
+     "LIA": 338,
+     "LIS": 0.8151343464851379
+    },
+    "D_C": {
+     "LIA": 169,
+     "LIS": 0.7335963249206543
+    },
+    "D_D": {
+     "LIA": 169,
+     "LIS": 0.8993351459503174
+    },
+    "D_E": {
+     "LIA": 247,
+     "LIS": 0.7617241740226746
+    },
+    "E_A": {
+     "LIA": 9084,
+     "LIS": 0.708872377872467
+    },
+    "E_B": {
+     "LIA": 393,
+     "LIS": 0.7281883358955383
+    },
+    "E_C": {
+     "LIA": 195,
+     "LIS": 0.7211105227470398
+    },
+    "E_D": {
+     "LIA": 195,
+     "LIS": 0.7430288195610046
+    },
+    "E_E": {
+     "LIA": 361,
+     "LIS": 0.9330909252166748
+    }
+   }
+  },
+  "chai1_webserver_prot_dna_ligand/pred.rank_4.cif": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 329918,
+     "LIS": 0.6109126806259155
+    },
+    "A_B": {
+     "LIA": 14603,
+     "LIS": 0.6219030618667603
+    },
+    "A_C": {
+     "LIA": 7416,
+     "LIS": 0.6210801005363464
+    },
+    "A_D": {
+     "LIA": 7154,
+     "LIS": 0.621543824672699
+    },
+    "A_E": {
+     "LIA": 10999,
+     "LIS": 0.6711682677268982
+    },
+    "B_A": {
+     "LIA": 15208,
+     "LIS": 0.6991791725158691
+    },
+    "B_B": {
+     "LIA": 676,
+     "LIS": 0.8187503218650818
+    },
+    "B_C": {
+     "LIA": 338,
+     "LIS": 0.813982367515564
+    },
+    "B_D": {
+     "LIA": 338,
+     "LIS": 0.8184638619422913
+    },
+    "B_E": {
+     "LIA": 494,
+     "LIS": 0.743257462978363
+    },
+    "C_A": {
+     "LIA": 7618,
+     "LIS": 0.706890344619751
+    },
+    "C_B": {
+     "LIA": 338,
+     "LIS": 0.8197644352912903
+    },
+    "C_C": {
+     "LIA": 169,
+     "LIS": 0.8998603820800781
+    },
+    "C_D": {
+     "LIA": 169,
+     "LIS": 0.7288339734077454
+    },
+    "C_E": {
+     "LIA": 247,
+     "LIS": 0.7442492246627808
+    },
+    "D_A": {
+     "LIA": 7613,
+     "LIS": 0.6823245882987976
+    },
+    "D_B": {
+     "LIA": 338,
+     "LIS": 0.8145309686660767
+    },
+    "D_C": {
+     "LIA": 169,
+     "LIS": 0.7333493232727051
+    },
+    "D_D": {
+     "LIA": 169,
+     "LIS": 0.8988884091377258
+    },
+    "D_E": {
+     "LIA": 247,
+     "LIS": 0.7589448690414429
+    },
+    "E_A": {
+     "LIA": 9074,
+     "LIS": 0.7094245553016663
+    },
+    "E_B": {
+     "LIA": 392,
+     "LIS": 0.7297394275665283
+    },
+    "E_C": {
+     "LIA": 196,
+     "LIS": 0.7188236713409424
+    },
+    "E_D": {
+     "LIA": 195,
+     "LIS": 0.7425684332847595
+    },
+    "E_E": {
+     "LIA": 361,
+     "LIS": 0.9328963160514832
+    }
+   }
+  },
+  "fold_2024_07_01_12_14_prot_dna_zn/fold_2024_07_01_12_14_prot_dna_zn_model_0.cif": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 7645,
+     "LIS": 0.8313928493568782
+    },
+    "A_B": {
+     "LIA": 87,
+     "LIS": 0.8075
+    },
+    "A_C": {
+     "LIA": 85,
+     "LIS": 0.853813725490196
+    },
+    "A_D": {
+     "LIA": 84,
+     "LIS": 0.8525198412698409
+    },
+    "A_E": {
+     "LIA": 925,
+     "LIS": 0.8555927927927929
+    },
+    "A_F": {
+     "LIA": 923,
+     "LIS": 0.8555182376309136
+    },
+    "B_A": {
+     "LIA": 90,
+     "LIS": 0.8271759259259258
+    },
+    "B_B": {
+     "LIA": 1,
+     "LIS": 0.9366666666666666
+    },
+    "B_C": {
+     "LIA": 1,
+     "LIS": 0.7975
+    },
+    "B_D": {
+     "LIA": 1,
+     "LIS": 0.8316666666666667
+    },
+    "B_E": {
+     "LIA": 11,
+     "LIS": 0.8456818181818182
+    },
+    "B_F": {
+     "LIA": 11,
+     "LIS": 0.839621212121212
+    },
+    "C_A": {
+     "LIA": 90,
+     "LIS": 0.8091111111111112
+    },
+    "C_B": {
+     "LIA": 1,
+     "LIS": 0.745
+    },
+    "C_C": {
+     "LIA": 1,
+     "LIS": 0.9366666666666666
+    },
+    "C_D": {
+     "LIA": 1,
+     "LIS": 0.8233333333333333
+    },
+    "C_E": {
+     "LIA": 11,
+     "LIS": 0.8340909090909091
+    },
+    "C_F": {
+     "LIA": 11,
+     "LIS": 0.8306060606060606
+    },
+    "D_A": {
+     "LIA": 90,
+     "LIS": 0.8426851851851852
+    },
+    "D_B": {
+     "LIA": 1,
+     "LIS": 0.8416666666666667
+    },
+    "D_C": {
+     "LIA": 1,
+     "LIS": 0.84
+    },
+    "D_D": {
+     "LIA": 1,
+     "LIS": 0.9366666666666666
+    },
+    "D_E": {
+     "LIA": 11,
+     "LIS": 0.8649999999999999
+    },
+    "D_F": {
+     "LIA": 11,
+     "LIS": 0.8588636363636365
+    },
+    "E_A": {
+     "LIA": 990,
+     "LIS": 0.8342752525252524
+    },
+    "E_B": {
+     "LIA": 11,
+     "LIS": 0.8450757575757577
+    },
+    "E_C": {
+     "LIA": 11,
+     "LIS": 0.837121212121212
+    },
+    "E_D": {
+     "LIA": 11,
+     "LIS": 0.8452272727272727
+    },
+    "E_E": {
+     "LIA": 121,
+     "LIS": 0.8763360881542699
+    },
+    "E_F": {
+     "LIA": 121,
+     "LIS": 0.8705027548209366
+    },
+    "F_A": {
+     "LIA": 990,
+     "LIS": 0.8151978114478114
+    },
+    "F_B": {
+     "LIA": 11,
+     "LIS": 0.7983333333333335
+    },
+    "F_C": {
+     "LIA": 11,
+     "LIS": 0.830530303030303
+    },
+    "F_D": {
+     "LIA": 11,
+     "LIS": 0.82
+    },
+    "F_E": {
+     "LIA": 121,
+     "LIS": 0.8583126721763086
+    },
+    "F_F": {
+     "LIA": 121,
+     "LIS": 0.8633195592286502
+    }
+   }
+  },
+  "fold_2024_07_01_12_14_prot_dna_zn/fold_2024_07_01_12_14_prot_dna_zn_model_1.cif": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 7680,
+     "LIS": 0.8345469835069445
+    },
+    "A_B": {
+     "LIA": 88,
+     "LIS": 0.8149810606060606
+    },
+    "A_C": {
+     "LIA": 85,
+     "LIS": 0.8549411764705881
+    },
+    "A_D": {
+     "LIA": 84,
+     "LIS": 0.8567757936507936
+    },
+    "A_E": {
+     "LIA": 928,
+     "LIS": 0.856602011494253
+    },
+    "A_F": {
+     "LIA": 926,
+     "LIS": 0.8564794816414686
+    },
+    "B_A": {
+     "LIA": 90,
+     "LIS": 0.827537037037037
+    },
+    "B_B": {
+     "LIA": 1,
+     "LIS": 0.9366666666666666
+    },
+    "B_C": {
+     "LIA": 1,
+     "LIS": 0.7949999999999999
+    },
+    "B_D": {
+     "LIA": 1,
+     "LIS": 0.835
+    },
+    "B_E": {
+     "LIA": 11,
+     "LIS": 0.8457575757575757
+    },
+    "B_F": {
+     "LIA": 11,
+     "LIS": 0.8387878787878787
+    },
+    "C_A": {
+     "LIA": 90,
+     "LIS": 0.8225925925925925
+    },
+    "C_B": {
+     "LIA": 1,
+     "LIS": 0.7666666666666666
+    },
+    "C_C": {
+     "LIA": 1,
+     "LIS": 0.9366666666666666
+    },
+    "C_D": {
+     "LIA": 1,
+     "LIS": 0.8333333333333334
+    },
+    "C_E": {
+     "LIA": 11,
+     "LIS": 0.8450000000000002
+    },
+    "C_F": {
+     "LIA": 11,
+     "LIS": 0.8406818181818182
+    },
+    "D_A": {
+     "LIA": 90,
+     "LIS": 0.8495185185185187
+    },
+    "D_B": {
+     "LIA": 1,
+     "LIS": 0.85
+    },
+    "D_C": {
+     "LIA": 1,
+     "LIS": 0.8458333333333333
+    },
+    "D_D": {
+     "LIA": 1,
+     "LIS": 0.9366666666666666
+    },
+    "D_E": {
+     "LIA": 11,
+     "LIS": 0.8688636363636365
+    },
+    "D_F": {
+     "LIA": 11,
+     "LIS": 0.8626515151515151
+    },
+    "E_A": {
+     "LIA": 990,
+     "LIS": 0.8471026936026936
+    },
+    "E_B": {
+     "LIA": 11,
+     "LIS": 0.8542424242424242
+    },
+    "E_C": {
+     "LIA": 11,
+     "LIS": 0.8506818181818183
+    },
+    "E_D": {
+     "LIA": 11,
+     "LIS": 0.8554545454545455
+    },
+    "E_E": {
+     "LIA": 121,
+     "LIS": 0.8843732782369146
+    },
+    "E_F": {
+     "LIA": 121,
+     "LIS": 0.8796143250688704
+    },
+    "F_A": {
+     "LIA": 990,
+     "LIS": 0.8283560606060606
+    },
+    "F_B": {
+     "LIA": 11,
+     "LIS": 0.8121212121212121
+    },
+    "F_C": {
+     "LIA": 11,
+     "LIS": 0.8422727272727272
+    },
+    "F_D": {
+     "LIA": 11,
+     "LIS": 0.8318939393939394
+    },
+    "F_E": {
+     "LIA": 121,
+     "LIS": 0.865805785123967
+    },
+    "F_F": {
+     "LIA": 121,
+     "LIS": 0.8705371900826447
+    }
+   }
+  },
+  "fold_2024_07_01_12_14_prot_dna_zn/fold_2024_07_01_12_14_prot_dna_zn_model_2.cif": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 7631,
+     "LIS": 0.8294995195037784
+    },
+    "A_B": {
+     "LIA": 87,
+     "LIS": 0.8102586206896554
+    },
+    "A_C": {
+     "LIA": 85,
+     "LIS": 0.8510392156862746
+    },
+    "A_D": {
+     "LIA": 84,
+     "LIS": 0.8513789682539681
+    },
+    "A_E": {
+     "LIA": 924,
+     "LIS": 0.85487012987013
+    },
+    "A_F": {
+     "LIA": 923,
+     "LIS": 0.8538280967858433
+    },
+    "B_A": {
+     "LIA": 90,
+     "LIS": 0.8198796296296296
+    },
+    "B_B": {
+     "LIA": 1,
+     "LIS": 0.9366666666666666
+    },
+    "B_C": {
+     "LIA": 1,
+     "LIS": 0.79
+    },
+    "B_D": {
+     "LIA": 1,
+     "LIS": 0.8266666666666667
+    },
+    "B_E": {
+     "LIA": 11,
+     "LIS": 0.8415909090909092
+    },
+    "B_F": {
+     "LIA": 11,
+     "LIS": 0.8328787878787879
+    },
+    "C_A": {
+     "LIA": 90,
+     "LIS": 0.8128240740740741
+    },
+    "C_B": {
+     "LIA": 1,
+     "LIS": 0.7566666666666667
+    },
+    "C_C": {
+     "LIA": 1,
+     "LIS": 0.9366666666666666
+    },
+    "C_D": {
+     "LIA": 1,
+     "LIS": 0.8275
+    },
+    "C_E": {
+     "LIA": 11,
+     "LIS": 0.8379545454545454
+    },
+    "C_F": {
+     "LIA": 11,
+     "LIS": 0.8358333333333334
+    },
+    "D_A": {
+     "LIA": 90,
+     "LIS": 0.8408333333333333
+    },
+    "D_B": {
+     "LIA": 1,
+     "LIS": 0.8424999999999999
+    },
+    "D_C": {
+     "LIA": 1,
+     "LIS": 0.8416666666666667
+    },
+    "D_D": {
+     "LIA": 1,
+     "LIS": 0.9366666666666666
+    },
+    "D_E": {
+     "LIA": 11,
+     "LIS": 0.8650757575757576
+    },
+    "D_F": {
+     "LIA": 11,
+     "LIS": 0.8578030303030303
+    },
+    "E_A": {
+     "LIA": 990,
+     "LIS": 0.8314225589225589
+    },
+    "E_B": {
+     "LIA": 11,
+     "LIS": 0.8431060606060605
+    },
+    "E_C": {
+     "LIA": 11,
+     "LIS": 0.8364393939393938
+    },
+    "E_D": {
+     "LIA": 11,
+     "LIS": 0.8432575757575758
+    },
+    "E_E": {
+     "LIA": 121,
+     "LIS": 0.8739600550964187
+    },
+    "E_F": {
+     "LIA": 121,
+     "LIS": 0.8683264462809919
+    },
+    "F_A": {
+     "LIA": 990,
+     "LIS": 0.8150984848484848
+    },
+    "F_B": {
+     "LIA": 11,
+     "LIS": 0.8005303030303031
+    },
+    "F_C": {
+     "LIA": 11,
+     "LIS": 0.8321212121212122
+    },
+    "F_D": {
+     "LIA": 11,
+     "LIS": 0.8210606060606062
+    },
+    "F_E": {
+     "LIA": 121,
+     "LIS": 0.8573484848484848
+    },
+    "F_F": {
+     "LIA": 121,
+     "LIS": 0.8631198347107438
+    }
+   }
+  },
+  "fold_2024_07_01_12_14_prot_dna_zn/fold_2024_07_01_12_14_prot_dna_zn_model_3.cif": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 7629,
+     "LIS": 0.8281787696072005
+    },
+    "A_B": {
+     "LIA": 87,
+     "LIS": 0.8082375478927204
+    },
+    "A_C": {
+     "LIA": 85,
+     "LIS": 0.8506960784313723
+    },
+    "A_D": {
+     "LIA": 84,
+     "LIS": 0.8501884920634921
+    },
+    "A_E": {
+     "LIA": 923,
+     "LIS": 0.8542723004694835
+    },
+    "A_F": {
+     "LIA": 923,
+     "LIS": 0.8525252798844348
+    },
+    "B_A": {
+     "LIA": 90,
+     "LIS": 0.8208148148148147
+    },
+    "B_B": {
+     "LIA": 1,
+     "LIS": 0.9366666666666666
+    },
+    "B_C": {
+     "LIA": 1,
+     "LIS": 0.79
+    },
+    "B_D": {
+     "LIA": 1,
+     "LIS": 0.8266666666666667
+    },
+    "B_E": {
+     "LIA": 11,
+     "LIS": 0.8410606060606061
+    },
+    "B_F": {
+     "LIA": 11,
+     "LIS": 0.8347727272727272
+    },
+    "C_A": {
+     "LIA": 90,
+     "LIS": 0.8064259259259261
+    },
+    "C_B": {
+     "LIA": 1,
+     "LIS": 0.7466666666666667
+    },
+    "C_C": {
+     "LIA": 1,
+     "LIS": 0.9366666666666666
+    },
+    "C_D": {
+     "LIA": 1,
+     "LIS": 0.8241666666666667
+    },
+    "C_E": {
+     "LIA": 11,
+     "LIS": 0.8318181818181819
+    },
+    "C_F": {
+     "LIA": 11,
+     "LIS": 0.8295454545454546
+    },
+    "D_A": {
+     "LIA": 90,
+     "LIS": 0.8405740740740738
+    },
+    "D_B": {
+     "LIA": 1,
+     "LIS": 0.8424999999999999
+    },
+    "D_C": {
+     "LIA": 1,
+     "LIS": 0.8391666666666667
+    },
+    "D_D": {
+     "LIA": 1,
+     "LIS": 0.9366666666666666
+    },
+    "D_E": {
+     "LIA": 11,
+     "LIS": 0.8637878787878788
+    },
+    "D_F": {
+     "LIA": 11,
+     "LIS": 0.8573484848484849
+    },
+    "E_A": {
+     "LIA": 990,
+     "LIS": 0.830459595959596
+    },
+    "E_B": {
+     "LIA": 11,
+     "LIS": 0.8415151515151514
+    },
+    "E_C": {
+     "LIA": 11,
+     "LIS": 0.8352272727272727
+    },
+    "E_D": {
+     "LIA": 11,
+     "LIS": 0.8437878787878789
+    },
+    "E_E": {
+     "LIA": 121,
+     "LIS": 0.8737052341597797
+    },
+    "E_F": {
+     "LIA": 121,
+     "LIS": 0.8675757575757576
+    },
+    "F_A": {
+     "LIA": 990,
+     "LIS": 0.8124444444444444
+    },
+    "F_B": {
+     "LIA": 11,
+     "LIS": 0.7981060606060606
+    },
+    "F_C": {
+     "LIA": 11,
+     "LIS": 0.8295454545454546
+    },
+    "F_D": {
+     "LIA": 11,
+     "LIS": 0.818409090909091
+    },
+    "F_E": {
+     "LIA": 121,
+     "LIS": 0.8552685950413224
+    },
+    "F_F": {
+     "LIA": 121,
+     "LIS": 0.860943526170799
+    }
+   }
+  },
+  "fold_2024_07_01_12_14_prot_dna_zn/fold_2024_07_01_12_14_prot_dna_zn_model_4.cif": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 7639,
+     "LIS": 0.8307126805428285
+    },
+    "A_B": {
+     "LIA": 87,
+     "LIS": 0.8140421455938698
+    },
+    "A_C": {
+     "LIA": 85,
+     "LIS": 0.8511666666666666
+    },
+    "A_D": {
+     "LIA": 84,
+     "LIS": 0.8531746031746033
+    },
+    "A_E": {
+     "LIA": 926,
+     "LIS": 0.8530093592512599
+    },
+    "A_F": {
+     "LIA": 923,
+     "LIS": 0.8536059949440231
+    },
+    "B_A": {
+     "LIA": 90,
+     "LIS": 0.8140740740740741
+    },
+    "B_B": {
+     "LIA": 1,
+     "LIS": 0.9366666666666666
+    },
+    "B_C": {
+     "LIA": 1,
+     "LIS": 0.7825000000000001
+    },
+    "B_D": {
+     "LIA": 1,
+     "LIS": 0.8225000000000001
+    },
+    "B_E": {
+     "LIA": 11,
+     "LIS": 0.8338636363636364
+    },
+    "B_F": {
+     "LIA": 11,
+     "LIS": 0.8232575757575756
+    },
+    "C_A": {
+     "LIA": 90,
+     "LIS": 0.8136481481481482
+    },
+    "C_B": {
+     "LIA": 1,
+     "LIS": 0.755
+    },
+    "C_C": {
+     "LIA": 1,
+     "LIS": 0.9366666666666666
+    },
+    "C_D": {
+     "LIA": 1,
+     "LIS": 0.8266666666666667
+    },
+    "C_E": {
+     "LIA": 11,
+     "LIS": 0.836969696969697
+    },
+    "C_F": {
+     "LIA": 11,
+     "LIS": 0.8353787878787879
+    },
+    "D_A": {
+     "LIA": 90,
+     "LIS": 0.8403425925925926
+    },
+    "D_B": {
+     "LIA": 1,
+     "LIS": 0.8416666666666667
+    },
+    "D_C": {
+     "LIA": 1,
+     "LIS": 0.84
+    },
+    "D_D": {
+     "LIA": 1,
+     "LIS": 0.9366666666666666
+    },
+    "D_E": {
+     "LIA": 11,
+     "LIS": 0.8610606060606062
+    },
+    "D_F": {
+     "LIA": 11,
+     "LIS": 0.8540909090909092
+    },
+    "E_A": {
+     "LIA": 990,
+     "LIS": 0.8331742424242424
+    },
+    "E_B": {
+     "LIA": 11,
+     "LIS": 0.8425757575757576
+    },
+    "E_C": {
+     "LIA": 11,
+     "LIS": 0.8387878787878787
+    },
+    "E_D": {
+     "LIA": 11,
+     "LIS": 0.8456060606060607
+    },
+    "E_E": {
+     "LIA": 121,
+     "LIS": 0.8739531680440773
+    },
+    "E_F": {
+     "LIA": 121,
+     "LIS": 0.8676721763085399
+    },
+    "F_A": {
+     "LIA": 990,
+     "LIS": 0.8160303030303031
+    },
+    "F_B": {
+     "LIA": 11,
+     "LIS": 0.7992424242424242
+    },
+    "F_C": {
+     "LIA": 11,
+     "LIS": 0.8336363636363636
+    },
+    "F_D": {
+     "LIA": 11,
+     "LIS": 0.8207575757575757
+    },
+    "F_E": {
+     "LIA": 121,
+     "LIS": 0.8564187327823691
+    },
+    "F_F": {
+     "LIA": 121,
+     "LIS": 0.8623553719008265
+    }
+   }
+  },
+  "fold_test_protein_arn_atp_mn/fold_test_protein_arn_atp_mn_model_0.cif": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 193350,
+     "LIS": 0.8074678044996122
+    },
+    "A_B": {
+     "LIA": 11880,
+     "LIS": 0.7788559203142535
+    },
+    "A_C": {
+     "LIA": 440,
+     "LIS": 0.8232765151515151
+    },
+    "A_D": {
+     "LIA": 2195,
+     "LIS": 0.8268944570994685
+    },
+    "B_A": {
+     "LIA": 8467,
+     "LIS": 0.32884925790323216
+    },
+    "B_B": {
+     "LIA": 729,
+     "LIS": 0.8283264746227708
+    },
+    "B_C": {
+     "LIA": 27,
+     "LIS": 0.6916666666666667
+    },
+    "B_D": {
+     "LIA": 126,
+     "LIS": 0.2071428571428571
+    },
+    "C_A": {
+     "LIA": 440,
+     "LIS": 0.6269507575757576
+    },
+    "C_B": {
+     "LIA": 27,
+     "LIS": 0.8135802469135803
+    },
+    "C_C": {
+     "LIA": 1,
+     "LIS": 0.9333333333333332
+    },
+    "C_D": {
+     "LIA": 5,
+     "LIS": 0.6933333333333334
+    },
+    "D_A": {
+     "LIA": 2200,
+     "LIS": 0.7989772727272727
+    },
+    "D_B": {
+     "LIA": 135,
+     "LIS": 0.7607407407407406
+    },
+    "D_C": {
+     "LIA": 5,
+     "LIS": 0.8083333333333333
+    },
+    "D_D": {
+     "LIA": 25,
+     "LIS": 0.8996666666666665
+    }
+   }
+  },
+  "fold_test_protein_arn_atp_mn/fold_test_protein_arn_atp_mn_model_1.cif": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 193263,
+     "LIS": 0.7993589478241222
+    },
+    "A_B": {
+     "LIA": 11879,
+     "LIS": 0.7589191009344222
+    },
+    "A_C": {
+     "LIA": 440,
+     "LIS": 0.815965909090909
+    },
+    "A_D": {
+     "LIA": 2195,
+     "LIS": 0.8158124525436599
+    },
+    "B_A": {
+     "LIA": 5577,
+     "LIS": 0.31106030721415334
+    },
+    "B_B": {
+     "LIA": 729,
+     "LIS": 0.8003657978966622
+    },
+    "B_C": {
+     "LIA": 27,
+     "LIS": 0.6058641975308642
+    },
+    "B_D": {
+     "LIA": 41,
+     "LIS": 0.34491869918699186
+    },
+    "C_A": {
+     "LIA": 440,
+     "LIS": 0.5997159090909091
+    },
+    "C_B": {
+     "LIA": 27,
+     "LIS": 0.7922839506172841
+    },
+    "C_C": {
+     "LIA": 1,
+     "LIS": 0.9333333333333332
+    },
+    "C_D": {
+     "LIA": 5,
+     "LIS": 0.6666666666666667
+    },
+    "D_A": {
+     "LIA": 2200,
+     "LIS": 0.7851856060606061
+    },
+    "D_B": {
+     "LIA": 135,
+     "LIS": 0.7314197530864196
+    },
+    "D_C": {
+     "LIA": 5,
+     "LIS": 0.7933333333333334
+    },
+    "D_D": {
+     "LIA": 25,
+     "LIS": 0.8953333333333333
+    }
+   }
+  },
+  "fold_test_protein_arn_atp_mn/fold_test_protein_arn_atp_mn_model_2.cif": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 193190,
+     "LIS": 0.7774483237572684
+    },
+    "A_B": {
+     "LIA": 11877,
+     "LIS": 0.74658794308327
+    },
+    "A_C": {
+     "LIA": 440,
+     "LIS": 0.7973106060606062
+    },
+    "A_D": {
+     "LIA": 2195,
+     "LIS": 0.7897114654517844
+    },
+    "B_A": {
+     "LIA": 6614,
+     "LIS": 0.3039486946880355
+    },
+    "B_B": {
+     "LIA": 729,
+     "LIS": 0.8133744855967079
+    },
+    "B_C": {
+     "LIA": 27,
+     "LIS": 0.6354938271604939
+    },
+    "B_D": {
+     "LIA": 50,
+     "LIS": 0.31616666666666665
+    },
+    "C_A": {
+     "LIA": 440,
+     "LIS": 0.5889772727272726
+    },
+    "C_B": {
+     "LIA": 27,
+     "LIS": 0.7910493827160494
+    },
+    "C_C": {
+     "LIA": 1,
+     "LIS": 0.9333333333333332
+    },
+    "C_D": {
+     "LIA": 5,
+     "LIS": 0.6483333333333333
+    },
+    "D_A": {
+     "LIA": 2200,
+     "LIS": 0.762530303030303
+    },
+    "D_B": {
+     "LIA": 135,
+     "LIS": 0.7206172839506173
+    },
+    "D_C": {
+     "LIA": 5,
+     "LIS": 0.7783333333333333
+    },
+    "D_D": {
+     "LIA": 25,
+     "LIS": 0.8886666666666666
+    }
+   }
+  },
+  "fold_test_protein_arn_atp_mn/fold_test_protein_arn_atp_mn_model_3.cif": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 193230,
+     "LIS": 0.788492513239835
+    },
+    "A_B": {
+     "LIA": 11870,
+     "LIS": 0.749437657961247
+    },
+    "A_C": {
+     "LIA": 439,
+     "LIS": 0.8101746393318148
+    },
+    "A_D": {
+     "LIA": 2195,
+     "LIS": 0.8018678815489749
+    },
+    "B_A": {
+     "LIA": 5302,
+     "LIS": 0.2827187853640136
+    },
+    "B_B": {
+     "LIA": 729,
+     "LIS": 0.7973251028806584
+    },
+    "B_C": {
+     "LIA": 27,
+     "LIS": 0.6040123456790124
+    },
+    "B_D": {
+     "LIA": 37,
+     "LIS": 0.3207207207207207
+    },
+    "C_A": {
+     "LIA": 440,
+     "LIS": 0.5753787878787879
+    },
+    "C_B": {
+     "LIA": 27,
+     "LIS": 0.7833333333333333
+    },
+    "C_C": {
+     "LIA": 1,
+     "LIS": 0.9333333333333332
+    },
+    "C_D": {
+     "LIA": 5,
+     "LIS": 0.6483333333333333
+    },
+    "D_A": {
+     "LIA": 2200,
+     "LIS": 0.7661022727272727
+    },
+    "D_B": {
+     "LIA": 135,
+     "LIS": 0.7170370370370371
+    },
+    "D_C": {
+     "LIA": 5,
+     "LIS": 0.78
+    },
+    "D_D": {
+     "LIA": 25,
+     "LIS": 0.8886666666666666
+    }
+   }
+  },
+  "fold_test_protein_arn_atp_mn/fold_test_protein_arn_atp_mn_model_4.cif": {
+   "pae_cutoff": 12.0,
+   "pairs": {
+    "A_A": {
+     "LIA": 193263,
+     "LIS": 0.7810482347888629
+    },
+    "A_B": {
+     "LIA": 11879,
+     "LIS": 0.7456288408115161
+    },
+    "A_C": {
+     "LIA": 440,
+     "LIS": 0.8021022727272727
+    },
+    "A_D": {
+     "LIA": 2195,
+     "LIS": 0.7933219438116933
+    },
+    "B_A": {
+     "LIA": 5585,
+     "LIS": 0.2840569979110713
+    },
+    "B_B": {
+     "LIA": 729,
+     "LIS": 0.7993026977594878
+    },
+    "B_C": {
+     "LIA": 27,
+     "LIS": 0.6067901234567901
+    },
+    "B_D": {
+     "LIA": 44,
+     "LIS": 0.284280303030303
+    },
+    "C_A": {
+     "LIA": 440,
+     "LIS": 0.5709280303030303
+    },
+    "C_B": {
+     "LIA": 27,
+     "LIS": 0.7839506172839505
+    },
+    "C_C": {
+     "LIA": 1,
+     "LIS": 0.9333333333333332
+    },
+    "C_D": {
+     "LIA": 5,
+     "LIS": 0.6399999999999999
+    },
+    "D_A": {
+     "LIA": 2200,
+     "LIS": 0.7539015151515153
+    },
+    "D_B": {
+     "LIA": 135,
+     "LIS": 0.7090740740740741
+    },
+    "D_C": {
+     "LIA": 5,
+     "LIS": 0.7683333333333333
+    },
+    "D_D": {
+     "LIA": 25,
+     "LIS": 0.8859999999999999
+    }
+   }
+  }
+ },
+ "pdockq2": {
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_001_alphafold2_multimer_v3_model_5_seed_002.pdb": {
+   "pdockq2": {
+    "A": 0.20403684265032937,
+    "B": 0.20396015774474757
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_002_alphafold2_multimer_v3_model_5_seed_007.pdb": {
+   "pdockq2": {
+    "A": 0.20402771852057816,
+    "B": 0.20543856266654822
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_003_alphafold2_multimer_v3_model_5_seed_003.pdb": {
+   "pdockq2": {
+    "A": 0.20367242957015744,
+    "B": 0.19486724193028018
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_004_alphafold2_multimer_v3_model_5_seed_006.pdb": {
+   "pdockq2": {
+    "A": 0.19625084948611232,
+    "B": 0.19022584185391
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_005_alphafold2_multimer_v3_model_5_seed_004.pdb": {
+   "pdockq2": {
+    "A": 0.17421623203843314,
+    "B": 0.18240945944136433
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_006_alphafold2_multimer_v3_model_5_seed_000.pdb": {
+   "pdockq2": {
+    "A": 0.1853799726348936,
+    "B": 0.16843769275913065
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_007_alphafold2_multimer_v3_model_5_seed_001.pdb": {
+   "pdockq2": {
+    "A": 0.029542860095681855,
+    "B": 0.02964313043765099
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_008_alphafold2_multimer_v3_model_5_seed_005.pdb": {
+   "pdockq2": {
+    "A": 0.022077145426608106,
+    "B": 0.022308016601785732
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_009_alphafold2_multimer_v3_model_4_seed_002.pdb": {
+   "pdockq2": {
+    "A": 0.049946839414822954,
+    "B": 0.05057689630424777
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_010_alphafold2_multimer_v3_model_4_seed_004.pdb": {
+   "pdockq2": {
+    "A": 0.05077213380071168,
+    "B": 0.05063929613945767
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_011_alphafold2_multimer_v3_model_4_seed_006.pdb": {
+   "pdockq2": {
+    "A": 0.04236911782803685,
+    "B": 0.044224933990830155
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_012_alphafold2_multimer_v3_model_3_seed_001.pdb": {
+   "pdockq2": {
+    "A": 0.024454150981089023,
+    "B": 0.023876264822460296
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_013_alphafold2_multimer_v3_model_4_seed_003.pdb": {
+   "pdockq2": {
+    "A": 0.027103940325220243,
+    "B": 0.026617523651580995
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_014_alphafold2_multimer_v3_model_4_seed_007.pdb": {
+   "pdockq2": {
+    "A": 0.02262181233615017,
+    "B": 0.022912226150656856
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_015_alphafold2_multimer_v3_model_3_seed_000.pdb": {
+   "pdockq2": {
+    "A": 0.014430540459282097,
+    "B": 0.014287393234101154
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_016_alphafold2_multimer_v3_model_4_seed_000.pdb": {
+   "pdockq2": {
+    "A": 0.01636493761153602,
+    "B": 0.01636024062544855
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_017_alphafold2_multimer_v3_model_3_seed_006.pdb": {
+   "pdockq2": {
+    "A": 0.014006930947385775,
+    "B": 0.01412059174890683
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_018_alphafold2_multimer_v3_model_3_seed_004.pdb": {
+   "pdockq2": {
+    "A": 0.013668532053215037,
+    "B": 0.01373192972274375
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_019_alphafold2_multimer_v3_model_3_seed_005.pdb": {
+   "pdockq2": {
+    "A": 0.01358221435177168,
+    "B": 0.013520616431066994
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_020_alphafold2_multimer_v3_model_3_seed_002.pdb": {
+   "pdockq2": {
+    "A": 0.013330219003725458,
+    "B": 0.013411430164684927
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_021_alphafold2_multimer_v3_model_3_seed_003.pdb": {
+   "pdockq2": {
+    "A": 0.012847722210184015,
+    "B": 0.012924242942757274
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_022_alphafold2_multimer_v3_model_3_seed_007.pdb": {
+   "pdockq2": {
+    "A": 0.01263970591233569,
+    "B": 0.012576526997077094
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_023_alphafold2_multimer_v3_model_1_seed_001.pdb": {
+   "pdockq2": {
+    "A": 0.01659777126722407,
+    "B": 0.016607195808940697
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_024_alphafold2_multimer_v3_model_1_seed_003.pdb": {
+   "pdockq2": {
+    "A": 0.013988891395662745,
+    "B": 0.013980231805035635
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_025_alphafold2_multimer_v3_model_1_seed_006.pdb": {
+   "pdockq2": {
+    "A": 0.01374549925852445,
+    "B": 0.013757011113573778
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_026_alphafold2_multimer_v3_model_1_seed_000.pdb": {
+   "pdockq2": {
+    "A": 0.012064062317885364,
+    "B": 0.011992378119712717
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_027_alphafold2_multimer_v3_model_1_seed_002.pdb": {
+   "pdockq2": {
+    "A": 0.011570305527564322,
+    "B": 0.011743095326823019
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_028_alphafold2_multimer_v3_model_2_seed_002.pdb": {
+   "pdockq2": {
+    "A": 0.012555496293830178,
+    "B": 0.012556004764585224
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_029_alphafold2_multimer_v3_model_1_seed_004.pdb": {
+   "pdockq2": {
+    "A": 0.012305120599323083,
+    "B": 0.012181479125333503
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_030_alphafold2_multimer_v3_model_1_seed_005.pdb": {
+   "pdockq2": {
+    "A": 0.01207084308345666,
+    "B": 0.012047567911218578
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_031_alphafold2_multimer_v3_model_1_seed_007.pdb": {
+   "pdockq2": {
+    "A": 0.012358322157334525,
+    "B": 0.012474997892927667
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_032_alphafold2_multimer_v3_model_2_seed_001.pdb": {
+   "pdockq2": {
+    "A": 0.011235516654107772,
+    "B": 0.011501255604210118
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_033_alphafold2_multimer_v3_model_2_seed_007.pdb": {
+   "pdockq2": {
+    "A": 0.010876825909069299,
+    "B": 0.01078100658327976
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_034_alphafold2_multimer_v3_model_2_seed_004.pdb": {
+   "pdockq2": {
+    "A": 0.010997805099877389,
+    "B": 0.011219670290093142
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_035_alphafold2_multimer_v3_model_2_seed_006.pdb": {
+   "pdockq2": {
+    "A": 0.010724952051500947,
+    "B": 0.010598887110165817
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_036_alphafold2_multimer_v3_model_2_seed_000.pdb": {
+   "pdockq2": {
+    "A": 0.01076813646792517,
+    "B": 0.010623503018829025
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_037_alphafold2_multimer_v3_model_2_seed_003.pdb": {
+   "pdockq2": {
+    "A": 0.010917262512334245,
+    "B": 0.011155976543478791
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_038_alphafold2_multimer_v3_model_2_seed_005.pdb": {
+   "pdockq2": {
+    "A": 0.01120697352382833,
+    "B": 0.011353809904451912
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_039_alphafold2_multimer_v3_model_4_seed_001.pdb": {
+   "pdockq2": {
+    "A": 0.009833325571213983,
+    "B": 0.008946151761058344
+   }
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_040_alphafold2_multimer_v3_model_4_seed_005.pdb": {
+   "pdockq2": {
+    "A": 0.009424441089378413,
+    "B": 0.010249203650670285
+   }
+  }
+ },
+ "reactifptm": {
+  "af3_local_prot_pep_complex/6zn2_a_b_no_peptide_msa_can/seed-1_sample-4/model.cif": {
+   "chain_names": [
+    "A",
+    "B"
+   ],
+   "n_token": 353,
+   "pairwise": {
+    "A-B": 0.337,
+    "B-A": 0.241
+   },
+   "pairwise_max": {
+    "A-B": 0.337
+   },
+   "reactifptm": 0.337
+  },
+  "af3_local_prot_pep_complex/6zn2_a_b_no_peptide_msa_can/seed-2_sample-2/model.cif": {
+   "chain_names": [
+    "A",
+    "B"
+   ],
+   "n_token": 353,
+   "pairwise": {
+    "A-B": 0.203,
+    "B-A": 0.182
+   },
+   "pairwise_max": {
+    "A-B": 0.203
+   },
+   "reactifptm": 0.203
+  },
+  "af3_local_prot_pep_complex/6zn2_a_b_no_peptide_msa_can/seed-4_sample-1/model.cif": {
+   "chain_names": [
+    "A",
+    "B"
+   ],
+   "n_token": 353,
+   "pairwise": {
+    "A-B": 0.235,
+    "B-A": 0.219
+   },
+   "pairwise_max": {
+    "A-B": 0.235
+   },
+   "reactifptm": 0.235
+  },
+  "af3_local_prot_pep_complex/7adt_a_u_no_peptide_msa_can/seed-1_sample-0/model.cif": {
+   "chain_names": [
+    "A",
+    "U"
+   ],
+   "n_token": 176,
+   "pairwise": {
+    "A-U": 0.642,
+    "U-A": 0.475
+   },
+   "pairwise_max": {
+    "A-U": 0.642
+   },
+   "reactifptm": 0.642
+  },
+  "af3_local_prot_pep_complex/7adt_a_u_no_peptide_msa_can/seed-5_sample-4/model.cif": {
+   "chain_names": [
+    "A",
+    "U"
+   ],
+   "n_token": 176,
+   "pairwise": {
+    "A-U": 0.581,
+    "U-A": 0.365
+   },
+   "pairwise_max": {
+    "A-U": 0.581
+   },
+   "reactifptm": 0.581
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_001_alphafold2_multimer_v3_model_5_seed_002.pdb": {
+   "chain_names": [
+    "A",
+    "B"
+   ],
+   "n_token": 84,
+   "pairwise": {
+    "A-B": 0.877,
+    "B-A": 0.877
+   },
+   "pairwise_max": {
+    "A-B": 0.877
+   },
+   "reactifptm": 0.877
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_002_alphafold2_multimer_v3_model_5_seed_007.pdb": {
+   "chain_names": [
+    "A",
+    "B"
+   ],
+   "n_token": 84,
+   "pairwise": {
+    "A-B": 0.877,
+    "B-A": 0.877
+   },
+   "pairwise_max": {
+    "A-B": 0.877
+   },
+   "reactifptm": 0.877
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_003_alphafold2_multimer_v3_model_5_seed_003.pdb": {
+   "chain_names": [
+    "A",
+    "B"
+   ],
+   "n_token": 84,
+   "pairwise": {
+    "A-B": 0.872,
+    "B-A": 0.871
+   },
+   "pairwise_max": {
+    "A-B": 0.872
+   },
+   "reactifptm": 0.872
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_004_alphafold2_multimer_v3_model_5_seed_006.pdb": {
+   "chain_names": [
+    "A",
+    "B"
+   ],
+   "n_token": 84,
+   "pairwise": {
+    "A-B": 0.871,
+    "B-A": 0.873
+   },
+   "pairwise_max": {
+    "A-B": 0.873
+   },
+   "reactifptm": 0.873
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_005_alphafold2_multimer_v3_model_5_seed_004.pdb": {
+   "chain_names": [
+    "A",
+    "B"
+   ],
+   "n_token": 84,
+   "pairwise": {
+    "A-B": 0.848,
+    "B-A": 0.848
+   },
+   "pairwise_max": {
+    "A-B": 0.848
+   },
+   "reactifptm": 0.848
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_006_alphafold2_multimer_v3_model_5_seed_000.pdb": {
+   "chain_names": [
+    "A",
+    "B"
+   ],
+   "n_token": 84,
+   "pairwise": {
+    "A-B": 0.836,
+    "B-A": 0.834
+   },
+   "pairwise_max": {
+    "A-B": 0.836
+   },
+   "reactifptm": 0.836
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_007_alphafold2_multimer_v3_model_5_seed_001.pdb": {
+   "chain_names": [
+    "A",
+    "B"
+   ],
+   "n_token": 84,
+   "pairwise": {
+    "A-B": 0.274,
+    "B-A": 0.276
+   },
+   "pairwise_max": {
+    "A-B": 0.276
+   },
+   "reactifptm": 0.276
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_008_alphafold2_multimer_v3_model_5_seed_005.pdb": {
+   "chain_names": [
+    "A",
+    "B"
+   ],
+   "n_token": 84,
+   "pairwise": {
+    "A-B": 0.26,
+    "B-A": 0.261
+   },
+   "pairwise_max": {
+    "A-B": 0.261
+   },
+   "reactifptm": 0.261
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_009_alphafold2_multimer_v3_model_4_seed_002.pdb": {
+   "chain_names": [
+    "A",
+    "B"
+   ],
+   "n_token": 84,
+   "pairwise": {
+    "A-B": 0.36,
+    "B-A": 0.354
+   },
+   "pairwise_max": {
+    "A-B": 0.36
+   },
+   "reactifptm": 0.36
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_010_alphafold2_multimer_v3_model_4_seed_004.pdb": {
+   "chain_names": [
+    "A",
+    "B"
+   ],
+   "n_token": 84,
+   "pairwise": {
+    "A-B": 0.307,
+    "B-A": 0.311
+   },
+   "pairwise_max": {
+    "A-B": 0.311
+   },
+   "reactifptm": 0.311
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_011_alphafold2_multimer_v3_model_4_seed_006.pdb": {
+   "chain_names": [
+    "A",
+    "B"
+   ],
+   "n_token": 84,
+   "pairwise": {
+    "A-B": 0.282,
+    "B-A": 0.29
+   },
+   "pairwise_max": {
+    "A-B": 0.29
+   },
+   "reactifptm": 0.29
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_012_alphafold2_multimer_v3_model_3_seed_001.pdb": {
+   "chain_names": [
+    "A",
+    "B"
+   ],
+   "n_token": 84,
+   "pairwise": {
+    "A-B": 0.216,
+    "B-A": 0.221
+   },
+   "pairwise_max": {
+    "A-B": 0.221
+   },
+   "reactifptm": 0.221
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_013_alphafold2_multimer_v3_model_4_seed_003.pdb": {
+   "chain_names": [
+    "A",
+    "B"
+   ],
+   "n_token": 84,
+   "pairwise": {
+    "A-B": 0.195,
+    "B-A": 0.196
+   },
+   "pairwise_max": {
+    "A-B": 0.196
+   },
+   "reactifptm": 0.196
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_014_alphafold2_multimer_v3_model_4_seed_007.pdb": {
+   "chain_names": [
+    "A",
+    "B"
+   ],
+   "n_token": 84,
+   "pairwise": {
+    "A-B": 0.166,
+    "B-A": 0.165
+   },
+   "pairwise_max": {
+    "A-B": 0.166
+   },
+   "reactifptm": 0.166
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_015_alphafold2_multimer_v3_model_3_seed_000.pdb": {
+   "chain_names": [
+    "A",
+    "B"
+   ],
+   "n_token": 84,
+   "pairwise": {
+    "A-B": 0.106,
+    "B-A": 0.116
+   },
+   "pairwise_max": {
+    "A-B": 0.116
+   },
+   "reactifptm": 0.116
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_016_alphafold2_multimer_v3_model_4_seed_000.pdb": {
+   "chain_names": [
+    "A",
+    "B"
+   ],
+   "n_token": 84,
+   "pairwise": {
+    "A-B": 0.114,
+    "B-A": 0.114
+   },
+   "pairwise_max": {
+    "A-B": 0.114
+   },
+   "reactifptm": 0.114
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_017_alphafold2_multimer_v3_model_3_seed_006.pdb": {
+   "chain_names": [
+    "A",
+    "B"
+   ],
+   "n_token": 84,
+   "pairwise": {
+    "A-B": 0.119,
+    "B-A": 0.129
+   },
+   "pairwise_max": {
+    "A-B": 0.129
+   },
+   "reactifptm": 0.129
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_018_alphafold2_multimer_v3_model_3_seed_004.pdb": {
+   "chain_names": [
+    "A",
+    "B"
+   ],
+   "n_token": 84,
+   "pairwise": {
+    "A-B": 0.159,
+    "B-A": 0.117
+   },
+   "pairwise_max": {
+    "A-B": 0.159
+   },
+   "reactifptm": 0.159
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_019_alphafold2_multimer_v3_model_3_seed_005.pdb": {
+   "chain_names": [
+    "A",
+    "B"
+   ],
+   "n_token": 84,
+   "pairwise": {
+    "A-B": 0.118,
+    "B-A": 0.119
+   },
+   "pairwise_max": {
+    "A-B": 0.119
+   },
+   "reactifptm": 0.119
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_020_alphafold2_multimer_v3_model_3_seed_002.pdb": {
+   "chain_names": [
+    "A",
+    "B"
+   ],
+   "n_token": 84,
+   "pairwise": {
+    "A-B": 0.112,
+    "B-A": 0.111
+   },
+   "pairwise_max": {
+    "A-B": 0.112
+   },
+   "reactifptm": 0.112
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_021_alphafold2_multimer_v3_model_3_seed_003.pdb": {
+   "chain_names": [
+    "A",
+    "B"
+   ],
+   "n_token": 84,
+   "pairwise": {
+    "A-B": 0.155,
+    "B-A": 0.152
+   },
+   "pairwise_max": {
+    "A-B": 0.155
+   },
+   "reactifptm": 0.155
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_022_alphafold2_multimer_v3_model_3_seed_007.pdb": {
+   "chain_names": [
+    "A",
+    "B"
+   ],
+   "n_token": 84,
+   "pairwise": {
+    "A-B": 0.155,
+    "B-A": 0.157
+   },
+   "pairwise_max": {
+    "A-B": 0.157
+   },
+   "reactifptm": 0.157
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_023_alphafold2_multimer_v3_model_1_seed_001.pdb": {
+   "chain_names": [
+    "A",
+    "B"
+   ],
+   "n_token": 84,
+   "pairwise": {
+    "A-B": 0.195,
+    "B-A": 0.194
+   },
+   "pairwise_max": {
+    "A-B": 0.195
+   },
+   "reactifptm": 0.195
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_024_alphafold2_multimer_v3_model_1_seed_003.pdb": {
+   "chain_names": [
+    "A",
+    "B"
+   ],
+   "n_token": 84,
+   "pairwise": {
+    "A-B": 0.176,
+    "B-A": 0.172
+   },
+   "pairwise_max": {
+    "A-B": 0.176
+   },
+   "reactifptm": 0.176
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_025_alphafold2_multimer_v3_model_1_seed_006.pdb": {
+   "chain_names": [
+    "A",
+    "B"
+   ],
+   "n_token": 84,
+   "pairwise": {
+    "A-B": 0.169,
+    "B-A": 0.171
+   },
+   "pairwise_max": {
+    "A-B": 0.171
+   },
+   "reactifptm": 0.171
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_026_alphafold2_multimer_v3_model_1_seed_000.pdb": {
+   "chain_names": [
+    "A",
+    "B"
+   ],
+   "n_token": 84,
+   "pairwise": {
+    "A-B": 0.109,
+    "B-A": 0.109
+   },
+   "pairwise_max": {
+    "A-B": 0.109
+   },
+   "reactifptm": 0.109
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_027_alphafold2_multimer_v3_model_1_seed_002.pdb": {
+   "chain_names": [
+    "A",
+    "B"
+   ],
+   "n_token": 84,
+   "pairwise": {
+    "A-B": 0.108,
+    "B-A": 0.109
+   },
+   "pairwise_max": {
+    "A-B": 0.109
+   },
+   "reactifptm": 0.109
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_028_alphafold2_multimer_v3_model_2_seed_002.pdb": {
+   "chain_names": [
+    "A",
+    "B"
+   ],
+   "n_token": 84,
+   "pairwise": {
+    "A-B": 0.119,
+    "B-A": 0.119
+   },
+   "pairwise_max": {
+    "A-B": 0.119
+   },
+   "reactifptm": 0.119
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_029_alphafold2_multimer_v3_model_1_seed_004.pdb": {
+   "chain_names": [
+    "A",
+    "B"
+   ],
+   "n_token": 84,
+   "pairwise": {
+    "A-B": 0.124,
+    "B-A": 0.124
+   },
+   "pairwise_max": {
+    "A-B": 0.124
+   },
+   "reactifptm": 0.124
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_030_alphafold2_multimer_v3_model_1_seed_005.pdb": {
+   "chain_names": [
+    "A",
+    "B"
+   ],
+   "n_token": 84,
+   "pairwise": {
+    "A-B": 0.125,
+    "B-A": 0.124
+   },
+   "pairwise_max": {
+    "A-B": 0.125
+   },
+   "reactifptm": 0.125
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_031_alphafold2_multimer_v3_model_1_seed_007.pdb": {
+   "chain_names": [
+    "A",
+    "B"
+   ],
+   "n_token": 84,
+   "pairwise": {
+    "A-B": 0.102,
+    "B-A": 0.106
+   },
+   "pairwise_max": {
+    "A-B": 0.106
+   },
+   "reactifptm": 0.106
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_032_alphafold2_multimer_v3_model_2_seed_001.pdb": {
+   "chain_names": [
+    "A",
+    "B"
+   ],
+   "n_token": 84,
+   "pairwise": {
+    "A-B": 0.128,
+    "B-A": 0.13
+   },
+   "pairwise_max": {
+    "A-B": 0.13
+   },
+   "reactifptm": 0.13
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_033_alphafold2_multimer_v3_model_2_seed_007.pdb": {
+   "chain_names": [
+    "A",
+    "B"
+   ],
+   "n_token": 84,
+   "pairwise": {
+    "A-B": 0.077,
+    "B-A": 0.105
+   },
+   "pairwise_max": {
+    "A-B": 0.105
+   },
+   "reactifptm": 0.105
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_034_alphafold2_multimer_v3_model_2_seed_004.pdb": {
+   "chain_names": [
+    "A",
+    "B"
+   ],
+   "n_token": 84,
+   "pairwise": {
+    "A-B": 0.092,
+    "B-A": 0.111
+   },
+   "pairwise_max": {
+    "A-B": 0.111
+   },
+   "reactifptm": 0.111
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_035_alphafold2_multimer_v3_model_2_seed_006.pdb": {
+   "chain_names": [
+    "A",
+    "B"
+   ],
+   "n_token": 84,
+   "pairwise": {
+    "A-B": 0.101,
+    "B-A": 0.076
+   },
+   "pairwise_max": {
+    "A-B": 0.101
+   },
+   "reactifptm": 0.101
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_036_alphafold2_multimer_v3_model_2_seed_000.pdb": {
+   "chain_names": [
+    "A",
+    "B"
+   ],
+   "n_token": 84,
+   "pairwise": {
+    "A-B": 0.106,
+    "B-A": 0.075
+   },
+   "pairwise_max": {
+    "A-B": 0.106
+   },
+   "reactifptm": 0.106
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_037_alphafold2_multimer_v3_model_2_seed_003.pdb": {
+   "chain_names": [
+    "A",
+    "B"
+   ],
+   "n_token": 84,
+   "pairwise": {
+    "A-B": 0.094,
+    "B-A": 0.112
+   },
+   "pairwise_max": {
+    "A-B": 0.112
+   },
+   "reactifptm": 0.112
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_038_alphafold2_multimer_v3_model_2_seed_005.pdb": {
+   "chain_names": [
+    "A",
+    "B"
+   ],
+   "n_token": 84,
+   "pairwise": {
+    "A-B": 0.1,
+    "B-A": 0.106
+   },
+   "pairwise_max": {
+    "A-B": 0.106
+   },
+   "reactifptm": 0.106
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_039_alphafold2_multimer_v3_model_4_seed_001.pdb": {
+   "chain_names": [
+    "A",
+    "B"
+   ],
+   "n_token": 84,
+   "pairwise": {
+    "A-B": 0.063,
+    "B-A": 0.064
+   },
+   "pairwise_max": {
+    "A-B": 0.064
+   },
+   "reactifptm": 0.064
+  },
+  "beta_amyloid_dimer_cf_1.5.5/beta_amyloid_dimer_d2fa3_0_unrelaxed_rank_040_alphafold2_multimer_v3_model_4_seed_005.pdb": {
+   "chain_names": [
+    "A",
+    "B"
+   ],
+   "n_token": 84,
+   "pairwise": {
+    "A-B": 0.065,
+    "B-A": 0.066
+   },
+   "pairwise_max": {
+    "A-B": 0.066
+   },
+   "reactifptm": 0.066
+  },
+  "boltz_results_prot_dna_ligand/predictions/prot_dna_ligand/prot_dna_ligand_model_0.cif": {
+   "chain_names": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "n_token": 638,
+   "pairwise": {
+    "A-B": 0.998,
+    "A-C": 0.995,
+    "A-D": 0.997,
+    "B-A": 0.997,
+    "B-C": 0.99,
+    "B-D": 0.989,
+    "C-A": 0.997,
+    "C-B": 0.991,
+    "C-D": 0.987,
+    "D-A": 0.997,
+    "D-B": 0.988,
+    "D-C": 0.982
+   },
+   "pairwise_max": {
+    "A-B": 0.998,
+    "A-C": 0.997,
+    "A-D": 0.997,
+    "B-C": 0.991,
+    "B-D": 0.989,
+    "C-D": 0.987
+   },
+   "reactifptm": 0.998
+  },
+  "boltz_results_prot_dna_ligand/predictions/prot_dna_ligand/prot_dna_ligand_model_1.cif": {
+   "chain_names": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "n_token": 638,
+   "pairwise": {
+    "A-B": 0.998,
+    "A-C": 0.996,
+    "A-D": 0.998,
+    "B-A": 0.997,
+    "B-C": 0.992,
+    "B-D": 0.989,
+    "C-A": 0.997,
+    "C-B": 0.993,
+    "C-D": 0.987,
+    "D-A": 0.997,
+    "D-B": 0.988,
+    "D-C": 0.984
+   },
+   "pairwise_max": {
+    "A-B": 0.998,
+    "A-C": 0.997,
+    "A-D": 0.998,
+    "B-C": 0.993,
+    "B-D": 0.989,
+    "C-D": 0.987
+   },
+   "reactifptm": 0.998
+  },
+  "chai1_webserver_prot_dna_ligand/pred.rank_0.cif": {
+   "chain_names": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "n_token": 638,
+   "pairwise": {
+    "A-B": 0.992,
+    "A-C": 0.98,
+    "A-D": 0.98,
+    "B-A": 0.994,
+    "B-C": 0.997,
+    "B-D": 0.996,
+    "C-A": 0.993,
+    "C-B": 0.997,
+    "C-D": 0.995,
+    "D-A": 0.987,
+    "D-B": 0.997,
+    "D-C": 0.996
+   },
+   "pairwise_max": {
+    "A-B": 0.994,
+    "A-C": 0.993,
+    "A-D": 0.987,
+    "B-C": 0.997,
+    "B-D": 0.997,
+    "C-D": 0.996
+   },
+   "reactifptm": 0.997
+  },
+  "chai1_webserver_prot_dna_ligand/pred.rank_1.cif": {
+   "chain_names": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "n_token": 638,
+   "pairwise": {
+    "A-B": 0.99,
+    "A-C": 0.979,
+    "A-D": 0.98,
+    "B-A": 0.994,
+    "B-C": 0.997,
+    "B-D": 0.996,
+    "C-A": 0.993,
+    "C-B": 0.997,
+    "C-D": 0.994,
+    "D-A": 0.985,
+    "D-B": 0.996,
+    "D-C": 0.996
+   },
+   "pairwise_max": {
+    "A-B": 0.994,
+    "A-C": 0.993,
+    "A-D": 0.985,
+    "B-C": 0.997,
+    "B-D": 0.996,
+    "C-D": 0.996
+   },
+   "reactifptm": 0.997
+  },
+  "chai1_webserver_prot_dna_ligand/pred.rank_2.cif": {
+   "chain_names": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "n_token": 638,
+   "pairwise": {
+    "A-B": 0.99,
+    "A-C": 0.979,
+    "A-D": 0.979,
+    "B-A": 0.994,
+    "B-C": 0.997,
+    "B-D": 0.996,
+    "C-A": 0.992,
+    "C-B": 0.997,
+    "C-D": 0.995,
+    "D-A": 0.985,
+    "D-B": 0.996,
+    "D-C": 0.996
+   },
+   "pairwise_max": {
+    "A-B": 0.994,
+    "A-C": 0.992,
+    "A-D": 0.985,
+    "B-C": 0.997,
+    "B-D": 0.996,
+    "C-D": 0.996
+   },
+   "reactifptm": 0.997
+  },
+  "chai1_webserver_prot_dna_ligand/pred.rank_3.cif": {
+   "chain_names": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "n_token": 638,
+   "pairwise": {
+    "A-B": 0.991,
+    "A-C": 0.979,
+    "A-D": 0.978,
+    "B-A": 0.994,
+    "B-C": 0.997,
+    "B-D": 0.996,
+    "C-A": 0.993,
+    "C-B": 0.997,
+    "C-D": 0.995,
+    "D-A": 0.986,
+    "D-B": 0.997,
+    "D-C": 0.996
+   },
+   "pairwise_max": {
+    "A-B": 0.994,
+    "A-C": 0.993,
+    "A-D": 0.986,
+    "B-C": 0.997,
+    "B-D": 0.997,
+    "C-D": 0.996
+   },
+   "reactifptm": 0.997
+  },
+  "chai1_webserver_prot_dna_ligand/pred.rank_4.cif": {
+   "chain_names": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "n_token": 638,
+   "pairwise": {
+    "A-B": 0.989,
+    "A-C": 0.98,
+    "A-D": 0.978,
+    "B-A": 0.994,
+    "B-C": 0.997,
+    "B-D": 0.996,
+    "C-A": 0.992,
+    "C-B": 0.997,
+    "C-D": 0.995,
+    "D-A": 0.985,
+    "D-B": 0.996,
+    "D-C": 0.996
+   },
+   "pairwise_max": {
+    "A-B": 0.994,
+    "A-C": 0.992,
+    "A-D": 0.985,
+    "B-C": 0.997,
+    "B-D": 0.996,
+    "C-D": 0.996
+   },
+   "reactifptm": 0.997
+  },
+  "fold_2024_07_01_12_14_prot_dna_zn/fold_2024_07_01_12_14_prot_dna_zn_model_0.cif": {
+   "chain_names": [
+    "A",
+    "E",
+    "F"
+   ],
+   "n_token": 112,
+   "pairwise": {
+    "A-E": 0.956,
+    "A-F": 0.949,
+    "E-A": 0.956,
+    "F-A": 0.954
+   },
+   "pairwise_max": {
+    "A-E": 0.956,
+    "A-F": 0.954
+   },
+   "reactifptm": 0.956
+  },
+  "fold_2024_07_01_12_14_prot_dna_zn/fold_2024_07_01_12_14_prot_dna_zn_model_1.cif": {
+   "chain_names": [
+    "A",
+    "E",
+    "F"
+   ],
+   "n_token": 112,
+   "pairwise": {
+    "A-E": 0.957,
+    "A-F": 0.953,
+    "E-A": 0.956,
+    "F-A": 0.956
+   },
+   "pairwise_max": {
+    "A-E": 0.957,
+    "A-F": 0.956
+   },
+   "reactifptm": 0.957
+  },
+  "fold_2024_07_01_12_14_prot_dna_zn/fold_2024_07_01_12_14_prot_dna_zn_model_2.cif": {
+   "chain_names": [
+    "A",
+    "E",
+    "F"
+   ],
+   "n_token": 112,
+   "pairwise": {
+    "A-E": 0.956,
+    "A-F": 0.949,
+    "E-A": 0.955,
+    "F-A": 0.954
+   },
+   "pairwise_max": {
+    "A-E": 0.956,
+    "A-F": 0.954
+   },
+   "reactifptm": 0.956
+  },
+  "fold_2024_07_01_12_14_prot_dna_zn/fold_2024_07_01_12_14_prot_dna_zn_model_3.cif": {
+   "chain_names": [
+    "A",
+    "E",
+    "F"
+   ],
+   "n_token": 112,
+   "pairwise": {
+    "A-E": 0.956,
+    "A-F": 0.948,
+    "E-A": 0.955,
+    "F-A": 0.953
+   },
+   "pairwise_max": {
+    "A-E": 0.956,
+    "A-F": 0.953
+   },
+   "reactifptm": 0.956
+  },
+  "fold_2024_07_01_12_14_prot_dna_zn/fold_2024_07_01_12_14_prot_dna_zn_model_4.cif": {
+   "chain_names": [
+    "A",
+    "E",
+    "F"
+   ],
+   "n_token": 112,
+   "pairwise": {
+    "A-E": 0.955,
+    "A-F": 0.948,
+    "E-A": 0.955,
+    "F-A": 0.954
+   },
+   "pairwise_max": {
+    "A-E": 0.955,
+    "A-F": 0.954
+   },
+   "reactifptm": 0.955
+  },
+  "fold_test_protein_arn_atp_mn/fold_test_protein_arn_atp_mn_model_0.cif": {
+   "chain_names": [
+    "A",
+    "D"
+   ],
+   "n_token": 445,
+   "pairwise": {
+    "A-D": 0.984,
+    "D-A": 0.982
+   },
+   "pairwise_max": {
+    "A-D": 0.984
+   },
+   "reactifptm": 0.984
+  },
+  "fold_test_protein_arn_atp_mn/fold_test_protein_arn_atp_mn_model_1.cif": {
+   "chain_names": [
+    "A",
+    "D"
+   ],
+   "n_token": 445,
+   "pairwise": {
+    "A-D": 0.983,
+    "D-A": 0.981
+   },
+   "pairwise_max": {
+    "A-D": 0.983
+   },
+   "reactifptm": 0.983
+  },
+  "fold_test_protein_arn_atp_mn/fold_test_protein_arn_atp_mn_model_2.cif": {
+   "chain_names": [
+    "A",
+    "D"
+   ],
+   "n_token": 445,
+   "pairwise": {
+    "A-D": 0.979,
+    "D-A": 0.975
+   },
+   "pairwise_max": {
+    "A-D": 0.979
+   },
+   "reactifptm": 0.979
+  },
+  "fold_test_protein_arn_atp_mn/fold_test_protein_arn_atp_mn_model_3.cif": {
+   "chain_names": [
+    "A",
+    "D"
+   ],
+   "n_token": 445,
+   "pairwise": {
+    "A-D": 0.981,
+    "D-A": 0.976
+   },
+   "pairwise_max": {
+    "A-D": 0.981
+   },
+   "reactifptm": 0.981
+  },
+  "fold_test_protein_arn_atp_mn/fold_test_protein_arn_atp_mn_model_4.cif": {
+   "chain_names": [
+    "A",
+    "D"
+   ],
+   "n_token": 445,
+   "pairwise": {
+    "A-D": 0.979,
+    "D-A": 0.972
+   },
+   "pairwise_max": {
+    "A-D": 0.979
+   },
+   "reactifptm": 0.979
+  }
+ }
+}

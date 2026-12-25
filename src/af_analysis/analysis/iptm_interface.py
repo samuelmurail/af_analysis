@@ -71,12 +71,12 @@ def compute_iptm_d0_interface_values(
     # Define the d0 functions for numbers and arrays; minimum value = 1.0; from Yang and Skolnick, PROTEINS: Structure, Function, and Bioinformatics 57:702–710 (2004)
     def calc_d0(L, pair_type):
         L = float(L)
-        if L < 27:
-            L = 27
         min_value = 1.0
         if pair_type == "nucleic_acid":
             min_value = 2.0
-        d0 = 1.24 * (L - 15) ** (1.0 / 3.0) - 1.8
+        # Below 27 residues the formula is not used: `calc_d0` of the
+        # reference implementation returns 1.0 flat.
+        d0 = 1.24 * (L - 15) ** (1.0 / 3.0) - 1.8 if L > 27 else 1.0
         return max(min_value, d0)
 
     def fun(matrix):

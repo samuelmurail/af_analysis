@@ -75,6 +75,17 @@ Pull requests are the best way to propose changes to the codebase. We actively w
 5. Make sure your code lints and is formatted with Black.
 6. Issue that pull request!
 
+### Scores taken from a published method
+
+A score that reimplements a published method is checked against that method's
+own code, and not only against values written down once. `benchmark/`
+downloads each original at a pinned commit, runs it on every model of
+`tests/inputs` and writes `tests/reference_scores.json`, which
+`tests/test_reference_scores.py` compares the dataframe with. The JSON is
+committed, so running the test suite needs neither the network nor the
+originals. When you add such a score, add its original to `benchmark/` the
+same way; see `benchmark/README.md`.
+
 ## Issue Tracking
 
 We use GitHub issues to track public bugs and requests. Please ensure your description is clear and has sufficient instructions to be able to reproduce the issue.

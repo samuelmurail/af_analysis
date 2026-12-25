@@ -821,45 +821,45 @@ def test_ipSAE():
 
     # print([round(i, 4) for i in my_data.df["ipSAE_A_B"]])
     expected_ipSAE_A_B = [
-        0.0156,
-        0.0133,
-        0.0158,
-        0.0161,
+        0.0145,
+        0.0123,
+        0.0147,
+        0.0149,
         0.2411,
-        0.0192,
-        0.0141,
-        0.0183,
+        0.0178,
+        0.0131,
+        0.017,
         0.0,
         0.0314,
-        0.0147,
-        0.0138,
-        0.0133,
+        0.0136,
+        0.0128,
+        0.0124,
         0.0289,
-        0.3092,  # The one tested previously
-        0.0162,
-        0.0125,
-        0.0137,
-        0.0169,
-        0.2949,
-        0.0153,
-        0.0137,
-        0.0141,
-        0.0224,
-        0.2559,
-        0.0154,
-        0.0127,
+        0.3092,  # The one quoted in the docstring
         0.015,
+        0.0116,
+        0.0127,
+        0.0168,
+        0.2949,
+        0.0142,
+        0.0127,
+        0.013,
+        0.0208,
+        0.2559,
+        0.0143,
+        0.0118,
+        0.0139,
         0.0,
         0.0236,
-        0.0153,
-        0.0132,
-        0.0144,
-        0.0231,
+        0.0142,
+        0.0123,
+        0.0133,
+        0.0214,
         0.2902,
-        0.0145,
-        0.0135,
-        0.0141,
-        0.0183,
+        0.0134,
+        0.0125,
+        0.0131,
+        0.017,
         0.3137,
     ]
 
@@ -883,19 +883,26 @@ def test_iptm_d0_ipSAE_match_scalar_formula(dtype):
     iptm = analysis.compute_iptm_d0_values(pae, **args)
     ipsae = analysis.compute_ipSAE_matrix(pae, 10.0, **args)
 
-    def d0(length, min_value):
-        return max(min_value, 1.24 * (max(27, length) - 15) ** (1 / 3) - 1.8)
+    # The two d0 of the reference implementation: `calc_d0` for ipTM_d0,
+    # which is flat below 27 residues, and `calc_d0_array` for ipSAE, whose
+    # floor is 26.
+    def d0_chain(length, min_value):
+        formula = 1.24 * (length - 15) ** (1 / 3) - 1.8 if length > 27 else 1.0
+        return max(min_value, formula)
+
+    def d0_res(length, min_value):
+        return max(min_value, 1.24 * (max(26, length) - 15) ** (1 / 3) - 1.8)
 
     for i in range(3):
         for j in range(3):
             block = pae[limits[i] : limits[i + 1], limits[j] : limits[j + 1]].tolist()
             min_d0 = 1.0 if types[i] == types[j] == "protein" else 2.0
-            chain_d0 = d0(lengths[i] + lengths[j], min_d0)
+            chain_d0 = d0_chain(lengths[i] + lengths[j], min_d0)
             iptm_rows, ipsae_rows = [], []
             for row in block:
                 iptm_rows.append(np.mean([1 / (1 + (x / chain_d0) ** 2) for x in row]))
-                valid = [x for x in row if x <= 10.0]
-                row_d0 = d0(len(valid), min_d0)
+                valid = [x for x in row if x < 10.0]
+                row_d0 = d0_res(len(valid), min_d0)
                 scores = [1 / (1 + (x / row_d0) ** 2) for x in valid]
                 ipsae_rows.append(np.mean(scores) if scores else 0.0)
             pair = f"{chains[i]}_{chains[j]}"

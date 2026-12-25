@@ -1,0 +1,26 @@
+{
+  "afm_lis/lis_2024.ipynb": {
+    "sha256": "23ac4c0c0512ac2f0bc2774decdb41d5ebeb1930f776cccd03cfb183f852f56a",
+    "url": "https://raw.githubusercontent.com/flyark/AFM-LIS/4f6a83260303e8248c20b1d8d5f88d6cbda7963a/old/alphafold_interaction_scores_github_20240421.ipynb"
+  },
+  "ipsae/ipsae.py": {
+    "sha256": "10cf9b08c68c91e06cb28526cf2026f47a3980c9048fd3226d13e3304eaf1c27",
+    "url": "https://raw.githubusercontent.com/DunbrackLab/IPSAE/6174cf9e71cb1bd660cc805856a18c4871a6dec3/ipsae.py"
+  },
+  "pdockq2/pmidockq.py": {
+    "sha256": "bcf70044194af237a6df083ca9876c93e41c12986c3e3a1c8b915ace4f4c3502",
+    "url": "https://gitlab.com/ElofssonLab/afm-benchmark/-/raw/5866c6d45abc802217a618290f76390999a83461/src/pdockq2.py"
+  },
+  "reactifptm/reactifptm/__init__.py": {
+    "sha256": "d4783c026e0037d55078d1e974a90bceb5c9bb1d991301b1eedc16aae618646e",
+    "url": "https://raw.githubusercontent.com/hlasimpk/reactifptm/ad830611f03a56cb1becad226ffc257e79b4b1b8/src/reactifptm/__init__.py"
+  },
+  "reactifptm/reactifptm/core.py": {
+    "sha256": "a38ca0d6f146de9f5c5c5e0af10fb1672498c7b68c4d488eee5bafd31065d7b2",
+    "url": "https://raw.githubusercontent.com/hlasimpk/reactifptm/ad830611f03a56cb1becad226ffc257e79b4b1b8/src/reactifptm/core.py"
+  },
+  "reactifptm/reactifptm/file_handlers.py": {
+    "sha256": "f57756e3eaa3440d5a5483fa3c6646d97b527ae14e6ba657594e093a428376da",
+    "url": "https://raw.githubusercontent.com/hlasimpk/reactifptm/ad830611f03a56cb1becad226ffc257e79b4b1b8/src/reactifptm/file_handlers.py"
+  }
+}
