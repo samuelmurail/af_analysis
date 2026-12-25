@@ -14,6 +14,11 @@ All notable changes to this project are documented in this file.
   giving a `pdb_cpp` selection, for instance
   `selections={"CDRs": "chain B and resid 23:35 50:58"}`. Scores were checked
   against the reference implementation (v0.1.13) on all the test datasets.
+- GUI: the Compute dialog runs every score of the `analysis` package, and not
+  only `pdockq2`, `LIS`/`LIA` and `ipSAE`: `pdockq`, `mpdockq`, `ipSAE2`,
+  `ipTM_d0_interface`, `iplddt`, `chain_plddt` and `PAE_matrix` were added.
+  The `ipSAE2` matrix can be displayed in the plot panel and is exported by
+  "Generate all graphs", like the other score matrices.
 - GUI: select several models in the table (Ctrl/Cmd+click or Shift+click) to
   overlay their structures and pLDDT curves. Structures are superposed on the
   first selected model, using all chains or a chosen one, without having to run

@@ -58,7 +58,7 @@ export const state = {
   tableRows: [],
   sortCol: null,  // column name currently sorted, or null
   sortDir: 1,     // 1 = ascending, -1 = descending
-  collapsedGroups: new Set(['pdockq2', 'iptm_d0', 'ipsae']),  // group ids collapsed by default
+  collapsedGroups: new Set(['pdockq2', 'iptm_d0', 'ipsae', 'ipsae2', 'iptm_interface', 'n_contact', 'ipae', 'n0', 'd0']),  // group ids collapsed by default
   filters: {},  // { columnName: { min, max } | string }
   hiddenColumns: new Set(),  // user-hidden columns
 };
@@ -84,6 +84,23 @@ const COLUMN_GROUPS = [
     exclude: new Set(['ipSAE_matrix']),
     label: 'ipSAE',
   },
+  {
+    id: 'ipsae2',
+    prefix: 'ipSAE2_',
+    exclude: new Set(['ipSAE2_matrix']),
+    label: 'ipSAE2',
+  },
+  {
+    id: 'iptm_interface',
+    prefix: 'ipTM_interface_',
+    exclude: new Set(),
+    label: 'ipTM_interface',
+  },
+  // Details of ipSAE2, added with `details=True`.
+  { id: 'ipae', prefix: 'iPAE_', exclude: new Set(), label: 'iPAE' },
+  { id: 'n0', prefix: 'n0_', exclude: new Set(), label: 'n0' },
+  { id: 'd0', prefix: 'd0_', exclude: new Set(), label: 'd0' },
+  { id: 'n_contact', prefix: 'n_contact_', exclude: new Set(), label: 'n_contact' },
 ];
 
 /** Return the group config for a column name, or null. */

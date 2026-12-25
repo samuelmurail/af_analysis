@@ -32,6 +32,16 @@ APP_DIR = Path(__file__).resolve().parent
 # cLIS matrix column written by analysis.cLIS_matrix ("LIA" in older CSVs).
 _LIA_COLUMNS = ("cLIS", "LIA")
 
+# Score matrices shown in the plot panel: endpoint name -> label, the
+# dataframe columns it may be stored in, and the flag sent to the table.
+_MATRIX_PANELS = {
+    "lis": ("LIS", ("LIS",), "has_lis"),
+    "lia": ("cLIS (LIA)", _LIA_COLUMNS, "has_lia"),
+    "iptm_d0": ("ipTM d0", ("ipTM_d0_matrix",), "has_iptm_d0_matrix"),
+    "ipsae": ("ipSAE", ("ipSAE_matrix",), "has_ipsae_matrix"),
+    "ipsae2": ("ipSAE2", ("ipSAE2_matrix",), "has_ipsae2_matrix"),
+}
+
 
 def _normalize_for_json(value: Any) -> Any:
     if isinstance(value, Path):
@@ -327,29 +337,22 @@ def api_table():
             item[column] = _normalize_for_json(row[column])
         rows.append(item)
 
-    has_lis = "LIS" in df.columns and bool(
-        df["LIS"].apply(lambda v: isinstance(v, (list, np.ndarray))).any()
-    )
-    has_lia = any(
-        col in df.columns
-        and bool(df[col].apply(lambda v: isinstance(v, (list, np.ndarray))).any())
-        for col in _LIA_COLUMNS
-    )
-    has_iptm_d0_matrix = "ipTM_d0_matrix" in df.columns and bool(
-        df["ipTM_d0_matrix"].apply(lambda v: isinstance(v, (list, np.ndarray))).any()
-    )
-    has_ipsae_matrix = "ipSAE_matrix" in df.columns and bool(
-        df["ipSAE_matrix"].apply(lambda v: isinstance(v, (list, np.ndarray))).any()
-    )
+    flags = {
+        flag: any(
+            column in df.columns
+            and bool(
+                df[column].apply(lambda v: isinstance(v, (list, np.ndarray))).any()
+            )
+            for column in matrix_columns
+        )
+        for _, matrix_columns, flag in _MATRIX_PANELS.values()
+    }
     return jsonify(
         {
             "columns": ["row", *columns],
             "rows": rows,
             "total": int(len(df)),
-            "has_lis": has_lis,
-            "has_lia": has_lia,
-            "has_iptm_d0_matrix": has_iptm_d0_matrix,
-            "has_ipsae_matrix": has_ipsae_matrix,
+            **flags,
         }
     )
 
@@ -475,8 +478,9 @@ def api_pae():
     )
 
 
-@app.get("/api/lis")
-def api_lis():
+def _matrix_panel(name):
+    """Return the matrix of one model, for the plot panel of the GUI."""
+    label, matrix_columns, _ = _MATRIX_PANELS[name]
     try:
         data = _require_data()
     except RuntimeError as exc:
@@ -487,88 +491,28 @@ def api_lis():
         return jsonify({"error": "Model index out of range"}), 400
 
     row = data.df.iloc[index]
-    lis = row.get("LIS")
-    if not isinstance(lis, (list, np.ndarray)):
-        return jsonify({"error": "No LIS data for this model"}), 404
-
-    query = row.get("query")
-    chain_ids = [str(c) for c in data.chains.get(query, [])]
-    return jsonify(
-        {"lis": _normalize_for_json(lis), "chain_ids": chain_ids, "label": "LIS"}
-    )
-
-
-@app.get("/api/lia")
-def api_lia():
-    try:
-        data = _require_data()
-    except RuntimeError as exc:
-        return jsonify({"error": str(exc)}), 404
-
-    index = request.args.get("index", default=0, type=int)
-    if index < 0 or index >= len(data.df):
-        return jsonify({"error": "Model index out of range"}), 400
-
-    row = data.df.iloc[index]
-    lia = None
-    for col in _LIA_COLUMNS:
-        value = row.get(col)
+    matrix = None
+    for column in matrix_columns:
+        value = row.get(column)
         if isinstance(value, (list, np.ndarray)):
-            lia = value
+            matrix = value
             break
-    if lia is None:
-        return jsonify({"error": "No LIA data for this model"}), 404
+    if matrix is None:
+        return jsonify({"error": f"No {label} data for this model"}), 404
 
-    query = row.get("query")
-    chain_ids = [str(c) for c in data.chains.get(query, [])]
+    chain_ids = [str(c) for c in data.chains.get(row.get("query"), [])]
     return jsonify(
-        {"lis": _normalize_for_json(lia), "chain_ids": chain_ids, "label": "cLIS (LIA)"}
+        {"lis": _normalize_for_json(matrix), "chain_ids": chain_ids, "label": label}
     )
 
 
-@app.get("/api/iptm_d0")
-def api_iptm_d0():
-    try:
-        data = _require_data()
-    except RuntimeError as exc:
-        return jsonify({"error": str(exc)}), 404
-
-    index = request.args.get("index", default=0, type=int)
-    if index < 0 or index >= len(data.df):
-        return jsonify({"error": "Model index out of range"}), 400
-
-    row = data.df.iloc[index]
-    matrix = row.get("ipTM_d0_matrix")
-    if not isinstance(matrix, (list, np.ndarray)):
-        return jsonify({"error": "No ipTM_d0 matrix data for this model"}), 404
-
-    query = row.get("query")
-    chain_ids = [str(c) for c in data.chains.get(query, [])]
-    return jsonify(
-        {"lis": _normalize_for_json(matrix), "chain_ids": chain_ids, "label": "ipTM d0"}
-    )
-
-
-@app.get("/api/ipsae")
-def api_ipsae():
-    try:
-        data = _require_data()
-    except RuntimeError as exc:
-        return jsonify({"error": str(exc)}), 404
-
-    index = request.args.get("index", default=0, type=int)
-    if index < 0 or index >= len(data.df):
-        return jsonify({"error": "Model index out of range"}), 400
-
-    row = data.df.iloc[index]
-    matrix = row.get("ipSAE_matrix")
-    if not isinstance(matrix, (list, np.ndarray)):
-        return jsonify({"error": "No ipSAE matrix data for this model"}), 404
-
-    query = row.get("query")
-    chain_ids = [str(c) for c in data.chains.get(query, [])]
-    return jsonify(
-        {"lis": _normalize_for_json(matrix), "chain_ids": chain_ids, "label": "ipSAE"}
+for _panel in _MATRIX_PANELS:
+    # /api/lis, /api/lia, /api/iptm_d0, /api/ipsae and /api/ipsae2.
+    app.add_url_rule(
+        f"/api/{_panel}",
+        endpoint=f"api_{_panel}",
+        view_func=lambda name=_panel: _matrix_panel(name),
+        methods=["GET"],
     )
 
 
@@ -731,11 +675,38 @@ def api_progress_stream():
     )
 
 
+def _compute_lis_lia(ana, data, pae_cutoff, dist_cutoff):
+    ana.LIS_matrix(data, pae_cutoff=pae_cutoff)
+    ana.cLIS_matrix(data, pae_cutoff=pae_cutoff, dist_cutoff=dist_cutoff)
+
+
+def _compute_iptm_d0(ana, data, pae_cutoff, dist_cutoff):
+    ana.ipTM_d0(data)
+    ana.ipSAE(data, pae_cutoff=pae_cutoff)
+
+
+# Scores the GUI can compute: name -> function of the analysis module, the
+# dataset and the two cutoffs.
+_SCORES = {
+    "pdockq": lambda ana, data, pae, dist: ana.pdockq(data),
+    "mpdockq": lambda ana, data, pae, dist: ana.mpdockq(data),
+    "pdockq2": lambda ana, data, pae, dist: ana.pdockq2(data),
+    "LIS_LIA": _compute_lis_lia,
+    "iptm_d0": _compute_iptm_d0,
+    "ipSAE2": lambda ana, data, pae, dist: ana.ipSAE2(data, pae_cutoff=pae),
+    "iptm_d0_interface": lambda ana, data, pae, dist: ana.ipTM_d0_interface(data),
+    "iplddt": lambda ana, data, pae, dist: ana.iplddt(data),
+    "chain_plddt": lambda ana, data, pae, dist: ana.chain_plddt(data),
+    "PAE_matrix": lambda ana, data, pae, dist: ana.PAE_matrix(data),
+}
+
+
 @app.post("/api/compute")
 def api_compute():
     """Run one of the supported scoring functions on the loaded dataset.
 
-    Body JSON: { "score": "pdockq2" | "LIS_LIA" | "iptm_d0" }
+    Body JSON: { "score": one of `_SCORES`, "pae_cutoff": float,
+                 "dist_cutoff": float }
     Returns:   { "ok": true, "columns_added": [...] }
     """
     try:
@@ -748,7 +719,7 @@ def api_compute():
     pae_cutoff = float(payload.get("pae_cutoff", 12.0))
     dist_cutoff = float(payload.get("dist_cutoff", 8.0))
 
-    if score not in {"pdockq2", "LIS_LIA", "iptm_d0"}:
+    if score not in _SCORES:
         return jsonify({"error": f"Unknown score '{score}'"}), 400
 
     # Drain any stale events from a previous run.
@@ -764,14 +735,7 @@ def api_compute():
         from af_analysis import analysis as ana
 
         with _stream_progress():
-            if score == "pdockq2":
-                ana.pdockq2(data)
-            elif score == "LIS_LIA":
-                ana.LIS_matrix(data, pae_cutoff=pae_cutoff)
-                ana.cLIS_matrix(data, pae_cutoff=pae_cutoff, dist_cutoff=dist_cutoff)
-            elif score == "iptm_d0":
-                ana.ipTM_d0(data)
-                ana.ipSAE(data, pae_cutoff=pae_cutoff)
+            _SCORES[score](ana, data, pae_cutoff, dist_cutoff)
         cols_added = [c for c in data.df.columns if c not in cols_before]
     except Exception:
         _push_end_event()

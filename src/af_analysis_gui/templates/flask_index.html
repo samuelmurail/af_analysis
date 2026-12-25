@@ -126,6 +126,7 @@
               <option value="lia" id="opt-lia" style="display:none">cLIS (LIA) matrix</option>
               <option value="iptm_d0_matrix" id="opt-iptm-d0" style="display:none">ipTM d0 matrix</option>
               <option value="ipsae_matrix" id="opt-ipsae" style="display:none">ipSAE matrix</option>
+              <option value="ipsae2_matrix" id="opt-ipsae2" style="display:none">ipSAE2 matrix</option>
               <option value="mds" id="opt-mds" style="display:none">MDS scatter</option>
               <option value="dendrogram" id="opt-dendro" style="display:none">Dendrogram</option>
             </select>
@@ -218,6 +219,14 @@
         <div class="modal-body">
           <div class="mb-2">
             <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="compute-pdockq" />
+              <label class="form-check-label" for="compute-pdockq">pdockq</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="compute-mpdockq" />
+              <label class="form-check-label" for="compute-mpdockq">mpdockq (multimers)</label>
+            </div>
+            <div class="form-check">
               <input class="form-check-input" type="checkbox" id="compute-pdockq2" />
               <label class="form-check-label" for="compute-pdockq2">pdockq2</label>
             </div>
@@ -254,6 +263,40 @@
                   oninput="document.getElementById('ipsae-pae-cutoff-val').textContent = parseFloat(this.value).toFixed(1) + ' \u00c5'">
                 <span id="ipsae-pae-cutoff-val" style="min-width:40px;">10.0 &#197;</span>
               </label>
+            </div>
+            <div class="form-check mt-2">
+              <input class="form-check-input" type="checkbox" id="compute-ipSAE2" />
+              <label class="form-check-label" for="compute-ipSAE2"
+                title="Directional ipSAE2 scores of every pair of molecules: proteins, nucleic acids, ligands and ions">ipSAE2</label>
+            </div>
+            <div class="ms-4 mt-1 d-flex gap-3 flex-wrap">
+              <label class="d-flex align-items-center gap-1 small text-muted" title="PAE cutoff for ipSAE2">
+                PAE:
+                <input type="range" id="ipsae2-pae-cutoff" min="5" max="30" step="0.5" value="10" style="width:80px;"
+                  oninput="document.getElementById('ipsae2-pae-cutoff-val').textContent = parseFloat(this.value).toFixed(1) + ' \u00c5'">
+                <span id="ipsae2-pae-cutoff-val" style="min-width:40px;">10.0 &#197;</span>
+              </label>
+            </div>
+            <div class="form-check mt-2">
+              <input class="form-check-input" type="checkbox" id="compute-iptm_d0_interface" />
+              <label class="form-check-label" for="compute-iptm_d0_interface"
+                title="ipTM_d0 restricted to the residues of the interface">ipTM d0 interface</label>
+            </div>
+          </div>
+          <div class="mb-3">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="compute-iplddt" />
+              <label class="form-check-label" for="compute-iplddt"
+                title="Average pLDDT of the residues of the interface">interface pLDDT</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="compute-chain_plddt" />
+              <label class="form-check-label" for="compute-chain_plddt">pLDDT per chain</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="compute-PAE_matrix" />
+              <label class="form-check-label" for="compute-PAE_matrix"
+                title="Average PAE between each pair of chains">PAE matrix</label>
             </div>
           </div>
           <div class="status" id="compute-status"></div>

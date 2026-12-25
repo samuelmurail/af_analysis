@@ -100,6 +100,7 @@ def test_endpoints_without_data_return_404(client):
         "/api/lia",
         "/api/iptm_d0",
         "/api/ipsae",
+        "/api/ipsae2",
         "/api/structure",
         "/api/export_csv",
     ]:
@@ -216,12 +217,35 @@ def test_compute_scores(loaded_client):
     added = set(res.get_json()["columns_added"])
     assert {"ipTM_d0_matrix", "ipSAE_matrix"} <= added
 
+    res = loaded_client.post("/api/compute", json={"score": "ipSAE2", "pae_cutoff": 10})
+    assert {"ipSAE2", "ipSAE2_A_B", "ipSAE2_matrix"} <= set(
+        res.get_json()["columns_added"]
+    )
+
     table = loaded_client.get("/api/table").get_json()
     assert table["has_lis"] and table["has_lia"]
-    for url in ["/api/lis", "/api/lia", "/api/iptm_d0", "/api/ipsae"]:
+    for url in ["/api/lis", "/api/lia", "/api/iptm_d0", "/api/ipsae", "/api/ipsae2"]:
         payload = loaded_client.get(f"{url}?index=0").get_json()
         assert payload["chain_ids"] == ["A", "B"], url
         assert len(payload["lis"]) == 2, url
+
+
+@pytest.mark.parametrize(
+    "score, column",
+    [
+        ("pdockq", "pdockq"),
+        ("mpdockq", "mpdockq"),
+        ("iptm_d0_interface", "ipTM_interface_A_B"),
+        ("iplddt", "iplddt_A_B"),
+        ("chain_plddt", "plddt_A"),
+        ("PAE_matrix", "PAE_fun"),
+    ],
+)
+def test_compute_other_scores(loaded_client, score, column):
+    """Every score of the Compute dialog runs and adds its columns."""
+    res = loaded_client.post("/api/compute", json={"score": score})
+    assert res.status_code == 200, res.get_json()
+    assert column in res.get_json()["columns_added"]
 
 
 def test_compute_failure_is_reported(loaded_client):
@@ -438,7 +462,7 @@ def test_export_plots_matrices_and_errors(client, tmp_path, monkeypatch):
     counts = client.post("/api/export_plots").get_json()["counts"]
     assert counts["PAE"] == 5 and counts["LIS"] == counts["ipSAE"] == 0
 
-    for score in ("LIS_LIA", "iptm_d0"):
+    for score in ("LIS_LIA", "iptm_d0", "ipSAE2"):
         assert client.post("/api/compute", json={"score": score}).status_code == 200
     flask_app.STATE.af_data.df.loc[0, "data_file"] = "/does/not/exist.json"
     res = client.post("/api/export_plots").get_json()
@@ -450,6 +474,7 @@ def test_export_plots_matrices_and_errors(client, tmp_path, monkeypatch):
         "cLIS": 5,
         "ipTM_d0": 5,
         "ipSAE": 5,
+        "ipSAE2": 5,
     }
     assert len(res["errors"]) == 1 and "M0 PAE" in res["errors"][0]
 

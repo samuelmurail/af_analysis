@@ -4,6 +4,23 @@ import { renderPlot, renderPaePlot, renderLisPlot, highlightPlotResidues, clearP
 import { loadStructure, highlightResidues, hoverResidues, unhoverResidues, applyPaeColors, clearPaeColors, clearMolstarSelection, subscribeToMolstarHover, subscribeToSuperposeHover, loadSuperpose, setClusterColor, getSuperposeState, loadAligned, setActiveModel, highlightInModels } from './molstar.js';
 import { initResizableLayout } from './resize.js';
 
+// Score matrices shown in the plot panel: plot type -> its endpoint, the
+// <option> of the plot selector, and the flag the table sends when the
+// dataset holds that matrix. Mirrors `_MATRIX_PANELS` of flask_app.py.
+const MATRIX_PANELS = {
+  lis:              { api: 'lis',      option: 'opt-lis',      flag: 'has_lis' },
+  lia:              { api: 'lia',      option: 'opt-lia',      flag: 'has_lia' },
+  iptm_d0_matrix:   { api: 'iptm_d0',  option: 'opt-iptm-d0',  flag: 'has_iptm_d0_matrix' },
+  ipsae_matrix:     { api: 'ipsae',    option: 'opt-ipsae',    flag: 'has_ipsae_matrix' },
+  ipsae2_matrix:    { api: 'ipsae2',   option: 'opt-ipsae2',   flag: 'has_ipsae2_matrix' },
+};
+
+// Scores the Compute dialog can run, each with a `compute-<id>` checkbox.
+const COMPUTABLE_SCORES = [
+  'pdockq', 'mpdockq', 'pdockq2', 'LIS_LIA', 'iptm_d0', 'ipSAE2',
+  'iptm_d0_interface', 'iplddt', 'chain_plddt', 'PAE_matrix',
+];
+
 // Track the last rendered plot type so we only restore zoom when staying on the same type.
 let _lastPlotType = null;
 let _lastPlotLength = null;
@@ -398,10 +415,9 @@ async function _refreshModelPanels() {
       renderPlot(plddtModels, makePlddtHandlers());
       document.getElementById('plot-type').value = _lastPlotType = 'plddt';
     }
-  } else if (['lis', 'lia', 'iptm_d0_matrix', 'ipsae_matrix'].includes(plotType)) {
-    const LIS_API = { lis: 'lis', lia: 'lia', iptm_d0_matrix: 'iptm_d0', ipsae_matrix: 'ipsae' };
+  } else if (Object.hasOwn(MATRIX_PANELS, plotType)) {
     try {
-      const payload = await api(`/api/${LIS_API[plotType]}?index=${selectedModel}`);
+      const payload = await api(`/api/${MATRIX_PANELS[plotType].api}?index=${selectedModel}`);
       renderLisPlot(payload, makeLisHandlers());
     } catch (e) {
       renderPlot(plddtModels, makePlddtHandlers());
@@ -536,21 +552,15 @@ function makePlddtHandlers() {
   };
 }
 
-function _updateLisOption(hasLis, hasLia, hasIptmD0, hasIpsae) {
-  const optLis = document.getElementById('opt-lis');
-  const optLia = document.getElementById('opt-lia');
-  const optIptm = document.getElementById('opt-iptm-d0');
-  const optIpsae = document.getElementById('opt-ipsae');
+// Show the matrix options the loaded dataset has values for, and leave a
+// plot type that is no longer available.
+function _updateMatrixOptions(table) {
   const plotType = document.getElementById('plot-type');
-  if (optLis) optLis.style.display = hasLis ? '' : 'none';
-  if (optLia) optLia.style.display = hasLia ? '' : 'none';
-  if (optIptm) optIptm.style.display = hasIptmD0 ? '' : 'none';
-  if (optIpsae) optIpsae.style.display = hasIpsae ? '' : 'none';
-  if (plotType) {
-    if (!hasLis && plotType.value === 'lis') plotType.value = 'plddt';
-    if (!hasLia && plotType.value === 'lia') plotType.value = 'plddt';
-    if (!hasIptmD0 && plotType.value === 'iptm_d0_matrix') plotType.value = 'plddt';
-    if (!hasIpsae && plotType.value === 'ipsae_matrix') plotType.value = 'plddt';
+  for (const [type, panel] of Object.entries(MATRIX_PANELS)) {
+    const option = document.getElementById(panel.option);
+    const available = !!table[panel.flag];
+    if (option) option.style.display = available ? '' : 'none';
+    if (plotType && !available && plotType.value === type) plotType.value = 'plddt';
   }
 }
 
@@ -562,7 +572,7 @@ async function refreshTableAndPanels() {
     state.tableRows = table.rows;
     state.selectedModel = _anchorRow = 0;
     state.selectedRows = new Set();
-    _updateLisOption(!!table.has_lis, !!table.has_lia, !!table.has_iptm_d0_matrix, !!table.has_ipsae_matrix);
+    _updateMatrixOptions(table);
     renderCurrentTable(table.columns, table.rows);
   } finally {
     if (tableSpinner) tableSpinner.style.display = 'none';
@@ -772,7 +782,7 @@ function initEvents() {
   });
 
   document.getElementById('compute-btn')?.addEventListener('click', async () => {
-    const scores = ['pdockq2', 'LIS_LIA', 'iptm_d0'].filter(
+    const scores = COMPUTABLE_SCORES.filter(
       id => document.getElementById(`compute-${id}`)?.checked
     );
     // LIS_LIA computes both LIS and LIA in one call; iptm_d0 also includes ipSAE server-side.
@@ -819,11 +829,14 @@ function initEvents() {
         const lisPaeCutoff   = parseFloat(document.getElementById('lis-pae-cutoff')?.value   ?? 12);
         const liaDistCutoff  = parseFloat(document.getElementById('lia-dist-cutoff')?.value  ?? 8);
         const ipsaePaeCutoff = parseFloat(document.getElementById('ipsae-pae-cutoff')?.value ?? 10);
+        const ipsae2PaeCutoff = parseFloat(document.getElementById('ipsae2-pae-cutoff')?.value ?? 10);
         const extraParams = score === 'LIS_LIA'
           ? { pae_cutoff: lisPaeCutoff, dist_cutoff: liaDistCutoff }
           : score === 'iptm_d0'
             ? { pae_cutoff: ipsaePaeCutoff }
-            : {};
+            : score === 'ipSAE2'
+              ? { pae_cutoff: ipsae2PaeCutoff }
+              : {};
         const res = await api('/api/compute', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },

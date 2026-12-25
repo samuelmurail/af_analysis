@@ -34,6 +34,7 @@ MATRICES = {
     "cLIS": ("cLIS (LIA)", ("cLIS", "LIA")),
     "ipTM_d0": ("ipTM d0", ("ipTM_d0_matrix",)),
     "ipSAE": ("ipSAE", ("ipSAE_matrix",)),
+    "ipSAE2": ("ipSAE2", ("ipSAE2_matrix",)),
 }
 
 
