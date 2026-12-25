@@ -84,7 +84,7 @@ Typical Workflow
 
 4. To compare models, ``Ctrl``/``Cmd``\ +click rows to add or remove them from the selection, or ``Shift``\ +click to select a range. The structures and the pLDDT curves of the selected models are overlaid.
 
-5. Compute additional metrics when the current dataset does not yet contain ``pdockq``, ``pdockq2``, ``LIS``, ``LIA``, ``ipTM_d0``, ``ipSAE``, ``ipSAE2`` or pLDDT values.
+5. Compute additional metrics when the current dataset does not yet contain ``pdockq``, ``pdockq2``, ``LIS``, ``LIA``, ``ipTM_d0``, ``ipSAE``, ``ipSAE2``, ``reactifpTM`` or pLDDT values.
 
    .. figure:: _static/af_analysis_gui/gui_overview_score.png
       :alt: Compute scores dialog in af_analysis_gui with options for pdockq, mpdockq, pdockq2, LIS and LIA, ipSAE, ipSAE2, ipTM d0 interface, interface and per chain pLDDT, and the PAE matrix.
@@ -170,10 +170,10 @@ The plot panel can display:
 * Per-residue pLDDT curves, overlaid when several models are selected. The background shows the AlphaFold confidence intervals: very low (< 50, orange), low (50-70, yellow), confident (70-90, light blue) and very high (> 90, dark blue).
 * PAE matrices.
 * LIS and cLIS matrices when those scores are present.
-* ``ipTM_d0``, ``ipSAE`` and ``ipSAE2`` matrices when they have been computed.
+* ``ipTM_d0``, ``ipSAE``, ``ipSAE2`` and ``reactifpTM`` matrices when they have been computed.
 * MDS scatter plots and dendrograms after clustering.
 
-The ``Generate all graphs`` button saves the plots of all the models as PNG files, in an ``af_analysis_plots`` sub-folder of the results directory: pLDDT, PAE and, when they have been computed, the LIS, cLIS, ``ipTM_d0``, ``ipSAE`` and ``ipSAE2`` matrices. Files are named ``<plot>_M<row>_<query>.png``, where ``row`` is the row number in the table. Files of a previous export with the same name are overwritten.
+The ``Generate all graphs`` button saves the plots of all the models as PNG files, in an ``af_analysis_plots`` sub-folder of the results directory: pLDDT, PAE and, when they have been computed, the LIS, cLIS, ``ipTM_d0``, ``ipSAE``, ``ipSAE2`` and ``reactifpTM`` matrices. Files are named ``<plot>_M<row>_<query>.png``, where ``row`` is the row number in the table. Files of a previous export with the same name are overwritten.
 
 Computed metrics
 ~~~~~~~~~~~~~~~~
@@ -185,6 +185,7 @@ The compute dialog runs the scores of ``af_analysis.analysis`` on the loaded dat
 * ``iptm_d0`` together with ``ipSAE``, with a configurable PAE cutoff
 * ``ipSAE2``, the directional scores of every pair of molecules, with a configurable PAE cutoff
 * ``iptm_d0_interface``, ``ipTM_d0`` restricted to the interface residues
+* ``reactifpTM``, actifpTM approximated from the point PAE matrix, with a configurable contact distance
 * ``iplddt`` and ``chain_plddt``, the interface and per chain pLDDT
 * ``PAE_matrix``, the average PAE between each pair of chains
 

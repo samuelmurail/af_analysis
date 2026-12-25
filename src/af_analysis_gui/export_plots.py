@@ -35,6 +35,7 @@ MATRICES = {
     "ipTM_d0": ("ipTM d0", ("ipTM_d0_matrix",)),
     "ipSAE": ("ipSAE", ("ipSAE_matrix",)),
     "ipSAE2": ("ipSAE2", ("ipSAE2_matrix",)),
+    "reactifpTM": ("reactifpTM", ("reactifpTM_matrix",)),
 }
 
 

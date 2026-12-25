@@ -1140,6 +1140,105 @@ def test_ipTM_d0_interface():
     assert my_data.df["ipTM_interface_B_A"].iloc[0] == pytest.approx(0.22845, abs=1e-4)
 
 
+def test_reactifpTM():
+    my_data = af_analysis.Data(AF3_DIR, format="AF3_local", verbose=False)
+    analysis.reactifpTM(my_data)
+    assert my_data.df["reactifpTM"].iloc[0] == pytest.approx(0.33656, abs=1e-4)
+    assert my_data.df["reactifpTM_A_B"].iloc[0] == pytest.approx(0.33656, abs=1e-4)
+    assert my_data.df["reactifpTM_B_A"].iloc[0] == pytest.approx(0.24108, abs=1e-4)
+    # The matrix holds the same directional values, the diagonal set to 0.
+    matrix = np.asarray(my_data.df["reactifpTM_matrix"].iloc[0])
+    assert matrix.shape == (2, 2)
+    assert matrix[0, 0] == 0.0 and matrix[1, 1] == 0.0
+    assert matrix[0, 1] == pytest.approx(0.33656, abs=1e-4)
+    assert matrix[1, 0] == pytest.approx(0.24108, abs=1e-4)
+    assert my_data.df["reactifpTM"].between(0, 1).all()
+
+
+def test_reactifpTM_two_chains_is_the_max_of_both_directions():
+    """With two chains, the whole complex is the best of the two directions."""
+    data_path = os.path.join(TEST_FILE_PATH, "beta_amyloid_dimer_cf_1.5.5")
+    my_data = af_analysis.Data(data_path, verbose=False)
+    analysis.reactifpTM(my_data)
+    best = my_data.df[["reactifpTM_A_B", "reactifpTM_B_A"]].max(axis=1)
+    assert my_data.df["reactifpTM"].to_numpy() == pytest.approx(best.to_numpy())
+
+
+def test_reactifpTM_multi_chain():
+    """Every ordered pair of chains gets a score, ligands and ions included."""
+    data_path = os.path.join(TEST_FILE_PATH, "fold_test_protein_arn_atp_mn")
+    my_data = af_analysis.Data(data_path, verbose=False)
+    analysis.reactifpTM(my_data)
+    chains = my_data.chains[my_data.df["query"].iloc[0]]
+    assert len(chains) == 4
+    for chain_i in chains:
+        for chain_j in chains:
+            if chain_i != chain_j:
+                assert f"reactifpTM_{chain_i}_{chain_j}" in my_data.df.columns
+    assert np.asarray(my_data.df["reactifpTM_matrix"].iloc[0]).shape == (4, 4)
+    assert my_data.df["reactifpTM"].between(0, 1).all()
+
+
+def test_reactifpTM_no_contact_is_zero():
+    """A complex whose chains never touch scores 0, not NaN."""
+    my_data = af_analysis.Data(AF3_DIR, format="AF3_local", verbose=False)
+    row = my_data.df.iloc[0]
+    query = row["query"]
+    pae = analysis.get_pae(row["data_file"])
+    values = analysis.compute_reactifptm_values(
+        pae_array=pae,
+        chain_ids=my_data.chains[query],
+        chain_length=my_data.chain_length[query],
+        pdb=row["pdb"],
+        dist_cutoff=0.0,
+    )
+    assert values["reactifpTM"] == 0.0
+    assert np.isnan(values["reactifpTM_A_B"])
+    assert np.isnan(values["reactifpTM_B_A"])
+
+
+def test_reactifpTM_dist_cutoff_widens_the_interface():
+    """A wider contact cutoff averages each residue over more partners."""
+    my_data = af_analysis.Data(AF3_DIR, format="AF3_local", verbose=False)
+    row = my_data.df.iloc[0]
+    query = row["query"]
+    pae = analysis.get_pae(row["data_file"])
+    scores = {
+        cutoff: analysis.compute_reactifptm_values(
+            pae_array=pae,
+            chain_ids=my_data.chains[query],
+            chain_length=my_data.chain_length[query],
+            pdb=row["pdb"],
+            dist_cutoff=cutoff,
+        )["reactifpTM"]
+        for cutoff in (6.0, 8.0, 20.0)
+    }
+    assert scores[6.0] != scores[8.0] != scores[20.0]
+    assert all(0.0 <= score <= 1.0 for score in scores.values())
+
+
+def test_reactifptm_d0():
+    """d0 follows Yang and Skolnick, with the floor of the reference at 19."""
+    assert analysis.reactifptm_d0(84) == pytest.approx(
+        1.24 * (84 - 15) ** (1 / 3) - 1.8
+    )
+    assert analysis.reactifptm_d0(10) == analysis.reactifptm_d0(19)
+    assert analysis.reactifptm_d0(19) > 0
+
+
+def test_reactifpTM_rejects_a_mismatched_pae():
+    my_data = af_analysis.Data(AF3_DIR, format="AF3_local", verbose=False)
+    row = my_data.df.iloc[0]
+    query = row["query"]
+    with pytest.raises(ValueError, match="rows for"):
+        analysis.compute_reactifptm_values(
+            pae_array=np.zeros((5, 5)),
+            chain_ids=my_data.chains[query],
+            chain_length=my_data.chain_length[query],
+            pdb=row["pdb"],
+        )
+
+
 def test_compute_dockq_against_itself():
     my_data = af_analysis.Data(AF3_DIR, format="AF3_local", verbose=False)
     ref = {
@@ -1460,6 +1559,7 @@ def test_compute_single_pass_matches_one_score_at_a_time():
         "ipSAE",
         "ipTM_d0_interface",
         "ipSAE2",
+        "reactifpTM",
         "iplddt",
         "chain_plddt",
         "inter_chain_pae",

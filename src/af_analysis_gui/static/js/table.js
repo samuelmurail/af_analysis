@@ -58,7 +58,7 @@ export const state = {
   tableRows: [],
   sortCol: null,  // column name currently sorted, or null
   sortDir: 1,     // 1 = ascending, -1 = descending
-  collapsedGroups: new Set(['pdockq2', 'iptm_d0', 'ipsae', 'ipsae2', 'iptm_interface', 'n_contact', 'ipae', 'n0', 'd0']),  // group ids collapsed by default
+  collapsedGroups: new Set(['pdockq2', 'iptm_d0', 'ipsae', 'ipsae2', 'reactifptm', 'iptm_interface', 'n_contact', 'ipae', 'n0', 'd0']),  // group ids collapsed by default
   filters: {},  // { columnName: { min, max } | string }
   hiddenColumns: new Set(),  // user-hidden columns
 };
@@ -89,6 +89,12 @@ const COLUMN_GROUPS = [
     prefix: 'ipSAE2_',
     exclude: new Set(['ipSAE2_matrix']),
     label: 'ipSAE2',
+  },
+  {
+    id: 'reactifptm',
+    prefix: 'reactifpTM_',
+    exclude: new Set(['reactifpTM_matrix']),
+    label: 'reactifpTM',
   },
   {
     id: 'iptm_interface',

@@ -133,7 +133,7 @@ and returns why each one was left out:
 
 The available scores are ``pdockq``, ``mpdockq``, ``pdockq2``, ``LIS``,
 ``cLIS``, ``ipTM_d0``, ``ipSAE``, ``ipTM_d0_interface``, ``ipSAE2``,
-``iplddt``, ``chain_plddt``, ``inter_chain_pae`` and ``PAE_matrix``. The
+``reactifpTM``, ``iplddt``, ``chain_plddt``, ``inter_chain_pae`` and ``PAE_matrix``. The
 score functions themselves are unchanged: each one calls ``compute()`` with
 its own score.
 
@@ -357,6 +357,41 @@ You should now have access to additional columns in the dataframe:
 - The ``pairwise_iptm`` column contains the ipTM scores for each pair of chains in the model.
 - The ``per_chain_ptm`` column contains the pTM scores for each chain in the model.
 - The ``actifptm`` column contains the actifpTM scores for each model in the dataframe.
+
+reactifpTM
+----------
+
+actifpTM needs the per-bin PAE probabilities of the predictor, which only
+ColabFold writes out. reactifpTM [#reactifpTM]_ approximates it from what
+every predictor writes: the point PAE matrix and the coordinates of the
+model. The contact mask is read from the structure instead of from the
+distogram, two tokens of different chains being in contact when they are
+less than 8 Å apart.
+
+.. code-block:: python
+
+    from af_analysis import analysis
+    analysis.reactifpTM(my_data)
+
+The following columns are added:
+
+- ``reactifpTM``, the score of the whole complex,
+- ``reactifpTM_<chain 1>_<chain 2>``, the directional score of every ordered
+  pair of chains, ``NaN`` when the two chains have no contact,
+- ``reactifpTM_matrix``, the chain matrix of the directional scores.
+
+The per-chain-pair score of the reference implementation is symmetric: it is
+``max(reactifpTM_A_B, reactifpTM_B_A)``.
+
+The contact distance can be changed with ``analysis.reactifpTM(my_data,
+dist_cutoff=10.0)``.
+
+Implementation follows `https://github.com/hlasimpk/reactifptm
+<https://github.com/hlasimpk/reactifptm>`_, and gives the same values on all
+the test datasets. Tokens are those of ``af_analysis``: contacts use the
+``CB`` of the residues (the ``CA`` of a glycine) and the ``C1'`` of the
+nucleotides, while a ligand or an ion gives one token per heavy atom instead
+of being dropped as in the reference implementation.
 
 Protein-Protein and Protein-Peptide Docking
 ===========================================
@@ -684,5 +719,7 @@ References
    `doi:10.1101/2025.02.10.637595 <https://doi.org/10.1101/2025.02.10.637595>`_
 .. [#ipSAE2] Dunbrack R.L. Jr. Rēs ipSAE adhūc loquuntur: what the directionality of predicted aligned error in cofolding models can tell us about scoring diverse molecular complexes. *bioRxiv* (2026).
    `doi:10.64898/2026.11.02.763449 <https://doi.org/10.64898/2026.11.02.763449>`_
+.. [#reactifpTM] Simpkin A.J., Johnson E.J. & Rigden D.J. ReactifpTM: an accessible reimplementation of actifpTM. *Bioinformatics* **42**, btag862 (2026).
+   `doi:10.1093/bioinformatics/btag862 <https://doi.org/10.1093/bioinformatics/btag862>`_
 .. [#MassiveFold] Raouraoua N. *et al.* MassiveFold: unveiling AlphaFold's hidden potential with optimized and parallelized massive sampling. *Nature Computational Science* **4**, 824-828 (2024).
    `doi:10.1038/s43588-024-00714-4 <https://doi.org/10.1038/s43588-024-00714-4>`_

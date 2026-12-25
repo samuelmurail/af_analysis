@@ -412,6 +412,22 @@ def _step_ipTM_d0_interface(model):
     )
 
 
+def _step_reactifpTM(model, **params):
+    from .reactifptm import compute_reactifptm_values
+
+    if model.pae is None or model.coor is None:
+        return {"reactifpTM": None}, None
+    values = compute_reactifptm_values(
+        pae_array=model.pae,
+        chain_ids=model.chains,
+        chain_length=model.chain_length,
+        pdb=model.pdb,
+        coor=model.coor,
+        **params,
+    )
+    return values, _pair_matrix(values, model.chains, "reactifpTM")
+
+
 def _step_ipSAE2(model, selections=None, details=False, **params):
     from .ipsae2 import ModelTokens, compute_ipSAE2, pairs_to_columns
 
@@ -513,6 +529,12 @@ STEPS = {
         Step("ipSAE", {"pae"}, _step_ipSAE, matrix_column="ipSAE_matrix"),
         Step("ipTM_d0_interface", {"coor", "pae"}, _step_ipTM_d0_interface),
         Step("ipSAE2", {"coor", "pae"}, _step_ipSAE2, matrix_column="ipSAE2_matrix"),
+        Step(
+            "reactifpTM",
+            {"coor", "pae"},
+            _step_reactifpTM,
+            matrix_column="reactifpTM_matrix",
+        ),
         Step("iplddt", {"coor"}, _step_iplddt),
         Step("chain_plddt", set(), _step_chain_plddt),
         Step("inter_chain_pae", {"pae"}, _step_inter_chain_pae),

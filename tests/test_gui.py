@@ -101,6 +101,7 @@ def test_endpoints_without_data_return_404(client):
         "/api/iptm_d0",
         "/api/ipsae",
         "/api/ipsae2",
+        "/api/reactifptm",
         "/api/structure",
         "/api/export_csv",
     ]:
@@ -251,7 +252,19 @@ def test_compute_scores(loaded_client):
 
     table = loaded_client.get("/api/table").get_json()
     assert table["has_lis"] and table["has_lia"]
-    for url in ["/api/lis", "/api/lia", "/api/iptm_d0", "/api/ipsae", "/api/ipsae2"]:
+    res = loaded_client.post("/api/compute", json={"score": "reactifpTM"})
+    assert {"reactifpTM", "reactifpTM_A_B", "reactifpTM_matrix"} <= set(
+        res.get_json()["columns_added"]
+    )
+
+    for url in [
+        "/api/lis",
+        "/api/lia",
+        "/api/iptm_d0",
+        "/api/ipsae",
+        "/api/ipsae2",
+        "/api/reactifptm",
+    ]:
         payload = loaded_client.get(f"{url}?index=0").get_json()
         assert payload["chain_ids"] == ["A", "B"], url
         assert len(payload["lis"]) == 2, url
@@ -586,7 +599,7 @@ def test_export_plots_matrices_and_errors(client, tmp_path, monkeypatch):
     counts = client.post("/api/export_plots").get_json()["counts"]
     assert counts["PAE"] == 5 and counts["LIS"] == counts["ipSAE"] == 0
 
-    for score in ("LIS_LIA", "iptm_d0", "ipSAE2"):
+    for score in ("LIS_LIA", "iptm_d0", "ipSAE2", "reactifpTM"):
         assert client.post("/api/compute", json={"score": score}).status_code == 200
     flask_app.STATE.af_data.df.loc[0, "data_file"] = "/does/not/exist.json"
     res = client.post("/api/export_plots").get_json()
@@ -599,6 +612,7 @@ def test_export_plots_matrices_and_errors(client, tmp_path, monkeypatch):
         "ipTM_d0": 5,
         "ipSAE": 5,
         "ipSAE2": 5,
+        "reactifpTM": 5,
     }
     assert len(res["errors"]) == 1 and "M0 PAE" in res["errors"][0]
 

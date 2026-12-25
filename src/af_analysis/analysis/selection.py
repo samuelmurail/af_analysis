@@ -35,3 +35,9 @@ TOKEN_SEL_PDOCKQ = (
 TOKEN_SEL_IPLDDT = f"({PROTEIN_SEL} and name CB) or (resname GLY and name CA) or ({NA_SEL} and name P)  or ions or (not {PROTEIN_SEL} and not {NA_SEL} and noh)"
 # mpDockQ counts contacts between protein chains only.
 TOKEN_SEL_MPDOCKQ = f"({PROTEIN_SEL} and name CB) or (resname GLY and name CA)"
+# reactifpTM measures contacts between the Cbeta of the residues (the Calpha
+# of a glycine) and the C1' of the nucleotides.
+TOKEN_SEL_REACTIFPTM = (
+    f"({PROTEIN_SEL} and name CB) or (resname GLY and name CA)"
+    f" or ({NA_SEL} and name C1') or (not {PROTEIN_SEL} and not {NA_SEL} and noh)"
+)

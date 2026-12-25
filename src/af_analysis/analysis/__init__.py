@@ -14,6 +14,7 @@ Every function of this package is also available directly as
 - `iptm`: `ipTM_d0` and `ipSAE`,
 - `iptm_interface`: `ipTM_d0_interface`,
 - `ipsae2`: `ipSAE2`,
+- `reactifptm`: `reactifpTM`,
 - `plddt`: `iplddt` and `chain_plddt`,
 - `ftdmp`: the scores of the external ftdmp program,
 - `pipeline`: `compute`, which runs several scores in a single pass over the
@@ -41,6 +42,7 @@ from . import (  # noqa: F401
     pae,
     pipeline,
     plddt,
+    reactifptm,
     selection,
     utils,
 )
@@ -94,6 +96,11 @@ from .pae import (  # noqa: F401
 )
 from .pipeline import compute  # noqa: F401
 from .plddt import chain_plddt, compute_iplddt, iplddt  # noqa: F401
+from .reactifptm import (  # noqa: F401
+    compute_reactifptm_values,
+    reactifpTM,
+    reactifptm_d0,
+)
 from .selection import (  # noqa: F401
     AA_RESNAMES,
     DNA_RESNAMES,
@@ -105,6 +112,7 @@ from .selection import (  # noqa: F401
     TOKEN_SEL_IPLDDT,
     TOKEN_SEL_MPDOCKQ,
     TOKEN_SEL_PDOCKQ,
+    TOKEN_SEL_REACTIFPTM,
 )
 from .utils import (  # noqa: F401
     _flatten_1d,
@@ -128,6 +136,7 @@ __all__ = [
     "TOKEN_SEL_IPLDDT",
     "TOKEN_SEL_MPDOCKQ",
     "TOKEN_SEL_PDOCKQ",
+    "TOKEN_SEL_REACTIFPTM",
     "cLIS_matrix",
     "chain_plddt",
     "compute",
@@ -143,6 +152,7 @@ __all__ = [
     "compute_mpdockQ",
     "compute_pdockQ",
     "compute_pdockQ2",
+    "compute_reactifptm_values",
     "extract_fields_file",
     "extract_ftdmp",
     "extract_pae_json",
@@ -162,5 +172,7 @@ __all__ = [
     "pairs_to_columns",
     "pdockq2",
     "protein_d0",
+    "reactifpTM",
+    "reactifptm_d0",
     "read_ftdmp_raw_score",
 ]

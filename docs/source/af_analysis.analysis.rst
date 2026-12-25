@@ -68,6 +68,14 @@ af\_analysis.analysis.ipsae2 module
    :undoc-members:
    :show-inheritance:
 
+af\_analysis.analysis.reactifptm module
+----------------------------------------
+
+.. automodule:: af_analysis.analysis.reactifptm
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
 af\_analysis.analysis.plddt module
 ------------------------------------
 

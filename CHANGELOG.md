@@ -4,6 +4,19 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- `analysis.reactifpTM()` computes the
+  [reactifpTM](https://github.com/hlasimpk/reactifptm) score of every model:
+  actifpTM approximated from the point PAE matrix and the contacts of the
+  model, so it can be computed on the output of any predictor and not only on
+  ColabFold results. Adds the model score `reactifpTM`, the directional
+  `reactifpTM_<chain 1>_<chain 2>` score of every ordered pair of chains and
+  the chain matrix `reactifpTM_matrix`. Scores were checked against the
+  reference implementation on all the test datasets. The score is also
+  available from the GUI, with a configurable contact distance, and its
+  matrix can be displayed and exported like the other score matrices.
+
 ## [0.3.0] - 2026-12-25
 
 ### Added

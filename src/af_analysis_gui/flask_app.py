@@ -40,6 +40,11 @@ _MATRIX_PANELS = {
     "iptm_d0": ("ipTM d0", ("ipTM_d0_matrix",), "has_iptm_d0_matrix"),
     "ipsae": ("ipSAE", ("ipSAE_matrix",), "has_ipsae_matrix"),
     "ipsae2": ("ipSAE2", ("ipSAE2_matrix",), "has_ipsae2_matrix"),
+    "reactifptm": (
+        "reactifpTM",
+        ("reactifpTM_matrix",),
+        "has_reactifptm_matrix",
+    ),
 }
 
 
@@ -323,7 +328,8 @@ def _pae_warning(data):
         message = "No PAE file was found in the results."
     message += (
         " The PAE plot and the scores computed from it (pdockq2, LIS/LIA,"
-        " ipTM_d0, ipSAE, ipSAE2, PAE matrix) are not available"
+        " ipTM_d0, ipSAE, ipSAE2, reactifpTM, PAE matrix) are not"
+        " available"
     )
     hint = NO_PAE_HINTS.get(getattr(data, "format", None))
     return f"{message}: {hint}." if hint else f"{message}."
@@ -720,6 +726,7 @@ _SCORES = {
     "iptm_d0": {"ipTM_d0": (), "ipSAE": ("pae_cutoff",)},
     "ipSAE2": {"ipSAE2": ("pae_cutoff",)},
     "iptm_d0_interface": {"ipTM_d0_interface": ()},
+    "reactifpTM": {"reactifpTM": ("dist_cutoff",)},
     "iplddt": {"iplddt": ()},
     "chain_plddt": {"chain_plddt": ()},
     "PAE_matrix": {"PAE_matrix": ()},

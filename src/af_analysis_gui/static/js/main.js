@@ -13,12 +13,13 @@ const MATRIX_PANELS = {
   iptm_d0_matrix:   { api: 'iptm_d0',  option: 'opt-iptm-d0',  flag: 'has_iptm_d0_matrix' },
   ipsae_matrix:     { api: 'ipsae',    option: 'opt-ipsae',    flag: 'has_ipsae_matrix' },
   ipsae2_matrix:    { api: 'ipsae2',   option: 'opt-ipsae2',   flag: 'has_ipsae2_matrix' },
+  reactifptm_matrix: { api: 'reactifptm', option: 'opt-reactifptm', flag: 'has_reactifptm_matrix' },
 };
 
 // Scores the Compute dialog can run, each with a `compute-<id>` checkbox.
 const COMPUTABLE_SCORES = [
   'pdockq', 'mpdockq', 'pdockq2', 'LIS_LIA', 'iptm_d0', 'ipSAE2',
-  'iptm_d0_interface', 'iplddt', 'chain_plddt', 'PAE_matrix',
+  'iptm_d0_interface', 'reactifpTM', 'iplddt', 'chain_plddt', 'PAE_matrix',
 ];
 
 // Track the last rendered plot type so we only restore zoom when staying on the same type.
@@ -843,10 +844,12 @@ function initEvents() {
       const liaDistCutoff  = parseFloat(document.getElementById('lia-dist-cutoff')?.value  ?? 8);
       const ipsaePaeCutoff = parseFloat(document.getElementById('ipsae-pae-cutoff')?.value ?? 10);
       const ipsae2PaeCutoff = parseFloat(document.getElementById('ipsae2-pae-cutoff')?.value ?? 10);
+      const reactifptmDistCutoff = parseFloat(document.getElementById('reactifptm-dist-cutoff')?.value ?? 8);
       const params = {
         LIS_LIA: { pae_cutoff: lisPaeCutoff, dist_cutoff: liaDistCutoff },
         iptm_d0: { pae_cutoff: ipsaePaeCutoff },
         ipSAE2:  { pae_cutoff: ipsae2PaeCutoff },
+        reactifpTM: { dist_cutoff: reactifptmDistCutoff },
       };
       // All the scores go in one request: the server reads the PAE matrix and
       // the structure of each model once, whatever the number of scores.

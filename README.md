@@ -47,6 +47,7 @@ Existing tools often require separate scripts for calculating various quality me
   * pDockQ2
   * LIS score (cLIS and iLIS scores)
   * ipSAE and ipSAE2 (and the ipTM matrix derived from PAE)
+  * reactifpTM
 * Visualize predicted protein models.
 * Cluster generated models to identify diverse conformations.
 * Select the best models based on defined criteria.
@@ -155,6 +156,14 @@ analysis.pdockq2(my_data)
 ```python
 analysis.ipSAE2(my_data)
 analysis.ipSAE2(my_data, selections={"CDRs": "chain B and resid 23:35 50:58"})
+```
+
+* [reactifpTM][reactifptm] approximates actifpTM from the point PAE matrix and
+  the contacts of the model, so it can be computed on the output of any
+  predictor and not only on ColabFold results:
+
+```python
+analysis.reactifpTM(my_data)
 ```
 
 ### Docking Analysis
@@ -361,6 +370,7 @@ This project is licensed under the GNU General Public License version 2 - see th
 [LIS]: https://doi.org/10.1101/2024.02.19.580970 "Kim A.R. *et al.* Enhanced protein-protein interaction discovery via AlphaFold-Multimer. *bioRxiv* (2024)."
 [ipsae]: https://doi.org/10.1101/2025.02.10.637595 "Dunbrack R.L. Jr. Rēs ipSAE loquuntur: what's wrong with AlphaFold's ipTM score and how to fix it. *bioRxiv* (2025)."
 [ipsae2]: https://doi.org/10.64898/2026.11.02.763449 "Dunbrack R.L. Jr. Rēs ipSAE adhūc loquuntur: what the directionality of predicted aligned error in cofolding models can tell us about scoring diverse molecular complexes. *bioRxiv* (2026)."
+[reactifptm]: https://doi.org/10.1093/bioinformatics/btag862 "Simpkin A.J., Johnson E.J. & Rigden D.J. ReactifpTM: an accessible reimplementation of actifpTM. *Bioinformatics* **42**, btag862 (2026)."
 
 
 ## TODO

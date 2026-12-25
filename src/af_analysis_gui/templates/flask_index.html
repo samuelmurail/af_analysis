@@ -135,6 +135,7 @@
               <option value="iptm_d0_matrix" id="opt-iptm-d0" style="display:none">ipTM d0 matrix</option>
               <option value="ipsae_matrix" id="opt-ipsae" style="display:none">ipSAE matrix</option>
               <option value="ipsae2_matrix" id="opt-ipsae2" style="display:none">ipSAE2 matrix</option>
+              <option value="reactifptm_matrix" id="opt-reactifptm" style="display:none">reactifpTM matrix</option>
               <option value="mds" id="opt-mds" style="display:none">MDS scatter</option>
               <option value="dendrogram" id="opt-dendro" style="display:none">Dendrogram</option>
             </select>
@@ -289,6 +290,19 @@
               <input class="form-check-input" type="checkbox" id="compute-iptm_d0_interface" />
               <label class="form-check-label" for="compute-iptm_d0_interface"
                 title="ipTM_d0 restricted to the residues of the interface">ipTM d0 interface</label>
+            </div>
+            <div class="form-check mt-2">
+              <input class="form-check-input" type="checkbox" id="compute-reactifpTM" />
+              <label class="form-check-label" for="compute-reactifpTM"
+                title="actifpTM approximated from the point PAE matrix and the contacts of the model">reactifpTM</label>
+            </div>
+            <div class="ms-4 mt-1 d-flex gap-3 flex-wrap">
+              <label class="d-flex align-items-center gap-1 small text-muted" title="Contact distance for reactifpTM">
+                Contact:
+                <input type="range" id="reactifptm-dist-cutoff" min="4" max="20" step="0.5" value="8" style="width:80px;"
+                  oninput="document.getElementById('reactifptm-dist-cutoff-val').textContent = parseFloat(this.value).toFixed(1) + ' \u00c5'">
+                <span id="reactifptm-dist-cutoff-val" style="min-width:40px;">8.0 &#197;</span>
+              </label>
             </div>
           </div>
           <div class="mb-3">
