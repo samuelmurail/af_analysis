@@ -55,6 +55,11 @@ All notable changes to this project are documented in this file.
 
 ### Fixed
 
+- Docs: every reference of the user guide and of the README now carries the
+  article title, journal, volume and year, checked against Crossref. The
+  Chai-1 DOI dropped the `v2` version suffix, which is not part of a DOI, the
+  ipSAE title is spelled "Rēs ipSAE loquuntur" as published, and the
+  references cited twice no longer show Sphinx backlinks `(1,2)`.
 - GUI: loading results whose models have no PAE file now shows a warning
   banner under the toolbar, naming what is unavailable (the PAE plot and the
   scores computed from it) and, for Boltz and Chai-1, what the program writes

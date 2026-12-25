@@ -7,17 +7,7 @@ Importing Alphafold Data
 Supported formats
 -----------------
 
-The ``af_analysis`` package supports the following file formats for input data:
-
-- Alphafold 2 [#AF2]_ and 3 [#AF3]_ 
-- ColabFold [#ColabFold]_
-- AlphaPulldown [#AlphaPulldown]_
-
-Importing procedure
--------------------
-
-Create the ``Data`` object, giving the path of the directory containing the results of the AlphaFold results. `af_analysis`
-supports reading the following directory formats:
+The ``af_analysis`` package reads the results of:
 
 - Alphafold 2 [#AF2]_
 - Alphafold 3 [#AF3]_
@@ -27,6 +17,12 @@ supports reading the following directory formats:
 - Boltz1 and Boltz-2 [#Boltz1]_ [#Boltz2]_
 - Protenix [#Protenix]_
 - MassiveFold [#MassiveFold]_
+
+Importing procedure
+-------------------
+
+Create the ``Data`` object, giving the path of the directory containing the
+results:
 
 
 .. code-block:: python
@@ -154,7 +150,7 @@ interface residues (:math:`\overline{plDDT_{interface}}`).
 Implementation was inspired from `https://gitlab.com/ElofssonLab/FoldDock/-/blob/main/src/pdockq.py <https://gitlab.com/ElofssonLab/FoldDock/-/blob/main/src/pdockq.py>`_.
 
 
-The ``pdockq()`` function calculates the pDockq [#pdockq1]_ score for each model in the dataframe.
+The ``pdockq()`` function calculates the pDockq score for each model in the dataframe.
 The pDockq score ranges from 0 to 1, with higher scores indicating better model quality.
 
 .. math::
@@ -658,19 +654,35 @@ If you use the code of this package, please cite:
 References
 ==========
 
-.. [#AF2] `Jumper et al. Nature (2021) doi: 10.1038/s41586-021-03819-2 <https://www.nature.com/articles/s41586-021-03819-2>`_
-.. [#AF3] `Abramson et al. Nature (2024) doi: 10.1038/s41586-024-07487-w <https://www.nature.com/articles/s41586-024-07487-w>`_
-.. [#ColabFold] `Mirdita et al. Nat Methods (2022) doi: 10.1038/s41592-022-01488-1 <https://www.nature.com/articles/s41592-022-01488-1>`_
-.. [#AlphaPulldown] `Yu et al. Bioinformatics (2023) doi: 10.1093/bioinformatics/btac749 <https://doi.org/10.1093/bioinformatics/btac749>`_
-.. [#Chai1] `Chai Discovery et al. bioRxiv (2024) doi: 10.1101/2024.10.10.615955v2 <https://doi.org/10.1101/2024.10.10.615955v2>`_
-.. [#Boltz1] `Wohlwend et al. bioRxiv (2024) doi: 10.1101/2024.11.19.624167 <https://doi.org/10.1101/2024.11.19.624167>`_
-.. [#Boltz2] `Passaro et al. bioRxiv (2025) doi: 10.1101/2025.06.14.659707 <https://doi.org/10.1101/2025.06.14.659707>`_
-.. [#Protenix] `Chen et al. bioRxiv (2025) doi: 10.1101/2025.01.08.631967 <https://doi.org/10.1101/2025.01.08.631967>`_
-.. [#pdockq1] `Bryant et al. Nat Commun (2022) doi: 10.1038/s41467-022-28865-w <https://www.nature.com/articles/s41467-022-28865-w>`_
-.. [#mpdockq] `Bryant et al. Nat Commun (2022) doi: 10.1038/s41467-022-33729-4 <https://www.nature.com/articles/s41467-022-33729-4>`_
-.. [#pdockq2] `Zhu et al. Bioinformatics (2023) doi: 10.1093/bioinformatics/btad424 <https://academic.oup.com/bioinformatics/article/39/7/btad424/7219714>`_
-.. [#LIS] `Kim et al. bioRxiv (2024) doi: 10.1101/2024.02.19.580970 <https://www.biorxiv.org/content/10.1101/2024.02.19.580970v1>`_
-.. [#AFM] `Evans et al. bioRxiv (2021) doi: 10.1101/2021.10.04.463034 <https://www.biorxiv.org/content/10.1101/2021.10.04.463034v2>`_
-.. [#ipSAE] `Dunbrack. bioRxiv (2025) doi: 10.1101/2025.02.10.637595 <https://doi.org/10.1101/2025.02.10.637595>`_
-.. [#ipSAE2] `Dunbrack. bioRxiv (2026) doi: 10.64898/2026.11.02.763449 <https://doi.org/10.64898/2026.11.02.763449>`_
-.. [#MassiveFold] `Raouraoua et al. Nat Comput Sci (2024) doi: 10.1038/s43588-024-00714-4 <https://doi.org/10.1038/s43588-024-00714-4>`_
+.. [#AF2] Jumper J. *et al.* Highly accurate protein structure prediction with AlphaFold. *Nature* **596**, 583-589 (2021).
+   `doi:10.1038/s41586-021-03819-2 <https://doi.org/10.1038/s41586-021-03819-2>`_
+.. [#AF3] Abramson J. *et al.* Accurate structure prediction of biomolecular interactions with AlphaFold 3. *Nature* **630**, 493-500 (2024).
+   `doi:10.1038/s41586-024-07487-w <https://doi.org/10.1038/s41586-024-07487-w>`_
+.. [#ColabFold] Mirdita M. *et al.* ColabFold: making protein folding accessible to all. *Nature Methods* **19**, 679-682 (2022).
+   `doi:10.1038/s41592-022-01488-1 <https://doi.org/10.1038/s41592-022-01488-1>`_
+.. [#AlphaPulldown] Yu D. *et al.* AlphaPulldown - a python package for protein-protein interaction screens using AlphaFold-Multimer. *Bioinformatics* **39**, btac749 (2023).
+   `doi:10.1093/bioinformatics/btac749 <https://doi.org/10.1093/bioinformatics/btac749>`_
+.. [#Chai1] Chai Discovery. Chai-1: decoding the molecular interactions of life. *bioRxiv* (2024).
+   `doi:10.1101/2024.10.10.615955 <https://doi.org/10.1101/2024.10.10.615955>`_
+.. [#Boltz1] Wohlwend J. *et al.* Boltz-1: democratizing biomolecular interaction modeling. *bioRxiv* (2024).
+   `doi:10.1101/2024.11.19.624167 <https://doi.org/10.1101/2024.11.19.624167>`_
+.. [#Boltz2] Passaro S. *et al.* Boltz-2: towards accurate and efficient binding affinity prediction. *bioRxiv* (2025).
+   `doi:10.1101/2025.06.14.659707 <https://doi.org/10.1101/2025.06.14.659707>`_
+.. [#Protenix] Chen X. *et al.* Protenix - advancing structure prediction through a comprehensive AlphaFold3 reproduction. *bioRxiv* (2025).
+   `doi:10.1101/2025.01.08.631967 <https://doi.org/10.1101/2025.01.08.631967>`_
+.. [#pdockq1] Bryant P., Pozzati G. & Elofsson A. Improved prediction of protein-protein interactions using AlphaFold2. *Nature Communications* **13**, 1265 (2022).
+   `doi:10.1038/s41467-022-28865-w <https://doi.org/10.1038/s41467-022-28865-w>`_
+.. [#mpdockq] Bryant P. *et al.* Predicting the structure of large protein complexes using AlphaFold and Monte Carlo tree search. *Nature Communications* **13**, 6028 (2022).
+   `doi:10.1038/s41467-022-33729-4 <https://doi.org/10.1038/s41467-022-33729-4>`_
+.. [#pdockq2] Zhu W., Shenoy A., Kundrotas P. & Elofsson A. Evaluation of AlphaFold-Multimer prediction on multi-chain protein complexes. *Bioinformatics* **39**, btad424 (2023).
+   `doi:10.1093/bioinformatics/btad424 <https://doi.org/10.1093/bioinformatics/btad424>`_
+.. [#LIS] Kim A.R. *et al.* Enhanced protein-protein interaction discovery via AlphaFold-Multimer. *bioRxiv* (2024).
+   `doi:10.1101/2024.02.19.580970 <https://doi.org/10.1101/2024.02.19.580970>`_
+.. [#AFM] Evans R. *et al.* Protein complex prediction with AlphaFold-Multimer. *bioRxiv* (2021).
+   `doi:10.1101/2021.10.04.463034 <https://doi.org/10.1101/2021.10.04.463034>`_
+.. [#ipSAE] Dunbrack R.L. Jr. Rēs ipSAE loquuntur: what's wrong with AlphaFold's ipTM score and how to fix it. *bioRxiv* (2025).
+   `doi:10.1101/2025.02.10.637595 <https://doi.org/10.1101/2025.02.10.637595>`_
+.. [#ipSAE2] Dunbrack R.L. Jr. Rēs ipSAE adhūc loquuntur: what the directionality of predicted aligned error in cofolding models can tell us about scoring diverse molecular complexes. *bioRxiv* (2026).
+   `doi:10.64898/2026.11.02.763449 <https://doi.org/10.64898/2026.11.02.763449>`_
+.. [#MassiveFold] Raouraoua N. *et al.* MassiveFold: unveiling AlphaFold's hidden potential with optimized and parallelized massive sampling. *Nature Computational Science* **4**, 824-828 (2024).
+   `doi:10.1038/s43588-024-00714-4 <https://doi.org/10.1038/s43588-024-00714-4>`_

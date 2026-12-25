@@ -13,9 +13,9 @@ def ipTM_d0(data):
     Implementation is based on the ipTM_d0 function from the IPSAE package
     https://github.com/DunbrackLab/IPSAE/blob/main/ipsae.py
 
-    Cite:
-    .. [1] Dunbrack RL Jr. "Rēs ipSAE loquunt: What’s wrong with AlphaFold’s
-    ipTM score and how to fix it" bioRxiv (2025).
+    Cite: Dunbrack RL Jr. "Rēs ipSAE loquuntur: What's wrong with AlphaFold's
+    ipTM score and how to fix it", bioRxiv (2025),
+    `doi:10.1101/2025.02.10.637595 <https://doi.org/10.1101/2025.02.10.637595>`_.
 
     Parameters
     ----------
@@ -124,9 +124,9 @@ def ipSAE(data, pae_cutoff=10.0):
     Implementation is based on the ipTM_d0 function from the IPSAE package
     https://github.com/DunbrackLab/IPSAE/blob/main/ipsae.py
 
-    Cite:
-    .. [1] Dunbrack RL Jr. Rēs ipSAE loquunt: What\'s wrong with AlphaFold\'s
-    ipTM score and how to fix it bioRxiv (2025).
+    Cite: Dunbrack RL Jr. "Rēs ipSAE loquuntur: What's wrong with AlphaFold's
+    ipTM score and how to fix it", bioRxiv (2025),
+    `doi:10.1101/2025.02.10.637595 <https://doi.org/10.1101/2025.02.10.637595>`_.
 
     Parameters
     ----------

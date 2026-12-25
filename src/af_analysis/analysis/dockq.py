@@ -107,7 +107,9 @@ def compute_mpdockQ(coor, cutoff=8.0, L=0.728, x0=309.375, k=0.098, b=0.262):
     cutoff : float
         Distance under which two CB atoms (CA for glycines) are in contact.
     L, x0, k, b : float
-        Parameters of the sigmoid, fitted in [2]_.
+        Parameters of the sigmoid, fitted by Bryant et al. (2022),
+        `doi:10.1038/s41467-022-33729-4
+        <https://doi.org/10.1038/s41467-022-33729-4>`_.
 
     Returns
     -------
