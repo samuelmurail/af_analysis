@@ -353,6 +353,7 @@ This project is licensed under the GNU General Public License version 2 - see th
 * Kim A.R. *et al.* Enhanced protein-protein interaction discovery via AlphaFold-Multimer. *bioRxiv* (2024). doi: [10.1101/2024.02.19.580970][LIS]
 * Dunbrack R.L. Jr. Rēs ipSAE loquuntur: what's wrong with AlphaFold's ipTM score and how to fix it. *bioRxiv* (2025). doi: [10.1101/2025.02.10.637595][ipsae]
 * Dunbrack R.L. Jr. Rēs ipSAE adhūc loquuntur: what the directionality of predicted aligned error in cofolding models can tell us about scoring diverse molecular complexes. *bioRxiv* (2026). doi: [10.64898/2026.11.02.763449][ipsae2]
+* Simpkin A.J., Johnson E.J. & Rigden D.J. ReactifpTM: an accessible reimplementation of actifpTM. *Bioinformatics* **42**, btag862 (2026). doi: [10.1093/bioinformatics/btag862][reactifptm]
 
 [AF2]: https://doi.org/10.1038/s41586-021-03819-2 "Jumper J. *et al.* Highly accurate protein structure prediction with AlphaFold. *Nature* **596**, 583-589 (2021)."
 [AF3]: https://doi.org/10.1038/s41586-024-07487-w "Abramson J. *et al.* Accurate structure prediction of biomolecular interactions with AlphaFold 3. *Nature* **630**, 493-500 (2024)."
