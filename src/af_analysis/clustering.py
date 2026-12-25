@@ -1,19 +1,15 @@
 import seaborn as sns
 import numpy as np
 import matplotlib.pyplot as plt
-import MDAnalysis as mda
 import scipy.cluster.hierarchy  # import linkage, dendrogram, fcluster
+import scipy.spatial.distance
 import sklearn.manifold
 import sklearn.decomposition
-from MDAnalysis.analysis import align, diffusionmap, pca
-from MDAnalysis.coordinates.memory import MemoryReader
 import pandas as pd
 import pdb_cpp
 import inspect
 import logging
-import os
-import shutil
-import tempfile
+import re
 from collections import Counter
 from tqdm.auto import tqdm
 
@@ -51,41 +47,30 @@ def _precomputed_mds(n_components=2):
     return sklearn.manifold.MDS(**kwargs)
 
 
-def read_numerous_pdb(pdb_files, batch_size=1000):
-    """Read a large number of PDB files in batches and combine
-    them into a single MDAnalysis Universe.
+class SelectionError(ValueError):
+    """Raised when an atom selection is invalid or does not match any atom."""
 
-    Discussed in:
-    https://github.com/MDAnalysis/mdanalysis/issues/4590
+
+def read_numerous_pdb(pdb_files):
+    """Read structure files and combine them into a single multi-model `Coor`.
 
     Parameters
     ----------
     pdb_files : list of str
-        List of file paths to the PDB files to be read.
-    batch_size : int, optional
-        Number of PDB files to read in each batch. Default is 1000.
+        List of file paths to the PDB or mmCIF files to be read. All files must
+        contain the same atoms, in the same order.
 
     Returns
     -------
-    MDAnalysis.Universe
-        A single MDAnalysis Universe containing the combined frames from all the PDB files.
-
-    Notes
-    -----
-    - This function reads PDB files in batches to avoid memory issues.
-    - Each batch of PDB files is loaded into a temporary Universe, and the positions of each frame
-      are stored in a list.
-    - The list of frames is then converted into a numpy array and used to create a new Universe with
-      a MemoryReader, combining all the frames.
+    pdb_cpp.Coor
+        A single object containing one model per structure file.
 
     Example
     -------
     >>> pdb_files = ['file1.pdb', 'file2.pdb', ...]
-    >>> combined_universe = read_numerous_pdb(pdb_files, batch_size=1000)
-    >>> print(combined_universe)
+    >>> coor = read_numerous_pdb(pdb_files)
+    >>> print(coor.model_num)
     """
-
-    all_frames = []
 
     # Strip any spurious surrounding quotes that can appear when paths were
     # loaded from a CSV produced by tools that include Python string delimiters.
@@ -101,43 +86,22 @@ def read_numerous_pdb(pdb_files, batch_size=1000):
         for f in pdb_files
     ]
 
-    if any([pdb.endswith("cif") for pdb in pdb_files]):
-        model = pdb_cpp.Coor(pdb_files[0])
-        for file in pdb_files[1:]:
-            local_model = pdb_cpp.Coor(file)
-            assert (
-                model.len == local_model.len
-            ), "Different number of atoms between the pdb files"
-            model.add_Model(local_model.models[0])
-        # Write to a private temporary file and load all frames in memory so
-        # the file can be removed (avoids clobbering ./tmp.pdb and races
-        # between concurrent clusterings).
-        tmp_dir = tempfile.mkdtemp(prefix="af_analysis_")
-        tmp_pdb = os.path.join(tmp_dir, "models.pdb")
-        try:
-            model.write(tmp_pdb)
-            u = mda.Universe(tmp_pdb, tmp_pdb)
-            u.transfer_to_memory()
-        finally:
-            shutil.rmtree(tmp_dir, ignore_errors=True)
-        return u
+    coor = None
+    for file in tqdm(pdb_files, desc="reading_pdb", total=len(pdb_files)):
+        local_coor = pdb_cpp.Coor(file)
+        if local_coor.len == 0:
+            raise ValueError(f"No atom could be read from {file}")
+        if coor is None:
+            coor = local_coor
+            continue
+        if local_coor.len != coor.len:
+            raise ValueError(
+                f"Different number of atoms between {pdb_files[0]} ({coor.len}) "
+                f"and {file} ({local_coor.len})"
+            )
+        coor.add_Model(local_coor.models[0])
 
-    for i in tqdm(
-        range(0, len(pdb_files), batch_size),
-        desc="reading_pdb",
-        total=(len(pdb_files) + batch_size - 1) // batch_size,
-    ):
-        local_u = mda.Universe(pdb_files[0], pdb_files[i : i + batch_size])
-        for ts in local_u.trajectory:
-            all_frames.append(ts.positions.copy())
-        del local_u
-
-    # print("Convert to numpy")
-    frames_array = np.array(all_frames)
-    del all_frames
-
-    # print(frames_array.shape)
-    return mda.Universe(pdb_files[0], frames_array, format=MemoryReader, order="fac")
+    return coor
 
 
 def scale(rms, d0=8.5):
@@ -166,22 +130,50 @@ def scale(rms, d0=8.5):
     return rms_scale
 
 
-def _check_selection(universe, selection, label):
-    """Raise a `MDAnalysis.SelectionError` if a selection is invalid or empty.
+def _select_indices(coor, selection, label):
+    """Return the atom indices of a selection.
 
-    An empty selection is not an error for MDAnalysis, but would give null
-    distances between all models.
+    `chainID` and `segid`, the keywords of the MDAnalysis selection language
+    used by previous versions, are accepted as synonyms of `chain`.
+
+    Raises a `SelectionError` if the selection is invalid or empty, as an empty
+    selection would give null distances between all models.
     """
     try:
-        n_atoms = universe.select_atoms(selection).n_atoms
-    except mda.SelectionError as exc:
-        raise mda.SelectionError(
-            f"Invalid {label} selection '{selection}': {exc}"
-        ) from exc
-    if n_atoms == 0:
-        raise mda.SelectionError(
+        indices = coor.get_index_select(
+            re.sub(r"\b(chainID|segid)\b", "chain", selection)
+        )
+    except (RuntimeError, ValueError) as exc:
+        raise SelectionError(f"Invalid {label} selection '{selection}': {exc}") from exc
+    if len(indices) == 0:
+        raise SelectionError(
             f"The {label} selection '{selection}' does not match any atom"
         )
+    return np.asarray(indices)
+
+
+def _superpose(xyz, indices):
+    """Superpose all models on the first one, using the Kabsch algorithm.
+
+    Parameters
+    ----------
+    xyz : numpy.ndarray
+        Coordinates, of shape (n_models, n_atoms, 3).
+    indices : numpy.ndarray
+        Indices of the atoms used for the superposition.
+
+    Returns
+    -------
+    numpy.ndarray
+        The superposed coordinates of all atoms.
+    """
+    selected = xyz[:, indices]
+    centers = selected.mean(axis=1, keepdims=True)
+    centered = selected - centers
+    u, _, vt = np.linalg.svd(centered.transpose(0, 2, 1) @ centered[0])
+    # Avoid improper rotations (mirror images).
+    u[:, :, 2] *= np.sign(np.linalg.det(u @ vt))[:, None]
+    return (xyz - centers) @ (u @ vt) + centers[0]
 
 
 def compute_distance_matrix(
@@ -191,7 +183,8 @@ def compute_distance_matrix(
 ):
     """Compute distance matrix.
 
-    This function computes the distance matrix of the different peptide chains.
+    This function superposes all models on the first one, and computes the RMSD between all
+    pairs of models. Selections use the `pdb_cpp` syntax, e.g. `"backbone and chain A"`.
 
     Parameters
     ----------
@@ -204,8 +197,8 @@ def compute_distance_matrix(
 
     Returns
     -------
-    None
-        The function modifies the input DataFrame by appending the DistanceMatrix column, but does not return a value.
+    tuple
+        The RMSD matrix (`numpy.ndarray`), and the superposed models (`pdb_cpp.Coor`, one model per file).
     """
 
     if align_selection is None and distance_selection is None:
@@ -216,24 +209,35 @@ def compute_distance_matrix(
     elif distance_selection is None:
         distance_selection = align_selection
 
-    u = read_numerous_pdb(pdb_files)
-    assert u.trajectory.n_frames == len(
+    coor = read_numerous_pdb(pdb_files)
+    assert coor.model_num == len(
         pdb_files
-    ), f"Number of frames {u.trajectory.n_frames} different from number of files {len(pdb_files)}"
+    ), f"Number of models {coor.model_num} different from number of files {len(pdb_files)}"
 
-    _check_selection(u, align_selection, "align")
-    _check_selection(u, distance_selection, "distance")
+    align_indices = _select_indices(coor, align_selection, "align")
+    distance_indices = _select_indices(coor, distance_selection, "distance")
 
     logger.info("align structures")
-    align.AlignTraj(u, u, select=align_selection, in_memory=True).run(verbose=True)
+    xyz = _superpose(
+        np.array([model.xyz for model in coor.models], dtype=float), align_indices
+    )
+    # `coor.models` returns copies: coordinates are set through the active model.
+    for i, model_xyz in enumerate(xyz):
+        coor.active_model = i
+        coor.xyz = model_xyz
+    coor.active_model = 0
 
     logger.info("Compute distance Matrix")
-    matrix = diffusionmap.DistanceMatrix(
-        u,
-        select=distance_selection,
-    ).run(verbose=True)
+    # The RMSD is the euclidean distance between the flattened coordinates,
+    # divided by the square root of the number of atoms.
+    distances = scipy.spatial.distance.pdist(
+        xyz[:, distance_indices].reshape(len(xyz), -1)
+    )
+    matrix = scipy.spatial.distance.squareform(
+        distances / np.sqrt(len(distance_indices))
+    )
 
-    return matrix.results.dist_matrix, u
+    return matrix, coor
 
 
 def hierarchical(
@@ -282,11 +286,23 @@ def hierarchical(
         Whether to compute Multidimensional scaling coordinates from the distance matrix (default is `True`).
     rmsd_scale : bool, optional
         Whether to scale the RMS values using the `scale` function (default is `False`).
+    return_universe : bool, optional
+        Whether to return the superposed models, as a dictionary
+        `{query: (pdb_cpp.Coor, [pdb files])}` (default is `False`).
+    return_distance_matrix : bool, optional
+        Whether to return the distance matrices, as a dictionary
+        `{query: numpy.ndarray}` (default is `False`).
 
     Returns
     -------
-    None
-        The function modifies the input DataFrame by appending the Cluster column, but does not return a value.
+    None, dict or tuple of dict
+        The function modifies the input DataFrame by appending the `cluster` column. It only returns
+        a value if `return_universe` and/or `return_distance_matrix` is `True`.
+
+    Notes
+    -----
+    Selections use the `pdb_cpp` syntax, e.g. `"backbone and chain A"`. `chainID` and `segid` are
+    accepted as synonyms of `chain`.
     """
 
     cluster_list = []
@@ -319,13 +335,13 @@ def hierarchical(
 
         logger.info("Read all structures")
         try:
-            dist_matrix, u = compute_distance_matrix(
+            dist_matrix, coor = compute_distance_matrix(
                 files,
                 align_selection=align_selection[pdb],
                 distance_selection=distance_selection[pdb],
             )
-        except mda.SelectionError as exc:
-            raise mda.SelectionError(f"{exc} (query: {pdb})") from exc
+        except SelectionError as exc:
+            raise SelectionError(f"{exc} (query: {pdb})") from exc
 
         if rmsd_scale:
             dist_matrix = 1 - scale(dist_matrix)
@@ -335,7 +351,7 @@ def hierarchical(
             dist_matrix = 0.5 * (dist_matrix + dist_matrix.T)
 
         if return_universe:
-            universes[pdb] = (u, list(files))
+            universes[pdb] = (coor, list(files))
         if return_distance_matrix:
             distance_matrices[pdb] = dist_matrix.copy()
 

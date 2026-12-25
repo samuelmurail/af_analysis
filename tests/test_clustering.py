@@ -165,3 +165,49 @@ def test_hierarchical_interleaved_queries_missing_pdb():
     ref_clusters = [ref_by_pdb.loc[p, "cluster"] for p in rows["pdb"]]
     assert same_new == (ref_clusters[0] == ref_clusters[1])
     assert missing_pdb not in df["pdb"].tolist()
+
+
+def test_distance_matrix_selections():
+    """Reference values were computed with MDAnalysis."""
+    data_path = os.path.join(TEST_FILE_PATH, "beta_amyloid_dimer_cf_1.5.5")
+    files = af_analysis.Data(data_path, verbose=False).df["pdb"].tolist()
+
+    matrix, coor = clustering.compute_distance_matrix(files)
+    assert coor.model_num == len(files) == 40
+    assert matrix.shape == (40, 40)
+    assert np.all(np.diag(matrix) == 0) and np.array_equal(matrix, matrix.T)
+    assert matrix.max() == pytest.approx(19.358536, abs=1e-4)
+
+    # The returned models are superposed: distances can be computed from them.
+    index = coor.get_index_select("backbone")
+    diff = coor.models[0].xyz[index] - coor.models[1].xyz[index]
+    rmsd = np.sqrt((diff**2).sum(axis=1).mean())
+    assert rmsd == pytest.approx(matrix[0, 1], abs=1e-4)
+
+    matrix, _ = clustering.compute_distance_matrix(
+        files, "backbone and chain A", "backbone and chain B"
+    )
+    assert matrix.max() == pytest.approx(31.309138, abs=1e-4)
+    # Keywords of the MDAnalysis syntax used by previous versions.
+    for keyword in ("chainID", "segid"):
+        synonym, _ = clustering.compute_distance_matrix(
+            files, f"backbone and {keyword} A", f"backbone and {keyword} B"
+        )
+        np.testing.assert_array_equal(synonym, matrix)
+
+
+def test_clustering_errors():
+    data_path = os.path.join(TEST_FILE_PATH, "af3_local_prot_pep_complex")
+    df = af_analysis.Data(data_path, format="AF3_local", verbose=False).df
+    files = df["pdb"].tolist()
+
+    with pytest.raises(clustering.SelectionError, match="Invalid align selection"):
+        clustering.compute_distance_matrix(files[:1], "backbon", "backbone")
+    with pytest.raises(clustering.SelectionError, match="Invalid align selection"):
+        clustering.compute_distance_matrix(files[:1], "(name CA", "backbone")
+    with pytest.raises(clustering.SelectionError, match="does not match any atom"):
+        clustering.compute_distance_matrix(files[:1], "backbone", "chain Z")
+    # Models of different queries do not have the same atoms.
+    one_per_query = df.groupby("query")["pdb"].first().tolist()
+    with pytest.raises(ValueError, match="Different number of atoms"):
+        clustering.read_numerous_pdb(one_per_query)

@@ -72,7 +72,8 @@ class AppState:
         self.lock = Lock()
         self.af_data: af_analysis.Data | None = None
         self.last_error = ""
-        self.cluster_universes: dict = {}  # {query: (universe, [pdb_files])}
+        # {query: (superposed pdb_cpp.Coor, [pdb_files])}
+        self.cluster_universes: dict = {}
 
 
 class _TqdmStream:
@@ -761,7 +762,6 @@ def api_cluster():
     import pandas as pd
     import tqdm as _tqdm_mod
     import af_analysis.clustering as _clust_mod
-    from MDAnalysis import SelectionError
 
     try:
         data = _require_data()
@@ -807,7 +807,7 @@ def api_cluster():
 
         if isinstance(universes, dict):
             STATE.cluster_universes = universes
-    except SelectionError as exc:
+    except _clust_mod.SelectionError as exc:
         _push_end_event()
         return jsonify({"error": str(exc), "details": traceback.format_exc()}), 400
     except Exception as exc:
@@ -932,7 +932,7 @@ def api_superpose():
     Query params: query=<str>  rows=<comma-separated int indices>
     """
     import pandas as pd
-    import MDAnalysis as mda
+    import pdb_cpp
 
     query = request.args.get("query", "")
     rows_str = request.args.get("rows", "")
@@ -954,7 +954,7 @@ def api_superpose():
             404,
         )
 
-    u, files = STATE.cluster_universes[query]
+    coor, files = STATE.cluster_universes[query]
 
     try:
         data = _require_data()
@@ -963,7 +963,7 @@ def api_superpose():
 
     df = data.df.reset_index(drop=True)
 
-    # Map row indices → frame indices in the universe.
+    # Map row indices → model indices in the superposed structures.
     frame_indices = []
     for row_idx in row_indices:
         if row_idx >= len(df):
@@ -979,17 +979,19 @@ def api_superpose():
     if not frame_indices:
         return jsonify({"error": "No valid frames found for specified rows"}), 404
 
-    # Write aligned frames as a multi-model PDB via a temp file (MDAnalysis PDB
-    # writer requires a real filename path — it cannot write to a StringIO).
+    # Write aligned frames as a multi-model PDB via a temp file (the
+    # pdb_cpp writer requires a real filename path).
     import tempfile, os
 
     tmp_fd, tmp_path = tempfile.mkstemp(suffix=".pdb")
     os.close(tmp_fd)
     try:
-        with mda.Writer(tmp_path, n_atoms=u.atoms.n_atoms, multiframe=True) as w:
-            for fi in frame_indices:
-                u.trajectory[fi]
-                w.write(u.atoms)
+        models = coor.models
+        selected = pdb_cpp.Coor()
+        for fi in frame_indices:
+            selected.add_Model(models[fi])
+        if not selected.write(tmp_path):
+            raise OSError(f"Could not write {tmp_path}")
         with open(tmp_path) as fh:
             pdb_text = fh.read()
     except Exception:

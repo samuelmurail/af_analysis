@@ -255,7 +255,10 @@ def test_compute_failure_is_reported(loaded_client):
     assert res.get_json()["error"] == "Computation failed"
 
 
-def test_cluster_and_superpose(loaded_client):
+def test_cluster_and_superpose(loaded_client, tmp_path):
+    import numpy as np
+    import pdb_cpp
+
     res = loaded_client.post(
         "/api/cluster", json={"threshold": 2.0, "rmsd_scale": False}
     )
@@ -271,6 +274,21 @@ def test_cluster_and_superpose(loaded_client):
     assert sup.status_code == 200
     assert sup.get_json()["n_frames"] == 3
     assert sup.get_json()["structure_text"].count("ENDMDL") == 3
+
+    # The written models are superposed, and in the requested order: their RMSD
+    # without any further superposition are the ones of the distance matrix.
+    order = [2, 0, 1]
+    rows = ",".join(str(first["points"][i]["row"]) for i in order)
+    sup = loaded_client.get(f"/api/superpose?query={first['query']}&rows={rows}")
+    path = tmp_path / "superposed.pdb"
+    path.write_text(sup.get_json()["structure_text"])
+    coor = pdb_cpp.Coor(str(path))
+    index = coor.get_index_select("backbone")
+    xyz = [model.xyz[index] for model in coor.models]
+    for i, j in [(0, 1), (0, 2), (1, 2)]:
+        rmsd = np.sqrt(((xyz[i] - xyz[j]) ** 2).sum(axis=1).mean())
+        expected = first["distance_matrix"][order[i]][order[j]]
+        assert rmsd == pytest.approx(expected, abs=2e-3)
 
     assert loaded_client.get("/api/superpose?query=x&rows=a").status_code == 400
     assert loaded_client.get("/api/superpose?query=x&rows=").status_code == 400
@@ -493,7 +511,7 @@ def test_export_plots_matrices_and_errors(client, tmp_path, monkeypatch):
 @pytest.mark.parametrize("label", ["align", "distance"])
 @pytest.mark.parametrize(
     "selection, message",
-    [("backbon", "Unknown selection token"), ("chainID Z", "does not match any atom")],
+    [("backbon", "unknown keyword"), ("chainID Z", "does not match any atom")],
 )
 def test_cluster_selection_error(loaded_client, label, selection, message):
     res = loaded_client.post("/api/cluster", json={f"{label}_selection": selection})

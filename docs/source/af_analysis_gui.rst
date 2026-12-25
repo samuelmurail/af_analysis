@@ -181,9 +181,9 @@ Checking several of them runs them one after the other, each with its own progre
 Clustering
 ~~~~~~~~~~
 
-The clustering dialog runs hierarchical clustering on the loaded dataset with configurable threshold, alignment selection, distance selection, and optional RMSD normalization. The GUI stores the resulting universes so selected clustered frames can also be returned as an already superposed multi-model PDB.
+The clustering dialog runs hierarchical clustering on the loaded dataset with configurable threshold, alignment selection, distance selection, and optional RMSD normalization. The GUI stores the superposed models so selected clustered frames can also be returned as an already superposed multi-model PDB.
 
-Selections use the `MDAnalysis syntax <https://docs.mdanalysis.org/stable/documentation_pages/selections.html>`_ and must match atoms in every query. Otherwise, the dialog stays open and shows the error with the faulty selection and query.
+Selections use the `pdb_cpp <https://github.com/samuelmurail/pdb_cpp>`_ syntax, e.g. ``backbone and chain A``, and must match atoms in every query. Otherwise, the dialog stays open and shows the error with the faulty selection and query.
 
 
 Command-Line Usage

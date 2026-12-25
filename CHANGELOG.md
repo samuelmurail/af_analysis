@@ -59,4 +59,14 @@ All notable changes to this project are documented in this file.
 
 ### Breaking Changes
 
+- Clustering uses `pdb_cpp` instead of `MDAnalysis`, which is no longer a
+  dependency. Distances and clusters are unchanged, but:
+  - atom selections use the `pdb_cpp` syntax, e.g. `backbone and chain A`.
+    `chainID` and `segid` are still accepted as synonyms of `chain`; other
+    MDAnalysis keywords such as `resnum`, `byres` or `all` are not supported.
+  - `hierarchical(return_universe=True)`, `compute_distance_matrix()` and
+    `read_numerous_pdb()` return a multi-model `pdb_cpp.Coor` instead of a
+    `Universe`, and `read_numerous_pdb()` has no `batch_size` argument.
+  - invalid or empty selections raise `clustering.SelectionError`, a
+    `ValueError`, instead of `MDAnalysis.SelectionError`.
 - Replaced `pdb_numpy` with `pdb_cpp` as the structure/coordinate dependency.

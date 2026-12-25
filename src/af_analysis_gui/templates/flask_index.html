@@ -361,7 +361,7 @@
             <p class="mb-0 text-break" id="cluster-error-message"></p>
             <div id="cluster-error-hint">
               <hr class="my-2" />
-              <p class="mb-0 small">Selections use the <a href="https://docs.mdanalysis.org/stable/documentation_pages/selections.html" target="_blank" rel="noopener">MDAnalysis syntax</a> and must match atoms in every query, e.g. <code>backbone</code>, <code>name CA</code> or <code>backbone and chainID A</code>.</p>
+              <p class="mb-0 small">Selections use the <a href="https://github.com/samuelmurail/pdb_cpp" target="_blank" rel="noopener"><code>pdb_cpp</code> syntax</a> and must match atoms in every query, e.g. <code>backbone</code>, <code>name CA</code> or <code>backbone and chain A</code>.</p>
             </div>
           </div>
         </div>
@@ -375,15 +375,15 @@
 
   <!-- Content of the help tooltips of the atom selections -->
   <template id="selection-help-content"><!-- Bootstrap removes <table> from tooltips -->
-    <p class="mb-1">Written in the MDAnalysis selection language:</p>
+    <p class="mb-1">Written in the <code>pdb_cpp</code> selection language:</p>
     <ul>
       <li><code>backbone</code>: protein backbone</li>
       <li><code>name CA</code>: one atom per residue</li>
-      <li><code>chainID A</code>: a single chain</li>
+      <li><code>chain A</code>: a single chain</li>
       <li><code>resid 10:50</code>: a range of residues</li>
       <li><code>nucleic</code>: DNA and RNA</li>
     </ul>
-    <p class="mt-1 mb-0">Combine with <code>and</code>, <code>or</code>, <code>not</code> and parentheses, e.g. <code>backbone and chainID A</code>. Names are case-sensitive.</p>
+    <p class="mt-1 mb-0">Combine with <code>and</code>, <code>or</code>, <code>not</code> and parentheses, e.g. <code>backbone and chain A</code>. Names are case-sensitive.</p>
   </template>
 
   <!-- ═══ Directory Browser (custom modal) ═══ -->

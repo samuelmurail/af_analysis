@@ -12,9 +12,8 @@ dependencies:
   - nglview>=3.0
   - ipywidgets>=7.6
   - ipympl>=0.9.8
-  - mdanalysis>=2.4
   - scikit-learn
   - pip
   - pip:
-      - pdb_cpp>=0.0.2
+      - pdb_cpp>=0.2.5
       - af-analysis @ file:.
