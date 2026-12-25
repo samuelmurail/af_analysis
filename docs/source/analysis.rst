@@ -224,6 +224,58 @@ Figure from ``github.com/flyark/AFM-LIS``. Implementation was inspired from `htt
 
 Example of LIS heatmap among subunits on a protein-DNA-Zn complex computed with AlphaFold 3.
 
+ipSAE2
+------
+
+ipSAE2 [#ipSAE2]_ scores how confidently one molecule is placed relative to
+another, from the PAE matrix. It extends ipSAE [#ipSAE]_ to proteins, nucleic
+acids, ligands and ions, each polymer residue and each ligand or ion heavy atom
+giving one token of the PAE matrix.
+
+Scores are directional: ``ipSAE2_A_B`` is aligned on chain A and scores
+chain B. For a pair of molecules of the same type the best of the two
+directions is kept as the pair score, otherwise the direction aligned on the
+more complex molecule is kept (protein > nucleic acid > ligand > ion). An ion
+is a single atom, it defines no reference frame, so the direction aligned on
+it is not computed (``NaN``).
+
+.. code-block:: python
+
+    from af_analysis import analysis
+    analysis.ipSAE2(my_data)
+
+The following columns are added:
+
+- ``ipSAE2_<chain 1>_<chain 2>``, the directional score of every pair of
+  chains in contact,
+- ``ipSAE2``, the best score of the model,
+- ``ipSAE2_matrix``, the chain matrix of the directional scores,
+- with ``details=True``, the ``iPAE_``, ``n0_``, ``d0_`` and ``n_contact_``
+  columns of every pair.
+
+Any part of a model can be scored, and not only whole chains, by giving
+selections written in the `pdb_cpp selection language
+<https://pdb-cpp.readthedocs.io/en/latest/guide/selection.html>`_:
+
+.. code-block:: python
+
+    analysis.ipSAE2(
+        my_data,
+        selections={
+            "CDRs": "chain B and resid 23:35 50:58",
+            "Nterm": "chain A and resid 1:120",
+        },
+    )
+
+A selection is scored against every chain and every other selection it does
+not overlap, including other parts of its own chain. A token belongs to a
+selection when its own atom (``CA``, ``P`` or a ligand heavy atom) is
+selected, so selections should match whole residues. Selections may also be
+given per query, as ``{query: {name: selection}}``.
+
+Implementation follows `https://github.com/DunbrackLab/IPSAE2
+<https://github.com/DunbrackLab/IPSAE2>`_ (v0.1.13).
+
 actifpTM and chain ipTM
 -----------------------
 
@@ -560,4 +612,6 @@ References
 .. [#pdockq2] `Zhu et al. Bioinformatics (2023) doi: 10.1093/bioinformatics/btad424 <https://academic.oup.com/bioinformatics/article/39/7/btad424/7219714>`_
 .. [#LIS] `Kim et al. bioRxiv (2024) doi: 10.1101/2024.02.19.580970 <https://www.biorxiv.org/content/10.1101/2024.02.19.580970v1>`_
 .. [#AFM] `Evans et al. bioRxiv (2021) doi: 10.1101/2021.10.04.463034 <https://www.biorxiv.org/content/10.1101/2021.10.04.463034v2>`_
+.. [#ipSAE] `Dunbrack. bioRxiv (2025) doi: 10.1101/2025.02.10.637595 <https://doi.org/10.1101/2025.02.10.637595>`_
+.. [#ipSAE2] `Dunbrack. bioRxiv (2026) doi: 10.64898/2026.11.02.763449 <https://doi.org/10.64898/2026.11.02.763449>`_
 .. [#MassiveFold] `Raouraoua et al. Nat Comput Sci (2024) doi: 10.1038/s43588-024-00714-4 <https://doi.org/10.1038/s43588-024-00714-4>`_

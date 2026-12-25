@@ -508,6 +508,30 @@ def test_tqdm_stream_pushes_progress():
     assert events and all(e["desc"] == "work" for e in events)
 
 
+def test_stream_progress_patches_every_module():
+    """Each af_analysis module binds its own tqdm: all of them are patched."""
+    from af_analysis.analysis import iptm, ipsae2
+    from af_analysis import data as af_data
+
+    modules = [iptm, ipsae2, af_data]
+    originals = [module.tqdm for module in modules]
+    with flask_app._stream_progress():
+        assert all(module.tqdm is flask_app._TqdmStream for module in modules)
+    assert [module.tqdm for module in modules] == originals
+
+
+def test_compute_reports_progress(loaded_client):
+    """Computing a score streams progress events to the browser."""
+    _drain()
+    assert (
+        loaded_client.post("/api/compute", json={"score": "pdockq2"}).status_code == 200
+    )
+    events = []
+    while not flask_app._PROGRESS_QUEUE.empty():
+        events.append(flask_app._PROGRESS_QUEUE.get_nowait())
+    assert any(event.get("desc") for event in events if not event.get("done"))
+
+
 def test_normalize_for_json():
     import numpy as np
 

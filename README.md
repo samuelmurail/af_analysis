@@ -46,7 +46,7 @@ Existing tools often require separate scripts for calculating various quality me
   * pDockQ
   * pDockQ2
   * LIS score (cLIS and iLIS scores)
-  * ipSAE (and the ipTM matrix derived from PAE)
+  * ipSAE and ipSAE2 (and the ipTM matrix derived from PAE)
 * Visualize predicted protein models.
 * Cluster generated models to identify diverse conformations.
 * Select the best models based on defined criteria.
@@ -144,6 +144,17 @@ my_data.df
 from af_analysis import analysis
 analysis.pdockq(my_data)
 analysis.pdockq2(my_data)
+```
+
+* [ipSAE2][ipsae2] scores how confidently one molecule is placed relative to
+  another, for proteins, nucleic acids, ligands and ions. Scores are
+  directional: `ipSAE2_A_B` is aligned on chain A and scores chain B. Any part
+  of a model can be scored by giving a
+  [pdb_cpp selection](https://pdb-cpp.readthedocs.io/en/latest/guide/selection.html):
+
+```python
+analysis.ipSAE2(my_data)
+analysis.ipSAE2(my_data, selections={"CDRs": "chain B and resid 23:35 50:58"})
 ```
 
 ### Docking Analysis
@@ -296,14 +307,18 @@ If you use the code of this package, please cite:
   Bioinformatics (20246) doi: [10.1093/bioinformatics/btag872](https://doi.org/10.1093/bioinformatics/btag872)
 
 ```bibtex
-@Article{murail_pdb_cpp_2024,
-	title = {pdb_cpp: a {C} ++ library with {Python} bindings for fast parsing, interface analysis and docking evaluation of macromolecular complexes},
-	shorttitle = {pdb_cpp},
-	url = {https://doi.org/10.1093/bioinformatics/btag872},
-	doi = {10.1093/bioinformatics/btag872},
-	language = {en},
-	journal = {Bioinformatics},
-	author = {Murail, Samuel},
+@article{murail_pdb_cpp_2026,
+    author = {Murail, Samuel},
+    title = {pdb\_cpp: a C++ library with Python bindings for fast parsing, interface analysis and docking evaluation of macromolecular complexes},
+    journal = {Bioinformatics},
+    volume = {42},
+    number = {12},
+    pages = {btag872},
+    year = {2026},
+    month = {12},
+    issn = {1367-4811},
+    doi = {10.1093/bioinformatics/btag872},
+    url = {https://doi.org/10.1093/bioinformatics/btag872},
 }
 ```
 
@@ -342,6 +357,7 @@ This project is licensed under the GNU General Public License version 2 - see th
 [Chai1]: https://doi.org/10.1101/2024.10.10.615955v2 "Chai Discovery et al. bioRxiv (2024) doi: 10.1101/2024.10.10.615955v2"
 [MassiveFold]: https://doi.org/10.1038/s43588-024-00714-4 "Raouraoua et al. Nat Comput Sci (2024) doi: 10.1038/s43588-024-00714-4"
 [ipsae]: https://www.biorxiv.org/content/10.1101/2025.02.10.637595v1 "Dunbrack. Biorxiv (2025) doi: 10.1101/2025.02.10.637595"
+[ipsae2]: https://doi.org/10.64898/2026.11.02.763449 "Dunbrack. (2026) doi: 10.64898/2026.11.02.763449"
 
 
 ## TODO

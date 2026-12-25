@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import queue
 import traceback
+from contextlib import contextmanager
 from pathlib import Path
 from threading import Lock, Thread
 from typing import Any
@@ -145,6 +146,33 @@ _STREAM_GENERATION = 0
 _STREAM_LOCK = Lock()
 
 
+@contextmanager
+def _stream_progress():
+    """Send the progress of `af_analysis` to the browser while in this block.
+
+    Every `af_analysis` module does ``from tqdm.auto import tqdm``, which
+    creates an independent reference, so each of them is patched, and not
+    only ``tqdm.auto``.
+    """
+    import sys
+    import tqdm as _tqdm_mod
+
+    patched = {}
+    for name, module in list(sys.modules.items()):
+        if name.startswith("af_analysis") and hasattr(module, "tqdm"):
+            patched[name] = module.tqdm
+            module.tqdm = _TqdmStream
+    original_auto = _tqdm_mod.auto.tqdm
+    _tqdm_mod.auto.tqdm = _TqdmStream
+    try:
+        yield
+    finally:
+        for name, original in patched.items():
+            if name in sys.modules:
+                sys.modules[name].tqdm = original
+        _tqdm_mod.auto.tqdm = original_auto
+
+
 def _push_end_event() -> None:
     """Put the end marker on the progress queue without ever raising.
 
@@ -211,9 +239,6 @@ def favicon():
 
 @app.post("/api/load")
 def api_load_dataset():
-    import sys
-    import tqdm as _tqdm_mod
-
     payload = request.get_json(silent=True) or {}
     directory = str(payload.get("directory", "")).strip()
     csv_path = str(payload.get("csv", "")).strip()
@@ -230,24 +255,15 @@ def api_load_dataset():
         except queue.Empty:
             break
 
-    # Patch every af_analysis.* module that has its own `tqdm` binding
-    # (each does `from tqdm.auto import tqdm`, creating an independent reference).
-    _patched: dict = {}
-    for _mod_name, _mod in list(sys.modules.items()):
-        if _mod_name.startswith("af_analysis") and hasattr(_mod, "tqdm"):
-            _patched[_mod_name] = _mod.tqdm
-            _mod.tqdm = _TqdmStream
-    _orig_auto = _tqdm_mod.auto.tqdm
-    _tqdm_mod.auto.tqdm = _TqdmStream
-
     try:
-        if csv_path:
-            new_data = af_analysis.Data(csv=csv_path, verbose=True)
-        else:
-            format_arg = None if format_name == "auto" else format_name
-            new_data = af_analysis.Data(
-                directory=directory, format=format_arg, verbose=True
-            )
+        with _stream_progress():
+            if csv_path:
+                new_data = af_analysis.Data(csv=csv_path, verbose=True)
+            else:
+                format_arg = None if format_name == "auto" else format_name
+                new_data = af_analysis.Data(
+                    directory=directory, format=format_arg, verbose=True
+                )
         with STATE.lock:
             if reset_dataset or STATE.af_data is None:
                 data = new_data
@@ -263,11 +279,6 @@ def api_load_dataset():
             jsonify({"error": "Failed to load dataset", "details": STATE.last_error}),
             500,
         )
-    finally:
-        for _mod_name, _orig in _patched.items():
-            if _mod_name in sys.modules:
-                sys.modules[_mod_name].tqdm = _orig
-        _tqdm_mod.auto.tqdm = _orig_auto
 
     _push_end_event()
     return jsonify(
@@ -727,10 +738,6 @@ def api_compute():
     Body JSON: { "score": "pdockq2" | "LIS_LIA" | "iptm_d0" }
     Returns:   { "ok": true, "columns_added": [...] }
     """
-    import af_analysis.analysis as _ana_mod
-    import af_analysis.data as _data_mod
-    import tqdm as _tqdm_mod
-
     try:
         data = _require_data()
     except RuntimeError as exc:
@@ -751,28 +758,20 @@ def api_compute():
         except queue.Empty:
             break
 
-    # Monkey-patch tqdm in both the analysis module and the tqdm.auto namespace
-    # so that all tqdm() calls in analysis.py emit progress events.
-    _orig_ana = _ana_mod.tqdm
-    _orig_data = _data_mod.tqdm
-    _orig_auto = _tqdm_mod.auto.tqdm
     try:
-        _ana_mod.tqdm = _TqdmStream
-        _data_mod.tqdm = _TqdmStream
-        _tqdm_mod.auto.tqdm = _TqdmStream
-
         data.verbose = True
         cols_before = set(data.df.columns)
         from af_analysis import analysis as ana
 
-        if score == "pdockq2":
-            ana.pdockq2(data)
-        elif score == "LIS_LIA":
-            ana.LIS_matrix(data, pae_cutoff=pae_cutoff)
-            ana.cLIS_matrix(data, pae_cutoff=pae_cutoff, dist_cutoff=dist_cutoff)
-        elif score == "iptm_d0":
-            ana.ipTM_d0(data)
-            ana.ipSAE(data, pae_cutoff=pae_cutoff)
+        with _stream_progress():
+            if score == "pdockq2":
+                ana.pdockq2(data)
+            elif score == "LIS_LIA":
+                ana.LIS_matrix(data, pae_cutoff=pae_cutoff)
+                ana.cLIS_matrix(data, pae_cutoff=pae_cutoff, dist_cutoff=dist_cutoff)
+            elif score == "iptm_d0":
+                ana.ipTM_d0(data)
+                ana.ipSAE(data, pae_cutoff=pae_cutoff)
         cols_added = [c for c in data.df.columns if c not in cols_before]
     except Exception:
         _push_end_event()
@@ -780,10 +779,6 @@ def api_compute():
             jsonify({"error": "Computation failed", "details": traceback.format_exc()}),
             500,
         )
-    finally:
-        _ana_mod.tqdm = _orig_ana
-        _data_mod.tqdm = _orig_data
-        _tqdm_mod.auto.tqdm = _orig_auto
 
     # Signal the SSE stream that computation is finished.
     _push_end_event()

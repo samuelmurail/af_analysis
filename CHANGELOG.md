@@ -6,6 +6,14 @@ All notable changes to this project are documented in this file.
 
 ### Added
 
+- `analysis.ipSAE2()` computes the [ipSAE2](https://github.com/DunbrackLab/IPSAE2)
+  scores of every pair of molecules of a model: proteins, nucleic acids,
+  ligands and ions. Scores are directional, `ipSAE2_A_B` being aligned on
+  chain A and scoring chain B, and are added with the model score `ipSAE2`
+  and the chain matrix `ipSAE2_matrix`. Any part of a model can be scored by
+  giving a `pdb_cpp` selection, for instance
+  `selections={"CDRs": "chain B and resid 23:35 50:58"}`. Scores were checked
+  against the reference implementation (v0.1.13) on all the test datasets.
 - GUI: select several models in the table (Ctrl/Cmd+click or Shift+click) to
   overlay their structures and pLDDT curves. Structures are superposed on the
   first selected model, using all chains or a chosen one, without having to run
@@ -33,6 +41,13 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
+- The `analysis` module is now a package, one module per score:
+  `analysis.selection`, `analysis.pae`, `analysis.dockq` (pDockQ, mpDockQ,
+  pDockQ2 and DockQ), `analysis.lis`, `analysis.iptm`,
+  `analysis.iptm_interface`, `analysis.ipsae2`, `analysis.plddt`,
+  `analysis.ftdmp` and `analysis.utils`. Every function keeps its place in
+  the `analysis` namespace, so `analysis.pdockq2(data)` and
+  `from af_analysis.analysis import get_pae` are unchanged.
 - `ipTM_d0`, `ipSAE` and `ipTM_d0_interface` are faster, especially on large
   complexes: the scores are computed on whole arrays instead of one PAE value at
   a time.

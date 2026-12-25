@@ -38,13 +38,13 @@ af\_analysis.docking module
    :show-inheritance:
 
 
-af\_analysis.analysis module
------------------------------
+af\_analysis.analysis package
+-------------------------------
 
-.. automodule:: af_analysis.analysis
-   :members:
-   :undoc-members:
-   :show-inheritance:
+.. toctree::
+   :maxdepth: 2
+
+   af_analysis.analysis.rst
 
 af\_analysis.format module
 -----------------------------

@@ -46,7 +46,8 @@ def read_dir(directory):
     for dir_path in dir_path_list:
         # Get the file ending by "_model.cif"
         cif_files = [
-            f for f in glob.glob(os.path.join(dir_path, "*model.cif"))
+            f
+            for f in glob.glob(os.path.join(dir_path, "*model.cif"))
             if not os.path.basename(f).startswith(".")
         ]
         # print("looking at :", os.path.join(dir_path, "*model.cif"))

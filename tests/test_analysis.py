@@ -1201,3 +1201,115 @@ def test_set_matrix_column_twice(last):
     for _ in range(2):
         analysis._set_matrix_column(df, "matrix", matrices)
         assert df["matrix"].tolist() == matrices
+
+
+def test_ipSAE2_dimer():
+    """ipSAE2 of a homodimer, checked against DunbrackLab/IPSAE2 v0.1.13.
+
+    ``` python
+    python -m ipsae2 --pae_file ...rank_001...json --structure_file ...rank_001...pdb
+    ```
+    """
+    data_path = os.path.join(TEST_FILE_PATH, "beta_amyloid_dimer_cf_1.5.5")
+    my_data = af_analysis.Data(data_path, verbose=False)
+
+    analysis.ipSAE2(my_data, details=True)
+
+    expected_A_B = [0.0554, 0.0476, 0.0563, 0.0571, 0.2797]
+    expected_B_A = [0.0554, 0.0476, 0.0474, 0.0580, 0.2778]
+    assert my_data.df["ipSAE2_A_B"][:5].tolist() == pytest.approx(
+        expected_A_B, abs=1e-4
+    )
+    assert my_data.df["ipSAE2_B_A"][:5].tolist() == pytest.approx(
+        expected_B_A, abs=1e-4
+    )
+    # The score of the model is the best direction of the best pair.
+    best = np.maximum(my_data.df["ipSAE2_A_B"], my_data.df["ipSAE2_B_A"])
+    assert my_data.df["ipSAE2"].tolist() == pytest.approx(best.tolist(), abs=1e-10)
+
+    assert my_data.df["n0_A_B"].iloc[0] == 3
+    assert my_data.df["d0_A_B"].iloc[0] == pytest.approx(2.0)
+    assert my_data.df["iPAE_A_B"].iloc[0] == pytest.approx(8.37, abs=1e-2)
+    assert my_data.df["n_contact_A_B"].iloc[0] == 3
+
+    matrix = np.asarray(my_data.df["ipSAE2_matrix"].iloc[0])
+    assert matrix.shape == (2, 2)
+    assert matrix[0, 1] == pytest.approx(my_data.df["ipSAE2_A_B"].iloc[0])
+    assert matrix[1, 0] == pytest.approx(my_data.df["ipSAE2_B_A"].iloc[0])
+
+
+def test_ipSAE2_protein_rna_ligand_ion():
+    """Protein (A), RNA (B), ATP (C) and Mn (D): ions are never aligned on."""
+    data_path = os.path.join(TEST_FILE_PATH, "fold_test_protein_arn_atp_mn")
+    my_data = af_analysis.Data(data_path, verbose=False)
+
+    analysis.ipSAE2(my_data)
+
+    first = my_data.df.iloc[0]
+    assert first["ipSAE2_A_B"] == pytest.approx(0.6988, abs=1e-4)
+    assert first["ipSAE2_B_A"] == pytest.approx(0.6505, abs=1e-4)
+    assert first["ipSAE2_A_C"] == pytest.approx(0.8621, abs=1e-4)
+    assert first["ipSAE2_B_C"] == pytest.approx(0.7030, abs=1e-4)
+    assert first["ipSAE2_A_D"] == pytest.approx(0.7869, abs=1e-4)
+    assert first["ipSAE2_D_A"] == pytest.approx(0.9413, abs=1e-4)
+    # An ion has no reference frame: the direction aligned on it is missing.
+    assert np.isnan(first["ipSAE2_C_A"])
+    assert np.isnan(first["ipSAE2_C_B"])
+    # Ion-ion pairs are skipped, and so is the ligand aligned on the ion.
+    assert "ipSAE2_C_D" not in my_data.df.columns
+
+
+def test_ipSAE2_selections():
+    """Custom selections, as checked against the ``--region`` option of ipSAE2."""
+    my_data = af_analysis.Data(AF3_DIR, format="AF3_local", verbose=False)
+
+    analysis.ipSAE2(
+        my_data,
+        selections={
+            "Nterm": "chain A and resid 10:60",
+            "Cterm": "chain A and resid 100:200",
+        },
+        details=True,
+    )
+
+    first = my_data.df.iloc[0]
+    assert first["ipSAE2_Nterm_Cterm"] == pytest.approx(0.789468, abs=1e-5)
+    assert first["ipSAE2_Cterm_Nterm"] == pytest.approx(0.458432, abs=1e-5)
+    assert first["n0_Nterm_Cterm"] == 101
+    assert first["n0_Cterm_Nterm"] == 46
+    assert first["d0_Nterm_Cterm"] == pytest.approx(3.673366, abs=1e-5)
+    assert first["d0_Cterm_Nterm"] == pytest.approx(2.095312, abs=1e-5)
+    # A selection is also scored against the chains it does not overlap.
+    assert "ipSAE2_B_Nterm" in my_data.df.columns
+    # ... but not against the chain it is part of.
+    assert "ipSAE2_A_Nterm" not in my_data.df.columns
+
+    # Per query selections are also accepted.
+    query = my_data.df["query"].iloc[0]
+    analysis.ipSAE2(my_data, selections={query: {"Nterm": "chain A and resid 10:60"}})
+    assert my_data.df["ipSAE2_B_Nterm"].iloc[0] == pytest.approx(
+        first["ipSAE2_B_Nterm"]
+    )
+
+
+def test_ipSAE2_selection_errors():
+    my_data = af_analysis.Data(AF3_DIR, format="AF3_local", verbose=False)
+
+    with pytest.raises(ValueError, match="name of a chain"):
+        analysis.ipSAE2(my_data, selections={"A": "chain A and resid 1:10"})
+
+    with pytest.raises(ValueError, match="matches no token"):
+        analysis.ipSAE2(my_data, selections={"Z": "chain Z"})
+
+    with pytest.raises(ValueError, match="Invalid selection"):
+        analysis.ipSAE2(my_data, selections={"bad": "chain A and resid foo"})
+
+
+def test_ipSAE2_protein_d0():
+    """d0 of a protein, with the minimum of ipSAE2 0.1.13."""
+    from af_analysis.analysis.ipsae2 import protein_d0
+
+    assert protein_d0(100) == pytest.approx(1.24 * (100 - 15) ** (1 / 3) - 1.8)
+    # Short chains are clipped to the minimum.
+    assert protein_d0(10) == pytest.approx(2.0)
+    assert protein_d0(10, min_d0=1.0) == pytest.approx(1.0)
