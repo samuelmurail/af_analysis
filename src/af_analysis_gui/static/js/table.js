@@ -24,7 +24,7 @@ function _openRowDetail(rowIdx) {
 }
 
 function _escHtml(s) {
-  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
 function _initRowDetailModal() {
@@ -107,7 +107,8 @@ function _fmtCell(value) {
     // Use 4 significant figures; strip trailing zeros after the decimal point.
     return parseFloat(value.toPrecision(4)).toString();
   }
-  return value ?? "";
+  // Escaped: cell values (query names, CSV contents) are inserted as HTML.
+  return _escHtml(value ?? "");
 }
 
 function _escAttr(s) {
@@ -212,23 +213,23 @@ export function renderTable(columns, rows, onRowClick, options = {}) {
   const headerCells = ['<th class="row-info-cell"></th>', ...displayColumns.map((dc) => {
     if (typeof dc === 'object') {
       // Collapsed group — single summary header with expand button.
-      const btn = `<button class="group-toggle" data-group="${dc.__group__}" title="Expand">${dc.label} ▶</button>`;
+      const btn = `<button class="group-toggle" data-group="${_escAttr(dc.__group__)}" title="Expand">${_escHtml(dc.label)} ▶</button>`;
       return `<th class="group-header">${btn}</th>`;
     }
 
     const g = _groupFor(dc);
     const isActive = dc === state.sortCol;
     const arrow = isActive ? (state.sortDir === 1 ? ' ▲' : ' ▼') : '';
-    const sortAttrs = `class="sortable${isActive ? ' sort-active' : ''}" data-col="${dc}"`;
+    const sortAttrs = `class="sortable${isActive ? ' sort-active' : ''}" data-col="${_escAttr(dc)}"`;
 
     if (g && !firstMemberSeen.has(g.id)) {
       // First column of an expanded group — add collapse button.
       firstMemberSeen.add(g.id);
-      const btn = `<button class="group-toggle" data-group="${g.id}" title="Collapse">◀</button>`;
-      return `<th ${sortAttrs}>${dc}${arrow} ${btn}</th>`;
+      const btn = `<button class="group-toggle" data-group="${_escAttr(g.id)}" title="Collapse">◀</button>`;
+      return `<th ${sortAttrs}>${_escHtml(dc)}${arrow} ${btn}</th>`;
     }
 
-    return `<th ${sortAttrs}>${dc}${arrow}</th>`;
+    return `<th ${sortAttrs}>${_escHtml(dc)}${arrow}</th>`;
   })];
   head.innerHTML = `<tr>${headerCells.join("")}</tr>`;
 

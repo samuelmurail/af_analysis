@@ -2,9 +2,11 @@
 # coding: utf-8
 
 import os
+import json
 import numpy as np
 
 import af_analysis
+from af_analysis import analysis
 from .data_files import TEST_FILE_PATH
 
 
@@ -448,3 +450,163 @@ def test_chai1_webserver():
     np.testing.assert_allclose(
         np.array(list(my_data.df["ipTM"])), np.array(expected_iptm), atol=precision
     )
+
+
+def test_boltz1_pde_column_points_to_pde_file():
+    data_path = os.path.join(TEST_FILE_PATH, "boltz_results_prot_dna_ligand")
+    my_data = af_analysis.Data(data_path, verbose=False)
+    for path in my_data.df["pde"]:
+        assert os.path.basename(path).startswith("pde_")
+
+
+def test_protenix():
+    data_path = os.path.join(TEST_FILE_PATH, "protenix_prot_dna_ligand")
+
+    my_data = af_analysis.Data(data_path)
+
+    assert my_data.format == "protenix"
+    assert len(my_data.df) == 2
+    print(my_data.df.columns)
+    assert (
+        my_data.df.columns
+        == np.array(
+            [
+                "pdb",
+                "query",
+                "seed",
+                "model",
+                "data_file",
+                "pLDDT",
+                "gpde",
+                "pTM",
+                "ipTM",
+                "chain_ptm",
+                "chain_iptm",
+                "chain_pair_iptm",
+                "chain_plddt",
+                "has_clash",
+                "num_recycles",
+                "disorder",
+                "ranking_confidence",
+                "format",
+            ]
+        )
+    ).all()
+
+    query = my_data.df.iloc[0]["query"]
+
+    assert query == "prot_dna_ligand"
+    assert list(my_data.df["seed"]) == [101, 101]
+    assert list(my_data.df["model"]) == list(range(2))
+
+    assert my_data.chain_length[query] == [586, 26, 13, 13, 19]
+    assert my_data.chains[query] == ["A", "B", "C", "D", "E"]
+    assert my_data.chain_type[query] == [
+        "protein",
+        "nucleic_acid",
+        "nucleic_acid",
+        "nucleic_acid",
+        "ligand",
+    ]
+
+    assert "relaxed_pdb" not in my_data.df.columns
+
+    # No `full_data_sample_*.json` file (Protenix default): no PAE available
+    assert my_data.df["data_file"].isna().all()
+
+    expected_iptm = [0.9676, 0.9584]
+    precision = 0.01
+
+    np.testing.assert_allclose(
+        np.array(list(my_data.df["ipTM"])), np.array(expected_iptm), atol=precision
+    )
+
+    # Protenix stores the pLDDT (in percent) in the B-factor of the cif files
+    plddt = my_data.get_plddt(0)
+    assert plddt is not None
+    assert len(plddt) == sum(my_data.chain_length[query])
+    assert plddt.min() >= 0 and plddt.max() <= 100
+
+
+def test_protenix_entry_points():
+    """Protenix output can be read from any level of its output tree."""
+
+    base_path = os.path.join(TEST_FILE_PATH, "protenix_prot_dna_ligand")
+
+    for sub_path in [
+        "prot_dna_ligand",
+        os.path.join("prot_dna_ligand", "seed_101"),
+        os.path.join("prot_dna_ligand", "seed_101", "predictions"),
+    ]:
+        my_data = af_analysis.Data(os.path.join(base_path, sub_path), verbose=False)
+        assert my_data.format == "protenix"
+        assert len(my_data.df) == 2
+        assert my_data.df.iloc[0]["query"] == "prot_dna_ligand"
+
+
+def test_protenix_forced_format():
+    data_path = os.path.join(TEST_FILE_PATH, "protenix_prot_dna_ligand")
+    my_data = af_analysis.Data(data_path, format="protenix", verbose=False)
+    assert my_data.format == "protenix"
+    assert len(my_data.df) == 2
+
+
+def test_protenix_pae(tmp_path):
+    """Protenix stores the PAE matrix as `token_pair_pae`."""
+
+    pae = [[0.5, 3.2], [3.1, 0.6]]
+    json_path = tmp_path / "query_full_data_sample_0.json"
+    with open(json_path, "w") as f_out:
+        json.dump({"token_pair_pae": pae, "contact_probs": [[1, 0], [0, 1]]}, f_out)
+
+    np.testing.assert_allclose(analysis.get_pae(str(json_path)), np.array(pae))
+
+
+def test_boltz2_affinity():
+    """Boltz-2 affinity scores are read, Boltz-1 output is unaffected."""
+
+    data_path = os.path.join(TEST_FILE_PATH, "boltz2_results_prot_dna_ligand")
+
+    my_data = af_analysis.Data(data_path)
+
+    assert my_data.format == "boltz1"
+    assert len(my_data.df) == 1
+
+    for col in [
+        "affinity_pred_value",
+        "affinity_probability_binary",
+        "affinity_pred_value1",
+        "affinity_probability_binary1",
+        "affinity_pred_value2",
+        "affinity_probability_binary2",
+    ]:
+        assert col in my_data.df.columns
+
+    np.testing.assert_allclose(
+        my_data.df.iloc[0]["affinity_pred_value"], -0.7843, atol=0.0001
+    )
+    np.testing.assert_allclose(
+        my_data.df.iloc[0]["affinity_probability_binary"], 0.8412, atol=0.0001
+    )
+
+    # Boltz-1 output has no affinity file and keeps its columns unchanged
+    boltz1_path = os.path.join(TEST_FILE_PATH, "boltz_results_prot_dna_ligand")
+    boltz1_data = af_analysis.Data(boltz1_path, verbose=False)
+    assert "affinity_pred_value" not in boltz1_data.df.columns
+
+
+def test_boltz2_format_alias():
+    data_path = os.path.join(TEST_FILE_PATH, "boltz2_results_prot_dna_ligand")
+    my_data = af_analysis.Data(data_path, format="boltz2", verbose=False)
+    assert len(my_data.df) == 1
+
+
+def test_protenix_extract_data_without_full_data():
+    """`extract_data()` is a no-op when no data file is available."""
+
+    data_path = os.path.join(TEST_FILE_PATH, "protenix_prot_dna_ligand")
+    my_data = af_analysis.Data(data_path, verbose=False)
+
+    columns = list(my_data.df.columns)
+    my_data.extract_data()
+    assert list(my_data.df.columns) == columns

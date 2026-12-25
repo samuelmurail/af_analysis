@@ -28,6 +28,13 @@ export function renderPlot(plddtPayload, handlers, savedZoom = null) {
     dragmode: "pan",
     shapes
   };
+  if (plddtPayload.unavailable) {
+    // pLDDT could not be loaded for this model: show an empty plot with a note.
+    layout.annotations = [{
+      text: `pLDDT unavailable: ${String(plddtPayload.unavailable).replace(/[<>]/g, "")}`,
+      xref: "paper", yref: "paper", x: 0.5, y: 0.5, showarrow: false,
+    }];
+  }
 
   const selEl = document.getElementById("selected-residues");
   if (selEl) selEl.style.display = "";

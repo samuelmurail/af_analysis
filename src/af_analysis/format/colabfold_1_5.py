@@ -129,36 +129,37 @@ def add_pdb(log_pd, directory, verbose=True):
 
     for _, row in tqdm(log_pd.iterrows(), total=log_pd.shape[0], disable=disable):
         # reg = fr"{row['query']}_.*_{row['weight']}_model_{row['model']}_seed_{row['seed']:03d}\.r{row['recycle']}\.pdb"
-        reg = rf"{row['query']}_.*_{row['weight']}_model_{row['model']}_seed_{row['seed']:03d}\.pdb"
+        reg = rf"{re.escape(str(row['query']))}_.*_{re.escape(str(row['weight']))}_model_{row['model']}_seed_{row['seed']:03d}\.pdb"
         r = re.compile(reg)
         res = list(filter(r.match, file_list))
 
+        # Exactly one entry is appended to each list per row.
+        pdb_path = None
+        relaxed_path = None
+
         if len(res) == 1:
-            pdb_list.append(os.path.join(directory, res[0]))
-            relaxed_pdb_list.append(None)
+            pdb_path = os.path.join(directory, res[0])
             file_list.remove(res[0])
         elif len(res) == 2:
-            filter_res = []
+            relaxed = [f for f in res if f.find("_relaxed_") != -1]
+            unrelaxed = [f for f in res if f.find("_unrelaxed_") != -1]
             for res_ in res:
-                if res_.find("_relaxed_") != -1:
-                    filter_res.append(res_)
-                    relaxed_pdb_list.append(os.path.join(directory, res_))
-                elif res_.find("_unrelaxed_") != -1:
-                    pdb_list.append(os.path.join(directory, res_))
-                else:
+                if res_ not in relaxed and res_ not in unrelaxed:
                     logger.warning(f"Unknown pdb file for {reg}: {res_}")
                 file_list.remove(res_)
 
-            if len(filter_res) != 1:
-                logger.warning(f"Multiple pdb file for {reg}: {filter_res}")
-                pdb_list.append(None)
-
+            if len(relaxed) == 1 and len(unrelaxed) == 1:
+                pdb_path = os.path.join(directory, unrelaxed[0])
+                relaxed_path = os.path.join(directory, relaxed[0])
+            else:
+                logger.warning(f"Multiple pdb file for {reg}: {res}")
         elif len(res) > 2:
             logger.warning(f"Multiple pdb file for {reg}: {res}")
-            pdb_list.append(None)
         else:
             logger.warning(f"Not founded : {reg}")
-            pdb_list.append(None)
+
+        pdb_list.append(pdb_path)
+        relaxed_pdb_list.append(relaxed_path)
 
     log_pd.loc[:, "pdb"] = pdb_list
     if not all(v is None for v in relaxed_pdb_list):
@@ -214,7 +215,7 @@ def add_json(log_pd, directory, verbose=True):
             continue
 
         # reg = fr"{row['query']}_scores_.*_{row['weight']}_model_{row['model']}_seed_{row['seed']:03d}\.json"
-        reg = rf"{row['query']}_scores.*_{row['weight']}_model_{row['model']}_seed_{row['seed']:03d}\.json"
+        reg = rf"{re.escape(str(row['query']))}_scores.*_{re.escape(str(row['weight']))}_model_{row['model']}_seed_{row['seed']:03d}\.json"
         r = re.compile(reg)
 
         res = list(filter(r.match, file_list))
@@ -227,7 +228,7 @@ def add_json(log_pd, directory, verbose=True):
             json_list.append(None)
         else:
             logger.warning(f"Multiple json file for {reg}: {res}")
-            json_list.append(res[0])
+            json_list.append(os.path.join(directory, res[0]))
             # file_list.remove(res[0])
 
     log_pd.loc[:, "data_file"] = json_list

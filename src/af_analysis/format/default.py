@@ -37,11 +37,14 @@ def read_dir(directory):
             if token[0] == "ranked":
                 continue
 
+            start_index = None
             for i, t in enumerate(token):
                 if t in ["relaxed", "unrelaxed"]:
                     start_index = i
-                    # print(start_index)
                     break
+            if start_index is None:
+                logger.warning(f"Skipping {file}: no 'relaxed'/'unrelaxed' token")
+                continue
 
             if start_index == 0:
                 path_dir = pathlib.Path(directory)
@@ -126,13 +129,11 @@ def add_json(log_pd, directory, verbose=True):
     ):
         row = log_pd.iloc[i]
 
-        reg = rf"{row['query']}_scores_.*_{row['weight']}_model_{row['model']}_seed_{row['seed']:03d}\.json"
+        reg = rf"{re.escape(str(row['query']))}_scores_.*_{re.escape(str(row['weight']))}_model_{row['model']}_seed_{row['seed']:03d}\.json"
         r = re.compile(reg)
         res = list(filter(r.match, file_list))
 
-        reg_pkl = (
-            rf"result_model_{row['model']}_{row['weight']}_pred_{row['seed']}\.pkl"
-        )
+        reg_pkl = rf"result_model_{row['model']}_{re.escape(str(row['weight']))}_pred_{row['seed']}\.pkl"
         r_pkl = re.compile(reg_pkl)
         res_pkl = list(filter(r_pkl.match, file_list))
 
@@ -146,6 +147,6 @@ def add_json(log_pd, directory, verbose=True):
                 json_list.append(None)
         else:
             logger.warning(f"Multiple json file for {reg}: {res}")
-            json_list.append(res[0])
+            json_list.append(os.path.join(directory, res[0]))
 
     log_pd.loc[:, "data_file"] = json_list

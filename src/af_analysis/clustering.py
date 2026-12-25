@@ -10,9 +10,11 @@ from MDAnalysis.coordinates.memory import MemoryReader
 import pandas as pd
 import pdb_cpp
 import logging
+import os
+import shutil
+import tempfile
 from collections import Counter
 from tqdm.auto import tqdm
-
 
 # Autorship information
 __author__ = "Alaa Reguei, Samuel Murail"
@@ -72,9 +74,14 @@ def read_numerous_pdb(pdb_files, batch_size=1000):
     # Strip any spurious surrounding quotes that can appear when paths were
     # loaded from a CSV produced by tools that include Python string delimiters.
     pdb_files = [
-        f.strip("'\"")
-        if isinstance(f, str) and len(f) >= 2 and f[0] in ("'", '"') and f[-1] == f[0]
-        else f
+        (
+            f.strip("'\"")
+            if isinstance(f, str)
+            and len(f) >= 2
+            and f[0] in ("'", '"')
+            and f[-1] == f[0]
+            else f
+        )
         for f in pdb_files
     ]
 
@@ -86,11 +93,24 @@ def read_numerous_pdb(pdb_files, batch_size=1000):
                 model.len == local_model.len
             ), "Different number of atoms between the pdb files"
             model.add_Model(local_model.models[0])
-        model.write("tmp.pdb")
-        return mda.Universe("tmp.pdb", "tmp.pdb")
+        # Write to a private temporary file and load all frames in memory so
+        # the file can be removed (avoids clobbering ./tmp.pdb and races
+        # between concurrent clusterings).
+        tmp_dir = tempfile.mkdtemp(prefix="af_analysis_")
+        tmp_pdb = os.path.join(tmp_dir, "models.pdb")
+        try:
+            model.write(tmp_pdb)
+            u = mda.Universe(tmp_pdb, tmp_pdb)
+            u.transfer_to_memory()
+        finally:
+            shutil.rmtree(tmp_dir, ignore_errors=True)
+        return u
 
-    for i in tqdm(range(0, len(pdb_files), batch_size), desc="reading_pdb",
-                   total=(len(pdb_files) + batch_size - 1) // batch_size):
+    for i in tqdm(
+        range(0, len(pdb_files), batch_size),
+        desc="reading_pdb",
+        total=(len(pdb_files) + batch_size - 1) // batch_size,
+    ):
         local_u = mda.Universe(pdb_files[0], pdb_files[i : i + batch_size])
         for ts in local_u.trajectory:
             all_frames.append(ts.positions.copy())
@@ -250,14 +270,15 @@ def hierarchical(
     elif isinstance(distance_selection, str):
         distance_selection = {pdb: distance_selection for pdb in query_list}
 
-    for pdb in tqdm(query_list, total=len(query_list), desc="clustering"):
-        files = [file for file in df[df["query"] == pdb]["pdb"] if not pd.isnull(file)]
+    # Row positions (not labels, in case the index has duplicates) of the
+    # models clustered for each query, so that results are written back to the
+    # right rows whatever the row order and the missing pdb files.
+    row_positions = []
 
-        # Check that only the last df rows are missing
-        null_number = sum(pd.isnull(df[df["query"] == pdb]["pdb"]))
-        assert null_number == sum(
-            pd.isnull(df[df["query"] == pdb]["pdb"][-null_number:])
-        ), f"Missing pdb data in the middle of the query {pdb}"
+    for pdb in tqdm(query_list, total=len(query_list), desc="clustering"):
+        query_mask = ((df["query"] == pdb) & df["pdb"].notna()).to_numpy()
+        row_positions += np.flatnonzero(query_mask).tolist()
+        files = df["pdb"].to_numpy()[query_mask].tolist()
 
         logger.info("Read all structures")
         dist_matrix, u = compute_distance_matrix(
@@ -272,14 +293,13 @@ def hierarchical(
             np.fill_diagonal(dist_matrix, 0.0)
             dist_matrix = np.clip(dist_matrix, 0.0, None)
             dist_matrix = 0.5 * (dist_matrix + dist_matrix.T)
-        
+
         if return_universe:
             universes[pdb] = (u, list(files))
         if return_distance_matrix:
             distance_matrices[pdb] = dist_matrix.copy()
 
         logger.info(f"Max RMSD is {np.max(dist_matrix):.2f} A")
-
 
         logger.info("Compute Linkage clustering")
         h, _ = dist_matrix.shape
@@ -315,11 +335,17 @@ def hierarchical(
             plt.ylabel("Distance")
             plt.show()
 
-    df["cluster"] = reorder_by_size(cluster_list) + null_number * [None]
+    def _scatter(values):
+        column = [None] * len(df)
+        for pos, value in zip(row_positions, values):
+            column[pos] = value
+        return column
+
+    df["cluster"] = _scatter(reorder_by_size(cluster_list))
     df["cluster"] = df["cluster"].astype("category")
     if MDS_coors:
-        df["MDS 1"] = MDS_1 + null_number * [None]
-        df["MDS 2"] = MDS_2 + null_number * [None]
+        df["MDS 1"] = _scatter(MDS_1)
+        df["MDS 2"] = _scatter(MDS_2)
 
     if return_universe and return_distance_matrix:
         return universes, distance_matrices

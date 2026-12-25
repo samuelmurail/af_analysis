@@ -72,7 +72,9 @@ def read_dir(directory):
     pkl_not_found = []
     for file in os.listdir(pred_dir):
         # We only consider .cif/.pdb files that do not start with a dot (hidden files)
-        if (file.endswith(".pdb") or file.endswith(".cif")) and not file.startswith("."):
+        if (file.endswith(".pdb") or file.endswith(".cif")) and not file.startswith(
+            "."
+        ):
             is_pkl = True
             logger.info(f"Processing file: {file}")
 
@@ -177,6 +179,15 @@ def read_dir(directory):
             else:
                 ranking_confidence = None
 
+            # Only point to a score file that exists: fall back to the AF3
+            # confidences JSON when it holds the PAE, otherwise None.
+            if is_pkl:
+                data_file = pkl_score
+            elif json_data is not None and "pae" in json_data:
+                data_file = confidence_score
+            else:
+                data_file = None
+
             if is_pkl and "num_recycles" in np_score:
                 num_recycles = np_score["num_recycles"]
             else:
@@ -193,7 +204,7 @@ def read_dir(directory):
                 "pTM": ptm,
                 "ipTM": iptm,
                 "ranking_confidence": ranking_confidence,
-                "data_file": pkl_score,
+                "data_file": data_file,
             }
             if ranking_confidence is not None:
                 if json_data is not None:

@@ -175,6 +175,15 @@ function renderCurrentTable(columns, rows) {
   }, { cellStyleFn });
 }
 
+// Wait for the progress stream's end marker, but never forever: the HTTP
+// response has already arrived, so give the stream a short grace period.
+function _waitSse(sseDone, es, ms = 3000) {
+  return Promise.race([
+    sseDone,
+    new Promise((r) => setTimeout(() => { es.close(); r(); }, ms)),
+  ]);
+}
+
 async function refreshModelPanels() {
   const plotType = document.getElementById('plot-type')?.value || 'plddt';
 
@@ -182,10 +191,24 @@ async function refreshModelPanels() {
   const savedZoom = (plotType === _lastPlotType) ? getPlotZoom() : null;
   _lastPlotType = plotType;
 
-  const plddtPayload = await api(`/api/plddt?index=${state.selectedModel}`);
-  state.chainIds = plddtPayload.chain_ids || [];
-  state.chainLengths = plddtPayload.chain_lengths || [];
-  state.chainTypes = plddtPayload.chain_types || [];
+  // A pLDDT failure (e.g. missing data file) must not block the structure
+  // viewer or the other panels; only the pLDDT plot is affected.
+  let plddtPayload = null;
+  let plddtError = null;
+  try {
+    plddtPayload = await api(`/api/plddt?index=${state.selectedModel}`);
+  } catch (e) {
+    plddtError = e;
+  }
+  state.chainIds = plddtPayload?.chain_ids || [];
+  state.chainLengths = plddtPayload?.chain_lengths || [];
+  state.chainTypes = plddtPayload?.chain_types || [];
+  if (!plddtPayload) {
+    plddtPayload = {
+      residues: [], plddt: [], chain_boundaries: [],
+      unavailable: String(plddtError?.message || plddtError),
+    };
+  }
 
   if (plotType === 'pae') {
     try {
@@ -426,7 +449,7 @@ function initEvents() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(csvMode ? { csv: path, reset_dataset: resetDataset } : { directory, format, reset_dataset: resetDataset }),
       });
-      await sseDone;
+      await _waitSse(sseDone, es);
       hideProgress();
       setStatus(resetDataset ? `Dataset loaded (${payload.rows} rows)` : `Dataset merged (${payload.rows} rows)`);
       _hideDialog('load-dialog');
@@ -434,7 +457,7 @@ function initEvents() {
       _resetForNewDataset();
       await refreshTableAndPanels();
     } catch (err) {
-      await sseDone;
+      await _waitSse(sseDone, es);
       hideProgress();
       setStatus('Failed to load dataset — see the dialog for details.', true);
       showLoadError(String(err));
@@ -576,7 +599,7 @@ function initEvents() {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ score, ...extraParams }),
         });
-        await sseDone;  // wait for last SSE event before moving on
+        await _waitSse(sseDone, es);  // wait for last SSE event before moving on
         added.push(...(res.columns_added || []));
       }
       hideProgress();
@@ -638,14 +661,14 @@ function initEvents() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ threshold, align_selection: alignSel, distance_selection: distSel, rmsd_scale: rmsdScale }),
       });
-      await sseDone;
+      await _waitSse(sseDone, es);
       hideProgress();
       if (statusEl) statusEl.textContent = '';
       _hideDialog('cluster-dialog');
       renderClusterPanel(data.queries);
       await refreshTableAndPanels();
     } catch (err) {
-      await sseDone;
+      await _waitSse(sseDone, es);
       hideProgress();
       _hideDialog('cluster-dialog');
       if (statusEl) {

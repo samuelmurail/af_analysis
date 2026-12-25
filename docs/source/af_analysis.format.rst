@@ -26,6 +26,14 @@ af\_analysis.format.colabfold\_1\_5 module
    :undoc-members:
    :show-inheritance:
 
+af\_analysis.format.protenix module
+------------------------------------
+
+.. automodule:: af_analysis.format.protenix
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
 af\_analysis.format.default module
 -----------------------------------
 

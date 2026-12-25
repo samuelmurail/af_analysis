@@ -2,8 +2,10 @@
 # coding: utf-8
 
 import os
+import json
 import shutil
 import numpy as np
+import pandas as pd
 import pytest
 
 import af_analysis
@@ -388,14 +390,49 @@ def test_af3_webserver_lis_lia_protein_rna_ligand_ion():
     precision = 0.01
 
     analysis.LIS_matrix(my_data)
-    expected_LIS_0 = [[0.8074678044996121, 0.7788559203142538, 0.8232765151515151, 0.8268944570994685], [0.32884925790323216, 0.828326474622771, 0.6916666666666667, 0.20714285714285713], [0.6269507575757576, 0.8135802469135803, 0.9333333333333333, 0.6933333333333334], [0.7989772727272727, 0.7607407407407406, 0.8083333333333333, 0.8996666666666665]]
+    expected_LIS_0 = [
+        [
+            0.8074678044996121,
+            0.7788559203142538,
+            0.8232765151515151,
+            0.8268944570994685,
+        ],
+        [
+            0.32884925790323216,
+            0.828326474622771,
+            0.6916666666666667,
+            0.20714285714285713,
+        ],
+        [
+            0.6269507575757576,
+            0.8135802469135803,
+            0.9333333333333333,
+            0.6933333333333334,
+        ],
+        [
+            0.7989772727272727,
+            0.7607407407407406,
+            0.8083333333333333,
+            0.8996666666666665,
+        ],
+    ]
 
     np.testing.assert_allclose(
         np.array(my_data.df["LIS"][0]), np.array(expected_LIS_0), atol=precision
     )
 
     analysis.cLIS_matrix(my_data)
-    expected_cLIS_0 = [[0.9260425101214576, 0.8877882599580713, 0.9118055555555555, 0.9048850574712645], [0.7360587002096438, 0.8533473389355741, 0.8308333333333333, 0], [0.8548611111111112, 0.8733333333333333, 0.9333333333333333, 0], [0.9028735632183907, 0, 0, 0.925]]
+    expected_cLIS_0 = [
+        [
+            0.9260425101214576,
+            0.8877882599580713,
+            0.9118055555555555,
+            0.9048850574712645,
+        ],
+        [0.7360587002096438, 0.8533473389355741, 0.8308333333333333, 0],
+        [0.8548611111111112, 0.8733333333333333, 0.9333333333333333, 0],
+        [0.9028735632183907, 0, 0, 0.925],
+    ]
     print(my_data.df["cLIS"][0])
 
     np.testing.assert_allclose(
@@ -441,8 +478,18 @@ def test_af3_local():
     expected_pdockq2 = [0.0293, 0.0206, 0.0192, 0.2001, 0.1673]
     assert np.allclose(my_data.df["pdockq2_A"].values, expected_pdockq2, atol=precision)
     # print([round(i, 4) for i in my_data.df["pdockq2_D"]])
-    expected_pdockq2 = [0.0124, 0.0105, 0.0108, 0.0575, 0.0494]
-    assert np.allclose(my_data.df["pdockq2_B"].values, expected_pdockq2, atol=precision)
+    # Query 6zn2 has chains A/B, query 7adt has chains A/U: each value must
+    # land in its own chain's column.
+    expected_pdockq2 = [0.0124, 0.0105, 0.0108]
+    assert np.allclose(
+        my_data.df["pdockq2_B"].values[:3], expected_pdockq2, atol=precision
+    )
+    assert my_data.df["pdockq2_B"].iloc[3:].isna().all()
+    expected_pdockq2 = [0.0575, 0.0494]
+    assert np.allclose(
+        my_data.df["pdockq2_U"].values[3:], expected_pdockq2, atol=precision
+    )
+    assert my_data.df["pdockq2_U"].iloc[:3].isna().all()
 
     analysis.LIS_matrix(my_data)
     expected_LIS_0 = [[0.69108653, 0.08731778], [0.05189394, 0.51754606]]
@@ -528,7 +575,13 @@ def test_af3_boltz1():
     )
 
     analysis.LIS_matrix(my_data)
-    expected_LIS_0 = [[0.7817163, 0.77767015, 0.78187025, 0.7746725, 0.8216209], [0.72203016, 0.7697439, 0.7670061, 0.7670542, 0.7413913], [0.711757, 0.7572414, 0.85738176, 0.6547262, 0.7192416], [0.7078145, 0.7509319, 0.6627341, 0.8544464, 0.76653427], [0.36527616, 0.3276392, 0.38766173, 0.3288362, 0.779311]]
+    expected_LIS_0 = [
+        [0.7817163, 0.77767015, 0.78187025, 0.7746725, 0.8216209],
+        [0.72203016, 0.7697439, 0.7670061, 0.7670542, 0.7413913],
+        [0.711757, 0.7572414, 0.85738176, 0.6547262, 0.7192416],
+        [0.7078145, 0.7509319, 0.6627341, 0.8544464, 0.76653427],
+        [0.36527616, 0.3276392, 0.38766173, 0.3288362, 0.779311],
+    ]
     # for j in range(len(my_data.df["LIS"][0])):
     #     print([round(i, 6) for i in my_data.df["LIS"][0][j]])
     # print("LIS res:", my_data.df["LIS"][0])
@@ -861,11 +914,10 @@ def test_ipSAE_af3_webserver_protein_rna_ligand_ion():
 
     precision = 0.01
 
-
     # for i in range(len(my_data.df)):
     #     print(round(my_data.df.iloc[i]["ipSAE_A_B"],6), ",", end="")
     # print()
-    expected_ipSAE_A_B = [0.698762 ,0.633652 ,0.62893 ,0.620447 ,0.62516]
+    expected_ipSAE_A_B = [0.698762, 0.633652, 0.62893, 0.620447, 0.62516]
     assert np.all(
         [
             my_data.df.iloc[i]["ipSAE_A_B"]
@@ -876,7 +928,7 @@ def test_ipSAE_af3_webserver_protein_rna_ligand_ion():
     # for i in range(len(my_data.df)):
     #     print(round(my_data.df.iloc[i]["ipSAE_A_D"],6), ",", end="")
     # print()
-    expected_ipSAE_A_D = [0.78693 ,0.761207 ,0.722758 ,0.741897 ,0.722758]
+    expected_ipSAE_A_D = [0.78693, 0.761207, 0.722758, 0.741897, 0.722758]
     assert np.all(
         [
             my_data.df.iloc[i]["ipSAE_A_D"]
@@ -887,7 +939,7 @@ def test_ipSAE_af3_webserver_protein_rna_ligand_ion():
     # for i in range(len(my_data.df)):
     #     print(round(my_data.df.iloc[i]["ipSAE_D_A"],6), ",", end="")
     # print()
-    expected_ipSAE_D_A = [0.941341 ,0.93394 ,0.919126 ,0.922926 ,0.911821]
+    expected_ipSAE_D_A = [0.941341, 0.93394, 0.919126, 0.922926, 0.911821]
     assert np.all(
         [
             my_data.df.iloc[i]["ipSAE_D_A"]
@@ -913,22 +965,96 @@ def test_chain_plddt():
     assert "plddt_B" in my_data.df.columns
 
     expected_plddt_A = [
-        38.8579, 35.3945, 44.4719, 44.3233, 64.2283, 42.9943, 35.3655, 50.2064,
-        34.2752, 51.9205, 38.3855, 36.6088, 43.389, 53.7376, 68.254, 39.945,
-        34.9669, 43.5876, 49.415, 67.2969, 37.9629, 35.22, 43.6388, 54.0088,
-        65.5083, 37.6564, 35.4057, 43.5219, 34.2279, 50.811, 39.0902, 35.2129,
-        43.9102, 52.4645, 66.5879, 37.8429, 35.0824, 44.2781, 47.5729, 67.411,
+        38.8579,
+        35.3945,
+        44.4719,
+        44.3233,
+        64.2283,
+        42.9943,
+        35.3655,
+        50.2064,
+        34.2752,
+        51.9205,
+        38.3855,
+        36.6088,
+        43.389,
+        53.7376,
+        68.254,
+        39.945,
+        34.9669,
+        43.5876,
+        49.415,
+        67.2969,
+        37.9629,
+        35.22,
+        43.6388,
+        54.0088,
+        65.5083,
+        37.6564,
+        35.4057,
+        43.5219,
+        34.2279,
+        50.811,
+        39.0902,
+        35.2129,
+        43.9102,
+        52.4645,
+        66.5879,
+        37.8429,
+        35.0824,
+        44.2781,
+        47.5729,
+        67.411,
     ]
     expected_plddt_B = [
-        38.6855, 34.9029, 44.5602, 44.121, 64.0917, 42.8952, 36.0336, 50.2036,
-        34.5495, 51.8779, 38.7521, 36.5993, 43.4193, 53.8688, 68.3848, 39.9105,
-        35.4333, 43.4967, 49.2214, 67.2562, 37.9483, 35.9088, 43.8031, 53.7331,
-        65.1902, 37.6521, 34.7769, 43.4538, 34.3129, 50.8145, 38.8152, 35.1848,
-        44.024, 52.7005, 66.8148, 38.0686, 35.42, 44.1112, 47.91, 67.394,
+        38.6855,
+        34.9029,
+        44.5602,
+        44.121,
+        64.0917,
+        42.8952,
+        36.0336,
+        50.2036,
+        34.5495,
+        51.8779,
+        38.7521,
+        36.5993,
+        43.4193,
+        53.8688,
+        68.3848,
+        39.9105,
+        35.4333,
+        43.4967,
+        49.2214,
+        67.2562,
+        37.9483,
+        35.9088,
+        43.8031,
+        53.7331,
+        65.1902,
+        37.6521,
+        34.7769,
+        43.4538,
+        34.3129,
+        50.8145,
+        38.8152,
+        35.1848,
+        44.024,
+        52.7005,
+        66.8148,
+        38.0686,
+        35.42,
+        44.1112,
+        47.91,
+        67.394,
     ]
 
-    np.testing.assert_allclose(my_data.df["plddt_A"].values, expected_plddt_A, atol=precision)
-    np.testing.assert_allclose(my_data.df["plddt_B"].values, expected_plddt_B, atol=precision)
+    np.testing.assert_allclose(
+        my_data.df["plddt_A"].values, expected_plddt_A, atol=precision
+    )
+    np.testing.assert_allclose(
+        my_data.df["plddt_B"].values, expected_plddt_B, atol=precision
+    )
 
     # Both chains are the same length, so per-chain pLDDT should be close but not identical
     assert not np.allclose(my_data.df["plddt_A"].values, my_data.df["plddt_B"].values)
@@ -942,12 +1068,95 @@ def test_chain_plddt():
         assert f"plddt_{chain}" in my_data2.df.columns
 
     expected_af3 = {
-        "plddt_A": [97.8078, 97.9736, 97.568,  97.5618, 97.6571],
-        "plddt_B": [98.9,    98.87,   98.92,   98.9,    98.91  ],
-        "plddt_C": [98.94,   98.94,   98.94,   98.93,   98.94  ],
-        "plddt_D": [98.98,   98.98,   98.99,   98.98,   98.99  ],
+        "plddt_A": [97.8078, 97.9736, 97.568, 97.5618, 97.6571],
+        "plddt_B": [98.9, 98.87, 98.92, 98.9, 98.91],
+        "plddt_C": [98.94, 98.94, 98.94, 98.93, 98.94],
+        "plddt_D": [98.98, 98.98, 98.99, 98.98, 98.99],
         "plddt_E": [98.2655, 98.2445, 98.1927, 98.2045, 98.2309],
-        "plddt_F": [96.65,   96.5782, 96.5245, 96.5345, 96.4827],
+        "plddt_F": [96.65, 96.5782, 96.5245, 96.5345, 96.4827],
     }
     for col, expected in expected_af3.items():
         np.testing.assert_allclose(my_data2.df[col].values, expected, atol=precision)
+
+
+def test_iplddt_keeps_rows_without_pdb():
+    data_path = os.path.join(TEST_FILE_PATH, "af3_local_prot_pep_complex")
+    my_data = af_analysis.Data(data_path, format="AF3_local", verbose=False)
+    my_data.df.loc[1, "pdb"] = None
+    index_before = my_data.df.index.tolist()
+
+    analysis.iplddt(my_data)
+
+    assert my_data.df.index.tolist() == index_before
+    assert pd.isna(my_data.df.loc[1, "iplddt_A_B"])
+    assert my_data.df.loc[[0, 2], "iplddt_A_B"].notna().all()
+
+
+def test_nan_paths_are_handled():
+    """Empty cells read back from a CSV are NaN, not None."""
+    data_path = os.path.join(TEST_FILE_PATH, "beta_amyloid_dimer_cf_1.5.5")
+    my_data = af_analysis.Data(data_path, verbose=False)
+    my_data.df["pdb"] = my_data.df["pdb"].astype(object)
+    my_data.df["data_file"] = my_data.df["data_file"].astype(object)
+    my_data.df.loc[0, "pdb"] = np.nan
+    my_data.df.loc[0, "data_file"] = np.nan
+
+    analysis.pdockq(my_data)
+    analysis.pdockq2(my_data)
+    assert pd.isna(my_data.df.loc[0, "pdockq"])
+    assert pd.isna(my_data.df.loc[0, "pdockq2_A"])
+    assert my_data.get_plddt(0) is None
+
+
+AF3_DIR = os.path.join(TEST_FILE_PATH, "af3_local_prot_pep_complex")
+
+
+def test_PAE_matrix():
+    my_data = af_analysis.Data(AF3_DIR, format="AF3_local", verbose=False)
+    analysis.PAE_matrix(my_data)
+    mat = np.asarray(my_data.df["PAE_fun"].iloc[0])
+    assert mat.shape == (2, 2)
+    # Intra-chain blocks of the receptor are more confident than the interface.
+    assert mat[0, 0] < mat[0, 1]
+
+
+def test_ipTM_d0_interface():
+    my_data = af_analysis.Data(AF3_DIR, format="AF3_local", verbose=False)
+    analysis.ipTM_d0_interface(my_data)
+    assert my_data.df["ipTM_interface_A_B"].iloc[0] == pytest.approx(0.34603, abs=1e-4)
+    assert my_data.df["ipTM_interface_B_A"].iloc[0] == pytest.approx(0.22845, abs=1e-4)
+
+
+def test_compute_dockq_against_itself():
+    my_data = af_analysis.Data(AF3_DIR, format="AF3_local", verbose=False)
+    ref = {
+        q: my_data.df[my_data.df["query"] == q]["pdb"].iloc[0]
+        for q in my_data.df["query"].unique()
+    }
+    analysis.compute_dockq(my_data, ref)
+    df = my_data.df
+    # Each query's first model is its own reference: DockQ 1, LRMSD 0.
+    for q in ref:
+        first = df[df["query"] == q].iloc[0]
+        assert first["dockq"] == pytest.approx(1.0, abs=1e-3)
+        assert first["lrmsd"] == pytest.approx(0.0, abs=1e-3)
+    assert df["dockq"].between(0, 1).all()
+
+
+def test_compute_dockq_missing_reference():
+    my_data = af_analysis.Data(AF3_DIR, format="AF3_local", verbose=False)
+    analysis.compute_dockq(my_data, {})
+    assert my_data.df["dockq"].isna().all()
+
+
+def test_get_pae_formats(tmp_path):
+    pae = np.arange(9, dtype=float).reshape(3, 3)
+    np.save(tmp_path / "pae.npy", pae)
+    np.savez(tmp_path / "pae.npz", pae=pae)
+    with open(tmp_path / "pae.json", "w") as f:
+        json.dump({"pae": pae.tolist()}, f)
+    with open(tmp_path / "pae_list.json", "w") as f:
+        json.dump([{"predicted_aligned_error": pae.tolist()}], f)
+    for name in ["pae.npy", "pae.npz", "pae.json", "pae_list.json"]:
+        assert np.allclose(analysis.get_pae(str(tmp_path / name)), pae), name
+    assert analysis.get_pae(None) is None

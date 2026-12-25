@@ -26,10 +26,10 @@ from .format import (
     massivefold,
     default,
     af3_local,
+    protenix,
 )
 from . import sequence, plot
 from .analysis import get_pae, extract_fields_file
-
 
 # Autorship information
 __author__ = "Alaa Reguei, Samuel Murail"
@@ -190,7 +190,13 @@ class Data:
             self.format = "alphapulldown"
             self.df = afpulldown.read_full_dir(directory)
             self.df["format"] = "alphapulldown"
-        elif format == "boltz1" or (
+        elif format in ("protenix", "Protenix") or (
+            format is None and protenix.is_protenix_dir(directory)
+        ):
+            self.format = "protenix"
+            self.df = protenix.read_dir(directory)
+            self.df["format"] = "protenix"
+        elif format in ("boltz1", "boltz2", "boltz") or (
             os.path.isdir(os.path.join(directory, "predictions"))
         ):
             self.format = "boltz1"
@@ -276,13 +282,15 @@ class Data:
             first_model = None
             for _, qrow in query_rows.iterrows():
                 pdb_path = qrow["pdb"]
-                if pdb_path and os.path.isfile(pdb_path):
+                if isinstance(pdb_path, str) and os.path.isfile(pdb_path):
                     coor = pdb_cpp.Coor(pdb_path)
                     if coor.models:
                         first_model = coor
                         break
             if first_model is None or not first_model.models:
-                logger.warning(f"No valid PDB found for query {querie}, skipping chain info")
+                logger.warning(
+                    f"No valid PDB found for query {querie}, skipping chain info"
+                )
                 self.chains[querie] = []
                 self.chain_length[querie] = []
                 self.chain_type[querie] = []
@@ -348,18 +356,23 @@ class Data:
         for _path_col in ["pdb", "relaxed_pdb", "data_file"]:
             if _path_col in self.df.columns:
                 self.df[_path_col] = self.df[_path_col].apply(
-                    lambda v: v.strip("'\"")
-                    if isinstance(v, str) and len(v) >= 2
-                    and v[0] in ("'", '"') and v[-1] == v[0]
-                    else v
+                    lambda v: (
+                        v.strip("'\"")
+                        if isinstance(v, str)
+                        and len(v) >= 2
+                        and v[0] in ("'", '"')
+                        and v[-1] == v[0]
+                        else v
+                    )
                 )
 
         self.dir = os.path.dirname(self.df["pdb"][0])
 
         # Restore array/list columns that were serialized as strings by export_csv.
-        _array_cols = ["LIS", "LIA", "ipTM_d0_matrix", "ipSAE_matrix"]
+        _array_cols = ["LIS", "cLIS", "LIA", "ipTM_d0_matrix", "ipSAE_matrix"]
         for col in _array_cols:
             if col in self.df.columns:
+
                 def _parse(v):
                     if isinstance(v, str):
                         try:
@@ -369,6 +382,7 @@ class Data:
                         except (ValueError, SyntaxError):
                             pass
                     return v
+
                 self.df[col] = self.df[col].apply(_parse)
 
         self.set_chain_length()
@@ -405,7 +419,7 @@ class Data:
         index_list = []
         data_list = []
         for index, data_path in zip(self.df.index, self.df["data_file"]):
-            if data_path is not None:
+            if not pd.isna(data_path):
                 if data_path.endswith(".json"):
                     with open(data_path, "r") as f:
                         data = json.load(f)
@@ -418,6 +432,10 @@ class Data:
                         data[key] = data_npz[key]
                     data_list.append(data)
                     index_list.append(index)
+
+        if len(data_list) == 0:
+            logger.warning("No data file to extract.")
+            return
 
         new_column = {}
         for key in data_list[0].keys():
@@ -451,7 +469,7 @@ class Data:
         for data_path in tqdm(
             self.df["data_file"], total=len(self.df["data_file"]), disable=disable
         ):
-            if data_path is not None:
+            if not pd.isna(data_path):
                 local_values = extract_fields_file(data_path, fields)
 
                 for i in range(len(fields)):
@@ -547,7 +565,7 @@ class Data:
     def plot_pae(self, index, cmap=cm.vik):
         row = self.df.iloc[index]
 
-        if row["data_file"] is None:
+        if pd.isna(row["data_file"]):
             return None
         pae_array = get_pae(row["data_file"])
 
@@ -615,7 +633,10 @@ class Data:
             "alphapulldown",
             "chai1",
             "massivefold",
+            "protenix",
         ]:
+            if pd.isna(row["pdb"]):
+                return None
             model = pdb_cpp.Coor(row["pdb"])
             m = model.models[0]
             chain_arr = np.asarray(m.chain_str)
@@ -649,7 +670,7 @@ class Data:
             plddt_array = data_npz["plddt"]
             return plddt_array * 100
 
-        if row["data_file"] is None:
+        if pd.isna(row["data_file"]):
             return None
         elif row["data_file"].endswith(".json"):
             with open(row["data_file"]) as f:
@@ -672,6 +693,8 @@ class Data:
                 logger.error(f"Error loading pLDDT from {row['data_file']}: {e}")
                 return None
             plddt_array = data_pkl["plddt"]
+        else:
+            return None
 
         return plddt_array
 
@@ -701,7 +724,7 @@ class Data:
     def show_3d(self, index):
         row = self.df.iloc[index]
 
-        if row["pdb"] is None:
+        if pd.isna(row["pdb"]):
             return (None, None)
 
         import nglview as nv
@@ -744,7 +767,10 @@ class Data:
             logger.info(f"Reading MSA file:{a3m_file}")
             querie = a3m_file.split("/")[-1].split(".")[0]
 
-            a3m_lines = open(os.path.join(self.dir, a3m_file), "r").readlines()[1:]
+            with open(os.path.join(self.dir, a3m_file), "r") as f:
+                all_lines = f.readlines()
+            a3m_header = all_lines[0] if all_lines[0].startswith("#") else None
+            a3m_lines = all_lines[1:] if a3m_header else all_lines
             seqs, mtx, nams = sequence.parse_a3m(
                 a3m_lines=a3m_lines, filter_qid=filter_qid, filter_cov=filter_cov
             )
@@ -753,14 +779,70 @@ class Data:
             feature_dict["msa"] = sequence.convert_aa_msa(seqs)
             feature_dict["num_alignments"] = len(seqs)
 
-            if len(seqs) == sum(self.chain_length[querie]):
-                feature_dict["asym_id"] = []
-                for i, chain_len in enumerate(self.chain_length[querie]):
-                    feature_dict["asym_id"] += [i + 1.0] * chain_len
-                feature_dict["asym_id"] = np.array(feature_dict["asym_id"])
+            # Colour MSA columns by (unique) chain when the layout is known.
+            blocks = self._msa_chain_blocks(querie, a3m_header, len(seqs[0]))
+            if len(blocks) > 1:
+                feature_dict["asym_id"] = np.concatenate(
+                    [
+                        np.full(block_len, i + 1.0)
+                        for i, (block_len, _) in enumerate(blocks)
+                    ]
+                )
 
             fig = plot.plot_msa_v2(feature_dict)
             plt.show()
+
+    def _msa_chain_blocks(self, query, a3m_header, msa_len):
+        """Split MSA columns into blocks of unique chains.
+
+        ColabFold a3m files start with ``#len1,len2\tcard1,card2``: the
+        length and the copy number of each unique chain. Each block of
+        columns is shared by every copy of that chain.
+
+        Returns
+        -------
+        list of (int, list)
+            ``(block_length, chain_ids)`` for each unique chain, in order.
+        """
+        chains = list(self.chains.get(query, []))
+        chain_lengths = list(self.chain_length.get(query, []))
+
+        if a3m_header:
+            try:
+                len_field, card_field = a3m_header[1:].split()[:2]
+                lengths = [int(x) for x in len_field.split(",")]
+                cards = [int(x) for x in card_field.split(",")]
+            except ValueError:
+                lengths, cards = [], []
+            if (
+                lengths
+                and len(lengths) == len(cards)
+                and sum(lengths) == msa_len
+                and sum(cards) == len(chains)
+            ):
+                blocks = []
+                pos = 0
+                for length, card in zip(lengths, cards):
+                    blocks.append((length, chains[pos : pos + card]))
+                    pos += card
+                return blocks
+
+        # No usable header: one block per chain if the widths match,
+        # otherwise group chains of identical length (homomers).
+        if sum(chain_lengths) == msa_len:
+            return [(n, [c]) for n, c in zip(chain_lengths, chains)]
+        blocks = []
+        for chain, length in zip(chains, chain_lengths):
+            for block_len, block_chains in blocks:
+                if block_len == length:
+                    block_chains.append(chain)
+                    break
+            else:
+                blocks.append((length, [chain]))
+        assert (
+            sum(b[0] for b in blocks) == msa_len
+        ), f"MSA width {msa_len} does not match the chain lengths {chain_lengths}"
+        return blocks
 
     def count_msa_seq(self):
         """
@@ -789,7 +871,10 @@ class Data:
             logger.info(f"Reading MSA file:{a3m_file}")
             querie = a3m_file.split("/")[-1].split(".")[0]
 
-            a3m_lines = open(os.path.join(self.dir, a3m_file), "r").readlines()[1:]
+            with open(os.path.join(self.dir, a3m_file), "r") as f:
+                all_lines = f.readlines()
+            a3m_header = all_lines[0] if all_lines[0].startswith("#") else None
+            a3m_lines = all_lines[1:] if a3m_header else all_lines
             seqs, mtx, nams = sequence.parse_a3m(
                 a3m_lines=a3m_lines, filter_qid=0, filter_cov=0
             )
@@ -797,45 +882,24 @@ class Data:
             feature_dict["msa"] = sequence.convert_aa_msa(seqs)
             feature_dict["num_alignments"] = len(seqs)
 
-            seq_dict = {}
-            for chain in self.chains[querie]:
-                seq_dict[chain] = 0
+            # MSA columns are laid out per unique chain; each block applies
+            # to every copy of that chain (homomers share one block).
+            blocks = self._msa_chain_blocks(querie, a3m_header, len(seqs[0]))
 
-            chain_len_list = self.chain_length[querie]
-            chain_list = self.chains[querie]
-            seq_len = sum(chain_len_list)
+            seq_dict = {chain: 0 for chain in self.chains[querie]}
+            start = 0
+            for block_len, block_chains in blocks:
+                n_seq = sum(
+                    seq[start : start + block_len].count("-") < block_len
+                    for seq in seqs
+                )
+                for chain in block_chains:
+                    seq_dict[chain] = n_seq
+                start += block_len
 
-            # Treat the cases of homomers
-            # I compare the length of each sequence with the other ones
-            # It is wrong and should be FIXED
-            # The original sequence should be retrieved from eg. the pdb file
-            if len(seqs[0]) != seq_len:
-                new_chain_len = []
-                new_chain_list = []
-                for i, seq_len in enumerate(chain_len_list):
-                    if seq_len not in chain_len_list[:i]:
-                        new_chain_len.append(seq_len)
-                        new_chain_list.append(chain_list[i])
-
-                chain_len_list = new_chain_len
-                chain_list = new_chain_list
-                seq_len = sum(chain_len_list)
-
-            assert (
-                len(seqs[0]) == seq_len
-            ), f"len(seqs[0])={len(seqs[0])} != seq_len={seq_len}"
-
-            for seq in seqs:
-                start = 0
-                for i, num in enumerate(chain_len_list):
-                    gap_num = seq[start : start + num].count("-")
-                    if gap_num < num:
-                        seq_dict[chain_list[i]] += 1
-                    start += num
-
-            alignement_len[
-                querie
-            ] = seq_dict  # [seq_dict[chain] for chain in self.chains[querie]]
+            alignement_len[querie] = (
+                seq_dict  # [seq_dict[chain] for chain in self.chains[querie]]
+            )
         return alignement_len
 
     def show_plot_info(self, cmap=cm.vik):

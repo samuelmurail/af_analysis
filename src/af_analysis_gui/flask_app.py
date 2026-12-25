@@ -12,12 +12,21 @@ from typing import Any
 import numpy as np
 import scipy.cluster.hierarchy as _sch
 import scipy.spatial.distance as _ssd
-from flask import Flask, Response, jsonify, render_template, request, send_from_directory
+from flask import (
+    Flask,
+    Response,
+    jsonify,
+    render_template,
+    request,
+    send_from_directory,
+)
 
 import af_analysis
 from af_analysis.data import concat_data
 
 APP_DIR = Path(__file__).resolve().parent
+# cLIS matrix column written by analysis.cLIS_matrix ("LIA" in older CSVs).
+_LIA_COLUMNS = ("cLIS", "LIA")
 
 
 def _normalize_for_json(value: Any) -> Any:
@@ -125,6 +134,30 @@ class _TqdmStream:
 # Bounded so a slow client can't grow memory unboundedly.
 _PROGRESS_QUEUE: queue.Queue = queue.Queue(maxsize=512)
 
+_END_EVENT = {"desc": "__end__", "n": 0, "total": 0, "done": True}
+
+# Incremented each time a progress stream is opened; an older stream sees
+# that it was superseded and stops consuming events meant for the new one.
+_STREAM_GENERATION = 0
+_STREAM_LOCK = Lock()
+
+
+def _push_end_event() -> None:
+    """Put the end marker on the progress queue without ever raising.
+
+    If no client is draining the queue it may be full of progress events;
+    drop the oldest ones so the end marker always gets through.
+    """
+    while True:
+        try:
+            _PROGRESS_QUEUE.put_nowait(dict(_END_EVENT))
+            return
+        except queue.Full:
+            try:
+                _PROGRESS_QUEUE.get_nowait()
+            except queue.Empty:
+                pass
+
 
 STATE = AppState()
 
@@ -168,7 +201,9 @@ def index():
 
 @app.get("/favicon.ico")
 def favicon():
-    return send_from_directory(str(APP_DIR / "static" / "img"), "favicon.ico", mimetype="image/x-icon")
+    return send_from_directory(
+        str(APP_DIR / "static" / "img"), "favicon.ico", mimetype="image/x-icon"
+    )
 
 
 @app.post("/api/load")
@@ -178,7 +213,7 @@ def api_load_dataset():
 
     payload = request.get_json(silent=True) or {}
     directory = str(payload.get("directory", "")).strip()
-    csv_path  = str(payload.get("csv", "")).strip()
+    csv_path = str(payload.get("csv", "")).strip()
     format_name = str(payload.get("format", "auto")).strip() or "auto"
     reset_dataset = bool(payload.get("reset_dataset", True))
 
@@ -207,7 +242,9 @@ def api_load_dataset():
             new_data = af_analysis.Data(csv=csv_path, verbose=True)
         else:
             format_arg = None if format_name == "auto" else format_name
-            new_data = af_analysis.Data(directory=directory, format=format_arg, verbose=True)
+            new_data = af_analysis.Data(
+                directory=directory, format=format_arg, verbose=True
+            )
         with STATE.lock:
             if reset_dataset or STATE.af_data is None:
                 data = new_data
@@ -218,9 +255,7 @@ def api_load_dataset():
     except Exception:
         with STATE.lock:
             STATE.last_error = traceback.format_exc()
-        _PROGRESS_QUEUE.put_nowait(
-            {"desc": "__end__", "n": 0, "total": 0, "done": True}
-        )
+        _push_end_event()
         return (
             jsonify({"error": "Failed to load dataset", "details": STATE.last_error}),
             500,
@@ -231,8 +266,10 @@ def api_load_dataset():
                 sys.modules[_mod_name].tqdm = _orig
         _tqdm_mod.auto.tqdm = _orig_auto
 
-    _PROGRESS_QUEUE.put_nowait({"desc": "__end__", "n": 0, "total": 0, "done": True})
-    return jsonify({"ok": True, "rows": int(len(data.df)), "reset_dataset": reset_dataset})
+    _push_end_event()
+    return jsonify(
+        {"ok": True, "rows": int(len(data.df)), "reset_dataset": reset_dataset}
+    )
 
 
 @app.get("/api/browse")
@@ -279,8 +316,10 @@ def api_table():
     has_lis = "LIS" in df.columns and bool(
         df["LIS"].apply(lambda v: isinstance(v, (list, np.ndarray))).any()
     )
-    has_lia = "LIA" in df.columns and bool(
-        df["LIA"].apply(lambda v: isinstance(v, (list, np.ndarray))).any()
+    has_lia = any(
+        col in df.columns
+        and bool(df[col].apply(lambda v: isinstance(v, (list, np.ndarray))).any())
+        for col in _LIA_COLUMNS
     )
     has_iptm_d0_matrix = "ipTM_d0_matrix" in df.columns and bool(
         df["ipTM_d0_matrix"].apply(lambda v: isinstance(v, (list, np.ndarray))).any()
@@ -457,8 +496,13 @@ def api_lia():
         return jsonify({"error": "Model index out of range"}), 400
 
     row = data.df.iloc[index]
-    lia = row.get("LIA")
-    if not isinstance(lia, (list, np.ndarray)):
+    lia = None
+    for col in _LIA_COLUMNS:
+        value = row.get(col)
+        if isinstance(value, (list, np.ndarray)):
+            lia = value
+            break
+    if lia is None:
         return jsonify({"error": "No LIA data for this model"}), 404
 
     query = row.get("query")
@@ -567,13 +611,16 @@ def api_health():
     directory = (
         str(STATE.af_data.dir) if loaded and getattr(STATE.af_data, "dir", None) else ""
     )
-    return jsonify({"loaded": loaded, "rows": rows, "directory": directory, "cwd": str(Path.cwd())})
+    return jsonify(
+        {"loaded": loaded, "rows": rows, "directory": directory, "cwd": str(Path.cwd())}
+    )
 
 
 @app.get("/api/export_csv")
 def api_export_csv():
     """Export the full dataframe as CSV using Data.export_csv()."""
     import io
+
     try:
         data = _require_data()
     except RuntimeError as exc:
@@ -593,14 +640,37 @@ def api_export_csv():
 def api_progress_stream():
     """Server-Sent Events stream of tqdm progress from the current computation."""
 
+    global _STREAM_GENERATION
+    with _STREAM_LOCK:
+        _STREAM_GENERATION += 1
+        generation = _STREAM_GENERATION
+
     def generate():
+        idle = 0.0
         while True:
+            if generation != _STREAM_GENERATION:
+                return  # a newer stream owns the queue now
             try:
-                event = _PROGRESS_QUEUE.get(timeout=60)  # wait up to 60 s
+                event = _PROGRESS_QUEUE.get(timeout=1.0)
             except queue.Empty:
-                # Send a keep-alive comment so the connection stays open.
-                yield ": keep-alive\n\n"
+                idle += 1.0
+                if idle >= 15.0:
+                    # Send a keep-alive comment so the connection stays open.
+                    idle = 0.0
+                    yield ": keep-alive\n\n"
                 continue
+            idle = 0.0
+            if generation != _STREAM_GENERATION:
+                # Superseded while waiting: hand the event back to the newer
+                # stream instead of swallowing it.
+                if event.get("desc") == "__end__":
+                    _push_end_event()
+                else:
+                    try:
+                        _PROGRESS_QUEUE.put_nowait(event)
+                    except queue.Full:
+                        pass
+                return
             payload = json.dumps(event)
             yield f"data: {payload}\n\n"
             if event.get("done") and event.get("desc") == "__end__":
@@ -668,9 +738,7 @@ def api_compute():
             ana.ipSAE(data, pae_cutoff=pae_cutoff)
         cols_added = [c for c in data.df.columns if c not in cols_before]
     except Exception:
-        _PROGRESS_QUEUE.put_nowait(
-            {"desc": "__end__", "n": 0, "total": 0, "done": True}
-        )
+        _push_end_event()
         return (
             jsonify({"error": "Computation failed", "details": traceback.format_exc()}),
             500,
@@ -681,7 +749,7 @@ def api_compute():
         _tqdm_mod.auto.tqdm = _orig_auto
 
     # Signal the SSE stream that computation is finished.
-    _PROGRESS_QUEUE.put_nowait({"desc": "__end__", "n": 0, "total": 0, "done": True})
+    _push_end_event()
     return jsonify({"ok": True, "columns_added": cols_added})
 
 
@@ -705,7 +773,7 @@ def api_cluster():
 
     payload = request.get_json(silent=True) or {}
     threshold = float(payload.get("threshold") or 2.0)
-    align_selection    = payload.get("align_selection")    or "backbone"
+    align_selection = payload.get("align_selection") or "backbone"
     distance_selection = payload.get("distance_selection") or "backbone"
     rmsd_scale = bool(payload.get("rmsd_scale", False))
 
@@ -717,9 +785,9 @@ def api_cluster():
             break
 
     _orig_clust = _clust_mod.tqdm
-    _orig_auto  = _tqdm_mod.auto.tqdm
-    _clust_mod.tqdm      = _TqdmStream
-    _tqdm_mod.auto.tqdm  = _TqdmStream
+    _orig_auto = _tqdm_mod.auto.tqdm
+    _clust_mod.tqdm = _TqdmStream
+    _tqdm_mod.auto.tqdm = _TqdmStream
 
     try:
         cluster_result = _clust_mod.hierarchical(
@@ -743,20 +811,18 @@ def api_cluster():
         if isinstance(universes, dict):
             STATE.cluster_universes = universes
     except Exception:
-        _clust_mod.tqdm     = _orig_clust
+        _clust_mod.tqdm = _orig_clust
         _tqdm_mod.auto.tqdm = _orig_auto
-        _PROGRESS_QUEUE.put_nowait(
-            {"desc": "__end__", "n": 0, "total": 0, "done": True}
-        )
+        _push_end_event()
         return (
             jsonify({"error": "Clustering failed", "details": traceback.format_exc()}),
             500,
         )
     finally:
-        _clust_mod.tqdm     = _orig_clust
+        _clust_mod.tqdm = _orig_clust
         _tqdm_mod.auto.tqdm = _orig_auto
 
-    _PROGRESS_QUEUE.put_nowait({"desc": "__end__", "n": 0, "total": 0, "done": True})
+    _push_end_event()
 
     # Build per-query response using positional (reset) row indices so they
     # match the `row` field used by the table and structure endpoints.
@@ -771,22 +837,25 @@ def api_cluster():
             clust = row.get("cluster")
             if pd.isnull(mds1) or pd.isnull(mds2):
                 continue
-            points.append({
-                "row": int(pos_idx),
-                "x": float(mds1),
-                "y": float(mds2),
-                "cluster": int(clust) if not pd.isnull(clust) else None,
-            })
+            points.append(
+                {
+                    "row": int(pos_idx),
+                    "x": float(mds1),
+                    "y": float(mds2),
+                    "cluster": int(clust) if not pd.isnull(clust) else None,
+                }
+            )
         n_clusters = int(qdf["cluster"].dropna().nunique()) if "cluster" in qdf else 0
         dendrogram_data = None
         distmat_list = None
+        dm = None  # reset per query: never reuse another query's matrix
         if distance_matrices and query in distance_matrices:
             # Keep the exact distance matrix for this query so client-side can reuse it.
-            #distmat_list = distance_matrices[query].tolist()
-            dm = np.array(distance_matrices[query])   # shape (n_valid, n_valid)
+            # distmat_list = distance_matrices[query].tolist()
+            dm = np.array(distance_matrices[query])  # shape (n_valid, n_valid)
             distmat_list = dm.tolist()
 
-        if len(points) >= 2:
+        if dm is not None and len(points) >= 2 and dm.shape[0] == len(points):
             try:
                 # dm already covers exactly the valid (non-null pdb) rows,
                 # in the same order — no index remapping needed.
@@ -796,11 +865,11 @@ def api_cluster():
 
                 row_list = [p["row"] for p in points]
                 dendrogram_data = {
-                    "icoord":    dend["icoord"],
-                    "dcoord":    dend["dcoord"],
+                    "icoord": dend["icoord"],
+                    "dcoord": dend["dcoord"],
                     # Map leaf positions back to the original positional row index.
-                    "leaves":    [int(row_list[i]) for i in dend["leaves"]],
-                    "n":         len(dend["leaves"]),
+                    "leaves": [int(row_list[i]) for i in dend["leaves"]],
+                    "n": len(dend["leaves"]),
                     "threshold": threshold,
                 }
                 """
@@ -838,13 +907,15 @@ def api_cluster():
             except Exception:
                 pass
 
-        queries.append({
-            "query": str(query),
-            "points": points,
-            "n_clusters": n_clusters,
-            "dendrogram": dendrogram_data,
-            "distance_matrix": distmat_list,
-        })
+        queries.append(
+            {
+                "query": str(query),
+                "points": points,
+                "n_clusters": n_clusters,
+                "dendrogram": dendrogram_data,
+                "distance_matrix": distmat_list,
+            }
+        )
 
     return jsonify({"queries": queries})
 
@@ -869,7 +940,14 @@ def api_superpose():
         return jsonify({"error": "No rows specified"}), 400
 
     if query not in STATE.cluster_universes:
-        return jsonify({"error": "No clustering universe for this query. Run Clusterize first."}), 404
+        return (
+            jsonify(
+                {
+                    "error": "No clustering universe for this query. Run Clusterize first."
+                }
+            ),
+            404,
+        )
 
     u, files = STATE.cluster_universes[query]
 
@@ -899,7 +977,8 @@ def api_superpose():
     # Write aligned frames as a multi-model PDB via a temp file (MDAnalysis PDB
     # writer requires a real filename path — it cannot write to a StringIO).
     import tempfile, os
-    tmp_fd, tmp_path = tempfile.mkstemp(suffix='.pdb')
+
+    tmp_fd, tmp_path = tempfile.mkstemp(suffix=".pdb")
     os.close(tmp_fd)
     try:
         with mda.Writer(tmp_path, n_atoms=u.atoms.n_atoms, multiframe=True) as w:
@@ -909,15 +988,28 @@ def api_superpose():
         with open(tmp_path) as fh:
             pdb_text = fh.read()
     except Exception:
-        return jsonify({"error": "Failed to write superposed PDB", "details": traceback.format_exc()}), 500
+        return (
+            jsonify(
+                {
+                    "error": "Failed to write superposed PDB",
+                    "details": traceback.format_exc(),
+                }
+            ),
+            500,
+        )
     finally:
         try:
             os.unlink(tmp_path)
         except OSError:
             pass
 
-    return jsonify({"structure_text": pdb_text, "structure_format": "pdb",
-                    "n_frames": len(frame_indices)})
+    return jsonify(
+        {
+            "structure_text": pdb_text,
+            "structure_format": "pdb",
+            "n_frames": len(frame_indices),
+        }
+    )
 
 
 def main(argv=None) -> int:
@@ -953,15 +1045,15 @@ def main(argv=None) -> int:
             if path.suffix.lower() == ".csv":
                 data = af_analysis.Data(csv=str(path), verbose=True)
             else:
-                data = af_analysis.Data(directory=str(path), format=args.fmt, verbose=True)
+                data = af_analysis.Data(
+                    directory=str(path), format=args.fmt, verbose=True
+                )
             with STATE.lock:
                 STATE.af_data = data
                 STATE.last_error = ""
             print(f"Loaded {len(data.df)} models from {path}")
         except Exception:
-            print(
-                f"Warning: could not load '{path}':\n{traceback.format_exc()}"
-            )
+            print(f"Warning: could not load '{path}':\n{traceback.format_exc()}")
 
     port = args.port
     max_tries = 10

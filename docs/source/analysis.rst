@@ -24,7 +24,8 @@ supports reading the following directory formats:
 - ColabFold [#ColabFold]_
 - AlphaPulldown [#AlphaPulldown]_
 - Chai-1 [#Chai1]_
-- Boltz1 [#Boltz1]_
+- Boltz1 and Boltz-2 [#Boltz1]_ [#Boltz2]_
+- Protenix [#Protenix]_
 - MassiveFold [#MassiveFold]_
 
 
@@ -552,6 +553,8 @@ References
 .. [#AlphaPulldown] `Yu et al. Bioinformatics (2023) doi: 10.1093/bioinformatics/btac749 <https://doi.org/10.1093/bioinformatics/btac749>`_
 .. [#Chai1] `Chai Discovery et al. bioRxiv (2024) doi: 10.1101/2024.10.10.615955v2 <https://doi.org/10.1101/2024.10.10.615955v2>`_
 .. [#Boltz1] `Wohlwend et al. bioRxiv (2024) doi: 10.1101/2024.11.19.624167 <https://doi.org/10.1101/2024.11.19.624167>`_
+.. [#Boltz2] `Passaro et al. bioRxiv (2025) doi: 10.1101/2025.06.14.659707 <https://doi.org/10.1101/2025.06.14.659707>`_
+.. [#Protenix] `Chen et al. bioRxiv (2025) doi: 10.1101/2025.01.08.631967 <https://doi.org/10.1101/2025.01.08.631967>`_
 .. [#pdockq1] `Bryant et al. Nat Commun (2022) doi: 10.1038/s41467-022-28865-w <https://www.nature.com/articles/s41467-022-28865-w>`_
 .. [#mpdockq] `Bryant et al. Nat Commun (2022) doi: 10.1038/s41467-022-33729-4 <https://www.nature.com/articles/s41467-022-33729-4>`_
 .. [#pdockq2] `Zhu et al. Bioinformatics (2023) doi: 10.1093/bioinformatics/btad424 <https://academic.oup.com/bioinformatics/article/39/7/btad424/7219714>`_

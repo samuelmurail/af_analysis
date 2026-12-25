@@ -35,14 +35,16 @@ AA_RESNAMES = [
     "TYR",
     "VAL",
 ]
-NON_CANONICAL_RESNAMES = ['PTR']
+NON_CANONICAL_RESNAMES = ["PTR"]
 DNA_RESNAMES = ["DA", "DC", "DG", "DT", "A", "T", "G", "C", "U"]
 
 PROTEIN_SEL = "resname " + " ".join(AA_RESNAMES + NON_CANONICAL_RESNAMES)
 NA_SEL = "resname " + " ".join(DNA_RESNAMES)
 TOKEN_SEL = f"({PROTEIN_SEL} and name CA) or ({NA_SEL} and name P) or ions or (not {PROTEIN_SEL} and not {NA_SEL} and noh)"
 TOKEN_SEL_CB = f"name CB C3' or (resname GLY and name CA) or (not {PROTEIN_SEL} and not {NA_SEL} and noh)"
-TOKEN_SEL_PDOCKQ = f"({PROTEIN_SEL} and name CB) or (resname GLY and name CA) or ({NA_SEL} and name P)"
+TOKEN_SEL_PDOCKQ = (
+    f"({PROTEIN_SEL} and name CB) or (resname GLY and name CA) or ({NA_SEL} and name P)"
+)
 TOKEN_SEL_IPLDDT = f"({PROTEIN_SEL} and name CB) or (resname GLY and name CA) or ({NA_SEL} and name P)  or ions or (not {PROTEIN_SEL} and not {NA_SEL} and noh)"
 
 # Autorship information
@@ -104,7 +106,10 @@ def extract_pae_json(json_file):
 
     if "pae" in local_json:
         pae_array = np.array(local_json["pae"])
-    elif "predicted_aligned_error" in local_json[0]:
+    elif "token_pair_pae" in local_json:
+        # Protenix full_data_sample_*.json files
+        pae_array = np.array(local_json["token_pair_pae"])
+    elif isinstance(local_json, list) and "predicted_aligned_error" in local_json[0]:
         pae_array = np.array(local_json[0]["predicted_aligned_error"])
     else:
         raise ValueError("No PAE found in the json file.")
@@ -190,7 +195,7 @@ def extract_fields_file(data_file, fields):
     value
     """
 
-    if data_file is None:
+    if pd.isna(data_file):
         return None
 
     if data_file.endswith(".json"):
@@ -420,7 +425,7 @@ def pdockq(data):
     for pdb in tqdm(
         data.df["pdb"], total=len(data.df["pdb"]), disable=disable, desc="pdockq"
     ):
-        if pdb is None or pdb is np.nan:
+        if pd.isna(pdb):
             pdockq_list.append(None)
             continue
 
@@ -471,7 +476,7 @@ def mpdockq(data):
     for pdb in tqdm(
         data.df["pdb"], total=len(data.df["pdb"]), disable=disable, desc="mpdockq"
     ):
-        if pdb is None or pdb is np.nan:
+        if pd.isna(pdb):
             pdockq_list.append(None)
             continue
 
@@ -501,18 +506,9 @@ def pdockq2(data):
 
     """
 
-    pdockq_list = []
-
-    max_chain_num = 0
-    max_chain_val = []
-    for query in data.chains:
-        chain_num = len(data.chains[query])
-        if chain_num > max_chain_num:
-            max_chain_num = chain_num
-            max_chain_val = data.chains[query]
-
-    for i in range(max_chain_num):
-        pdockq_list.append([])
+    # One {chain_id: pdockq2} dict per row, keyed by the chain ID actually
+    # scored, so values always land in the matching ``pdockq2_<chain>`` column.
+    row_values = []
 
     disable = not getattr(data, "verbose", True)
 
@@ -527,33 +523,34 @@ def pdockq2(data):
         disable=disable,
         desc="pdockq2",
     ):
-        if (
-            pdb is not None
-            and pdb is not np.nan
-            and data_path is not None
-            and data_path is not np.nan
-        ):
-            model = pdb_cpp.Coor(pdb)
-            # with open(json_path) as f:
-            #     local_json = json.load(f)
-            # pae_array = np.array(local_json["pae"])
-            pae_array = get_pae(data_path)
+        if pd.isna(pdb) or pd.isna(data_path):
+            row_values.append({})
+            continue
 
-            pdockq2 = compute_pdockQ2(model, pae_array)
+        model = pdb_cpp.Coor(pdb)
+        pae_array = get_pae(data_path)
+        pdockq2 = compute_pdockQ2(model, pae_array)
+        # compute_pdockQ2 orders chains with np.unique on the same selection.
+        chain_ids = np.unique(np.asarray(model.select_atoms(TOKEN_SEL).chain_str))
+        row_values.append(
+            {chain: values[0] for chain, values in zip(chain_ids, pdockq2)}
+        )
 
-            for i in range(max_chain_num):
-                if i < len(pdockq2):
-                    pdockq_list[i].append(pdockq2[i][0])
-                else:
-                    pdockq_list[i].append(None)
+    # Column order: chains in file order per query, then any others.
+    column_chains = []
+    for query in data.df["query"].unique():
+        for chain in data.chains.get(query, []):
+            if chain not in column_chains:
+                column_chains.append(chain)
+    for values in row_values:
+        for chain in values:
+            if chain not in column_chains:
+                column_chains.append(chain)
 
-        else:
-            for i in range(max_chain_num):
-                pdockq_list[i].append(None)
-
-    # print(pdockq_list)
-    for i in range(max_chain_num):
-        data.df.loc[:, f"pdockq2_{max_chain_val[i]}"] = pdockq_list[i]
+    for chain in column_chains:
+        data.df.loc[:, f"pdockq2_{chain}"] = [
+            values.get(chain) for values in row_values
+        ]
 
 
 def inter_chain_pae(data, fun=np.mean):
@@ -585,7 +582,7 @@ def inter_chain_pae(data, fun=np.mean):
         disable=disable,
         desc="inter_chain_pae",
     ):
-        if data_path is not None and data_path is not np.nan:
+        if not pd.isna(data_path):
             pae_array = get_pae(data_path)
 
             chain_lens = data.chain_length[query]
@@ -723,24 +720,24 @@ def LIS_matrix(data, pae_cutoff=12.0):
 def cLIS_matrix(data, pae_cutoff=12.0, dist_cutoff=8.0):
     """Compute the cLIS score from the PAE matrix and pdb file.
 
-        Implementation is based on the cLIS from the IPSAE package
-        https://github.com/flyark/AFM-LIS
+    Implementation is based on the cLIS from the IPSAE package
+    https://github.com/flyark/AFM-LIS
 
-        Cite:
-        .. [1] Dunbrack RL Jr. "Rēs ipSAE loquunt: What’s wrong with AlphaFold’s
-        ipTM score and how to fix it" bioRxiv (2025).
+    Cite:
+    .. [1] Dunbrack RL Jr. "Rēs ipSAE loquunt: What’s wrong with AlphaFold’s
+    ipTM score and how to fix it" bioRxiv (2025).
 
-        Parameters
-        ----------
-        data : AFData
-            object containing the dipSAE(ata
-        ref_dict : dict
-            dictionary containing the reference PAE matrix for each query
+    Parameters
+    ----------
+    data : AFData
+        object containing the dipSAE(ata
+    ref_dict : dict
+        dictionary containing the reference PAE matrix for each query
 
-        Returns
-        -------
-        None
-            The dataframe is modified in place.
+    Returns
+    -------
+    None
+        The dataframe is modified in place.
     """
 
     LIA_matrix_list = []
@@ -1099,7 +1096,7 @@ def compute_ftdmp(
         com_input = "\n".join(pdb_list)
         com_input += "\n"
 
-        (stdout_data, stderr_data) = proc.communicate(com_input.encode())
+        stdout_data, stderr_data = proc.communicate(com_input.encode())
 
         # print(stdout_data)
         # print(stderr_data)
@@ -1123,7 +1120,7 @@ def compute_ftdmp(
         ftdmp_df = pd.concat([ftdmp_df, df], ignore_index=True)
 
     my_data.df["ID"] = [
-        os.path.basename(file_path) if file_path is not None else None
+        os.path.basename(file_path) if not pd.isna(file_path) else None
         for file_path in my_data.df["pdb"]
     ]
     my_data.df = my_data.df.merge(ftdmp_df, on="ID", how="inner")
@@ -1132,11 +1129,11 @@ def compute_ftdmp(
 
 
 def compute_dockq(
-        data,
-        ref_dict,
-        dockq_thresold=0.3,
-        peptide=False,
-    ):
+    data,
+    ref_dict,
+    dockq_thresold=0.3,
+    peptide=False,
+):
     """Compute the DockQ score from the PAE matrix.
 
     Parameters
@@ -1170,15 +1167,10 @@ def compute_dockq(
         disable=disable,
         desc="dockq",
     ):
-        if (
-            query not in ref_dict
-            or data.chain_length[query] is None
-            or pdb is None
-            or pdb is np.nan
-        ):
+        if query not in ref_dict or data.chain_length[query] is None or pd.isna(pdb):
             if query not in ref_dict:
                 logger.warning(f"No reference pdb structure found for query {query}.")
-            if pdb is None or pdb is np.nan:
+            if pd.isna(pdb):
                 logger.warning(f"No PDB file found for query {query}.")
 
             dockq_list.append(None)
@@ -1220,21 +1212,21 @@ def compute_dockq(
             new_results = [dockq_score]
 
             new_dockq = pdb_cpp_analysis.dockQ_multimer(
-                    model,
-                    ref_coor,
-                    peptide=peptide,
-                )
+                model,
+                ref_coor,
+                peptide=peptide,
+            )
             # print(new_dockq)
             # print(f"DockQ scores for different alignement modes: {new_dockq['interfaces']}")
-            for value in new_dockq['interfaces']:
+            for value in new_dockq["interfaces"]:
                 # print(value)
                 # print(type(new_dockq['interfaces']))
                 # print(new_dockq['interfaces'][value])
 
-                #print(f"Interface {key}: DockQ={value:.3f}")
-                if new_dockq['interfaces'][value] is not None:
+                # print(f"Interface {key}: DockQ={value:.3f}")
+                if new_dockq["interfaces"][value] is not None:
                     # print(new_dockq['interfaces'][value]['DockQ'])
-                    new_results.append(new_dockq['interfaces'][value])
+                    new_results.append(new_dockq["interfaces"][value])
 
             # Select the best result
             # print(new_results)
@@ -1383,7 +1375,6 @@ def compute_iptm_d0_values(pae_array, chain_ids, chain_length, chain_type):
     iptm_size = 0.0
     for i in range(len(chain_length)):
         for j in range(len(chain_length)):
-            # if i != j:
             do_chain = chain_length[i] + chain_length[j]
             type = (
                 "nucleic_acid"
@@ -1401,8 +1392,11 @@ def compute_iptm_d0_values(pae_array, chain_ids, chain_length, chain_type):
             )
             iptm_d0_mean = fun(iptm_d0_matrix)
             iptm_d0_dict[f"ipTM_d0_{chain_ids[i]}_{chain_ids[j]}"] = iptm_d0_mean
-            iptm_do_sum += iptm_d0_mean * chain_length[i] * chain_length[j]
-            iptm_size += chain_length[i] * chain_length[j]
+            # The global score only aggregates inter-chain blocks; diagonal
+            # (intra-chain) blocks are kept in the per-pair values only.
+            if i != j:
+                iptm_do_sum += iptm_d0_mean * chain_length[i] * chain_length[j]
+                iptm_size += chain_length[i] * chain_length[j]
 
     iptm_d0_dict[f"ipTM_d0"] = iptm_do_sum / iptm_size if iptm_size > 0 else None
     return iptm_d0_dict
@@ -1737,9 +1731,9 @@ def compute_iptm_d0_interface_values(
                 # Apply distance cutoff
                 iptm_d0_matrix[sub_distance > 10.0] = np.nan
                 iptm_d0_mean = fun(iptm_d0_matrix)
-                iptm_d0_dict[
-                    f"ipTM_interface_{chain_ids[i]}_{chain_ids[j]}"
-                ] = iptm_d0_mean
+                iptm_d0_dict[f"ipTM_interface_{chain_ids[i]}_{chain_ids[j]}"] = (
+                    iptm_d0_mean
+                )
                 # print(f"ipTM_interface_{chain_ids[i]}_{chain_ids[j]}", iptm_d0_mean)
 
     return iptm_d0_dict
@@ -1782,8 +1776,8 @@ def iplddt(data, sel=TOKEN_SEL_IPLDDT, cutoff=10.0):
         disable=disable,
         desc="iplddt",
     ):
-        if pdb is None or pdb is np.nan:
-            iplddt_list.append(None)
+        if pd.isna(pdb):
+            iplddt_list.append({})
             continue
 
         model = pdb_cpp.Coor(pdb)
@@ -1799,7 +1793,7 @@ def iplddt(data, sel=TOKEN_SEL_IPLDDT, cutoff=10.0):
         model_chains = data.chains.get(
             query, np.unique(np.asarray(coor_CA_CB.chain_str))
         )
-        iplddt_local = {"pdb": pdb}
+        iplddt_local = {}
 
         for i, chain in enumerate(model_chains):
             chain_sel = coor_CA_CB.select_atoms(f"chain {chain}")
@@ -1835,9 +1829,16 @@ def iplddt(data, sel=TOKEN_SEL_IPLDDT, cutoff=10.0):
 
         iplddt_list.append(iplddt_local)
 
-    iplddt_df = pd.DataFrame(iplddt_list)
+    # Assign by position so rows without pdb are kept, duplicates are not
+    # multiplied and the index is preserved.
+    columns = []
+    for values in iplddt_list:
+        for col in values:
+            if col not in columns:
+                columns.append(col)
+    for col in columns:
+        data.df.loc[:, col] = [values.get(col) for values in iplddt_list]
 
-    data.df = data.df.merge(iplddt_df, on="pdb", how="inner")
 
 def chain_plddt(data):
     r"""Compute for each chain the average plddt from the pdb file.
@@ -1875,16 +1876,14 @@ def chain_plddt(data):
         chain_len_sums = np.cumsum([0] + chain_lens)
         chain_ids = data.chains[query]
 
-
         for i, chain in enumerate(chain_ids):
-            plddt_dict[f"plddt_{chain}"] = np.mean(plddt[chain_len_sums[i] : chain_len_sums[i + 1]])
-        
+            plddt_dict[f"plddt_{chain}"] = np.mean(
+                plddt[chain_len_sums[i] : chain_len_sums[i + 1]]
+            )
+
         chain_plddt_list.append(plddt_dict)
 
     chain_plddt_df = pd.DataFrame(chain_plddt_list)
 
     for column in chain_plddt_df.columns:
         data.df.loc[:, column] = chain_plddt_df.loc[:, column].to_numpy()
-
-
-

@@ -481,3 +481,18 @@ def test_read_data_dict():
     ).all()
     print(my_data.df["iptm"])
     assert list(my_data.df["iptm"]) == [0.6, 0.6, 0.59, 0.58, 0.56]
+
+
+def test_extract_with_missing_data_file():
+    """Empty data_file cells are NaN with pandas' string dtype."""
+    data_path = os.path.join(TEST_FILE_PATH, "af3_local_prot_pep_complex")
+    my_data = af_analysis.Data(data_path, format="AF3_local", verbose=False)
+    my_data.df.loc[0, "data_file"] = None
+
+    my_data.extract_fields(["atom_plddts"], disable=True)
+    assert my_data.df.loc[0, "atom_plddts"] is None
+    assert my_data.df.loc[1, "atom_plddts"] is not None
+
+    my_data.extract_data()
+    assert my_data.df.loc[0, "pae"] is None
+    assert my_data.df.loc[1:, "pae"].notna().all()

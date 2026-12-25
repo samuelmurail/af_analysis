@@ -11,8 +11,53 @@ logger = logging.getLogger(__name__)
 # logger.setLevel(logging.INFO)
 
 
+AFFINITY_KEYS = [
+    "affinity_pred_value",
+    "affinity_probability_binary",
+    "affinity_pred_value1",
+    "affinity_probability_binary1",
+    "affinity_pred_value2",
+    "affinity_probability_binary2",
+]
+
+
+def read_affinity(pred_dir, query):
+    """Read the Boltz-2 affinity file of a query, if any.
+
+    Boltz-2 writes one ``affinity_<query>.json`` file per query (and not per
+    model) when the input defines an affinity property. Boltz-1 does not write
+    this file at all.
+
+    Parameters
+    ----------
+    pred_dir : str
+        Path to the ``predictions`` directory.
+    query : str
+        Name of the query (sub-directory of ``predictions``).
+
+    Returns
+    -------
+    dict
+        Affinity scores, empty if no affinity file was found.
+    """
+
+    affinity_file = os.path.join(pred_dir, query, f"affinity_{query}.json")
+
+    if not os.path.isfile(affinity_file):
+        return {}
+
+    with open(affinity_file, "r") as f_in:
+        affinity_dict = json.load(f_in)
+
+    return {key: value for key, value in affinity_dict.items() if key in AFFINITY_KEYS}
+
+
 def read_dir(directory):
     """Extract pdb list from a directory.
+
+    Works with both Boltz-1 and Boltz-2 output, which share the same
+    ``predictions/<query>/`` layout. Boltz-2 affinity scores are added as
+    extra columns when an ``affinity_<query>.json`` file is present.
 
     Parameters
     ----------
@@ -33,6 +78,9 @@ def read_dir(directory):
     pred_dir = os.path.join(directory, "predictions")
 
     for query in os.listdir(pred_dir):
+        # Boltz-2 only, one file per query
+        affinity_dict = read_affinity(pred_dir, query)
+
         for file in os.listdir(os.path.join(os.path.join(pred_dir, query))):
             # We only consider .cif files that do not start with a dot (hidden files)
             if file.endswith(".cif") and not file.startswith("."):
@@ -65,12 +113,13 @@ def read_dir(directory):
                     info_dict["data_file"] = pae_file
 
                 pde_file = os.path.join(
-                    pred_dir, os.path.join(query, f"pae_{query}_model_{model}.npz")
+                    pred_dir, os.path.join(query, f"pde_{query}_model_{model}.npz")
                 )
                 if os.path.isfile(pde_file):
                     info_dict["pde"] = pde_file
 
                 info_dict.update(json_dict)
+                info_dict.update(affinity_dict)
                 log_dict_list.append(info_dict)
 
     log_pd = pd.DataFrame(log_dict_list)

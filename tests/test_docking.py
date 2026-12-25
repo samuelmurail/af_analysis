@@ -3,6 +3,7 @@
 
 import os
 import numpy as np
+import pandas as pd
 import pytest
 
 import af_analysis
@@ -538,3 +539,81 @@ def test_cf_1_5_5_relax():
             for i in range(len(my_data.df))
         ]
     )
+
+
+AF3_DIR = os.path.join(TEST_FILE_PATH, "af3_local_prot_pep_complex")
+
+
+@pytest.fixture
+def af3_data():
+    return af_analysis.Data(AF3_DIR, format="AF3_local", verbose=False)
+
+
+def test_pae_contact_pep(af3_data):
+    docking.pae_contact_pep(af3_data)
+    docking.pae_pep(af3_data)
+    df = af3_data.df
+    expected_pep_rec = [17.443, 18.618, 18.303, 9.407, 10.321]
+    assert np.allclose(df["PAE_contact_pep_rec"], expected_pep_rec, atol=1e-3)
+    expected_rec_pep = [14.477, 15.670, 15.667, 6.857, 7.882]
+    assert np.allclose(df["PAE_contact_rec_pep"], expected_rec_pep, atol=1e-3)
+    # Contacts are the confident part of the interface.
+    assert (df["PAE_contact_pep_rec"] < df["PAE_pep_rec"]).all()
+
+
+def test_pae_contact_pep_missing_pdb(af3_data):
+    af3_data.df.loc[0, "pdb"] = None
+    docking.pae_contact_pep(af3_data)
+    assert pd.isna(af3_data.df.loc[0, "PAE_contact_pep_rec"])
+
+
+def test_iLIS_lig(af3_data):
+    docking.iLIS_lig(af3_data)
+    df = af3_data.df
+    for col in ["LIS_rec_pep", "cLIS_rec_lig", "iLIS_rec_lig", "iLIS_lig_rec"]:
+        assert df[col].notna().all(), col
+    # iLIS is the geometric mean of LIS and cLIS.
+    expected = np.sqrt(df["LIS_rec_pep"] * df["cLIS_rec_lig"])
+    assert np.allclose(df["iLIS_rec_lig"], expected, atol=1e-6)
+
+
+def test_ipTM_d0_lig(af3_data):
+    docking.ipTM_d0_lig(af3_data)
+    df = af3_data.df
+    assert df["ipTM_d0_lig"].iloc[0] == pytest.approx(0.17663, abs=1e-4)
+    assert df["ipTM_d0_rec_lig"].iloc[0] == pytest.approx(df["ipTM_d0_A_B"].iloc[0])
+    assert df["ipTM_d0_lig_rec"].iloc[0] == pytest.approx(df["ipTM_d0_B_A"].iloc[0])
+    # The global score only aggregates inter-chain blocks (equal-size blocks
+    # A-B and B-A, so it is their mean).
+    assert df["ipTM_d0"].iloc[0] == pytest.approx(
+        (df["ipTM_d0_A_B"].iloc[0] + df["ipTM_d0_B_A"].iloc[0]) / 2
+    )
+    assert df["ipTM_d0"].iloc[0] < df["ipTM_d0_A_A"].iloc[0]
+
+
+def test_ipTM_d0_lig_weighted(af3_data):
+    docking.ipTM_d0_lig(af3_data, weight_avg=True)
+    assert af3_data.df["ipTM_d0_lig"].between(0, 1).all()
+
+
+def test_ipSAE_lig(af3_data):
+    docking.ipSAE_lig(af3_data)
+    assert af3_data.df["ipSAE_lig"].iloc[0] == pytest.approx(0.013443, abs=1e-5)
+    assert af3_data.df["ipSAE_lig"].between(0, 1).all()
+    docking.ipSAE_lig(af3_data, weight_avg=True)
+    assert af3_data.df["ipSAE_lig"].between(0, 1).all()
+
+
+def test_ipTM_d0_interface_lig(af3_data):
+    docking.ipTM_d0_interface_lig(af3_data)
+    df = af3_data.df
+    assert df["ipTM_interface_lig"].iloc[0] == pytest.approx(0.34603, abs=1e-4)
+    assert df["ipTM_interface_lig"].between(0, 1).all()
+    docking.ipTM_d0_interface_lig(af3_data, weight_avg=True)
+    assert df["ipTM_interface_lig"].notna().all()
+
+
+def test_ipTM_between_chains(af3_data):
+    docking.ipTM_between_chains(af3_data, ["A", "B"])
+    expected = [row[0][1] for row in af3_data.df["chain_pair_iptm"]]
+    assert np.allclose(af3_data.df["A-B_ipTM"], expected)

@@ -135,3 +135,33 @@ def test_cf_1_5_5_relax_new_clust(mock_show):
     )
     clust_num = len(my_data.df["cluster"].unique())
     assert clust_num == 23
+
+
+def test_hierarchical_interleaved_queries_missing_pdb():
+    """Cluster/MDS values must land on the right rows when queries are
+    interleaved and a model is missing its pdb in a non-final position."""
+    data_path = os.path.join(TEST_FILE_PATH, "af3_local_prot_pep_complex")
+    ref = af_analysis.Data(data_path, format="AF3_local", verbose=False)
+    clustering.hierarchical(ref.df, show_dendrogram=False, threshold=2.0)
+    ref_by_pdb = ref.df.set_index("pdb")[["cluster", "MDS 1"]]
+
+    my_data = af_analysis.Data(data_path, format="AF3_local", verbose=False)
+    # Interleave the two queries and drop the pdb of the first row.
+    df = my_data.df.iloc[[0, 3, 1, 4, 2]].reset_index(drop=True)
+    missing_pdb = df.loc[0, "pdb"]
+    df.loc[0, "pdb"] = None
+    clustering.hierarchical(df, show_dendrogram=False, threshold=2.0)
+
+    assert len(df) == 5
+    assert df["cluster"].isna().iloc[0]
+    assert np.isnan(float(df["MDS 1"].iloc[0]))
+    assert df["cluster"].iloc[1:].notna().all()
+    assert df["MDS 1"].iloc[1:].notna().all()
+    # Rows of the untouched query (7adt) keep the same grouping as the
+    # reference (labels may be renumbered, MDS is not deterministic).
+    rows = df[df["query"].str.startswith("7adt")]
+    assert len(rows) == 2
+    same_new = rows["cluster"].iloc[0] == rows["cluster"].iloc[1]
+    ref_clusters = [ref_by_pdb.loc[p, "cluster"] for p in rows["pdb"]]
+    assert same_new == (ref_clusters[0] == ref_clusters[1])
+    assert missing_pdb not in df["pdb"].tolist()

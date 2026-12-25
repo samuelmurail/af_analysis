@@ -113,6 +113,8 @@ The format selector exposes the formats supported by the current GUI implementat
 * ``alphapulldown``
 * ``alphapulldown_full``
 * ``boltz1``
+* ``boltz2``
+* ``protenix``
 * ``chai1``
 * ``massivefold``
 * ``full_massivefold``

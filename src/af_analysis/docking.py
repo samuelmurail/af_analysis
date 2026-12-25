@@ -1,9 +1,9 @@
 import numpy as np
+import pandas as pd
 import pdb_cpp
 
 from tqdm.auto import tqdm
 from . import data, analysis
-
 
 # Autorship information
 __author__ = "Alaa Reguei, Samuel Murail"
@@ -104,7 +104,7 @@ def pae_contact_pep(my_data, fun=np.mean, cutoff=8.0, max_pae=30.98):
     ):
         chains = my_data.chains[query]
 
-        if pdb is None or data_file is None:
+        if pd.isna(pdb) or pd.isna(data_file):
             pep_rec_pae_list.append(None)
             rec_pep_pae_list.append(None)
             continue
@@ -128,8 +128,9 @@ def pae_contact_pep(my_data, fun=np.mean, cutoff=8.0, max_pae=30.98):
         rec_mask = np.zeros(pae.shape)
         lig_mask = np.zeros(pae.shape)
 
-        rec_mask[contact_rec.residue, :] = 1
-        lig_mask[:, contact_lig.residue] = 1
+        # uniq_resid is the 0-based residue index across chains (PAE index).
+        rec_mask[np.asarray(contact_rec.uniq_resid).ravel(), :] = 1
+        lig_mask[:, np.asarray(contact_lig.uniq_resid).ravel()] = 1
         pair_mask = np.logical_and(rec_mask, lig_mask)
 
         rec_pep_pae = fun(pae[pair_mask])
@@ -209,7 +210,7 @@ def plddt_contact_pep(my_data, fun=np.mean, cutoff=8.0):
             rec_plddt_list.append(None)
             continue
 
-        if pdb is None:
+        if pd.isna(pdb):
             lig_plddt_list.append(None)
             rec_plddt_list.append(None)
             continue
