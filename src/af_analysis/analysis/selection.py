@@ -33,3 +33,5 @@ TOKEN_SEL_PDOCKQ = (
     f"({PROTEIN_SEL} and name CB) or (resname GLY and name CA) or ({NA_SEL} and name P)"
 )
 TOKEN_SEL_IPLDDT = f"({PROTEIN_SEL} and name CB) or (resname GLY and name CA) or ({NA_SEL} and name P)  or ions or (not {PROTEIN_SEL} and not {NA_SEL} and noh)"
+# mpDockQ counts contacts between protein chains only.
+TOKEN_SEL_MPDOCKQ = f"({PROTEIN_SEL} and name CB) or (resname GLY and name CA)"

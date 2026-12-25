@@ -3,11 +3,6 @@
 import logging
 
 import numpy as np
-import pandas as pd
-from tqdm.auto import tqdm
-
-from .pae import get_pae
-from .utils import _set_matrix_column
 
 logger = logging.getLogger(__name__)
 
@@ -35,55 +30,9 @@ def ipTM_d0(data):
         The dataframe is modified in place.
     """
 
-    iptm_d0_list = []
-    iptm_d0_matrix_list = []
+    from .pipeline import compute
 
-    disable = not getattr(data, "verbose", True)
-
-    for query, data_file in tqdm(
-        zip(data.df["query"], data.df["data_file"]),
-        total=len(data.df["query"]),
-        disable=disable,
-        desc="ipTM_d0",
-    ):
-        PAE_matrix = get_pae(data_file)
-        if PAE_matrix is None:
-            logger.warning(f"No PAE matrix found for query {query}.")
-            iptm_d0_list.append(
-                {f"ipTM_d0_{data.chains[query][0]}_{data.chains[query][1]}": None}
-            )
-            iptm_d0_matrix_list.append(None)
-            continue
-
-        # Check if the PAE matrix is square
-        iptm_d0_values = compute_iptm_d0_values(
-            pae_array=PAE_matrix,
-            chain_ids=data.chains[query],
-            chain_length=data.chain_length[query],
-            chain_type=data.chain_type[query],
-        )
-
-        iptm_d0_list.append(iptm_d0_values)
-
-        # Build NxN matrix from per-pair values
-        chain_ids = data.chains[query]
-        matrix = [
-            [
-                iptm_d0_values.get(f"ipTM_d0_{chain_ids[i]}_{chain_ids[j]}", 0.0)
-                for j in range(len(chain_ids))
-            ]
-            for i in range(len(chain_ids))
-        ]
-        iptm_d0_matrix_list.append(matrix)
-
-    assert len(iptm_d0_list) == len(data.df["query"])
-
-    iptm_d0_df = pd.DataFrame(iptm_d0_list)
-
-    for col in iptm_d0_df.columns:
-        data.df.loc[:, col] = iptm_d0_df.loc[:, col].to_numpy()
-
-    _set_matrix_column(data.df, "ipTM_d0_matrix", iptm_d0_matrix_list)
+    compute(data, "ipTM_d0")
 
 
 def _ptm_func(pae, d0):
@@ -192,54 +141,9 @@ def ipSAE(data, pae_cutoff=10.0):
         The dataframe is modified in place.
     """
 
-    ipSAE_list = []
-    ipSAE_matrix_list = []
+    from .pipeline import compute
 
-    disable = not getattr(data, "verbose", True)
-
-    for query, data_file in tqdm(
-        zip(data.df["query"], data.df["data_file"]),
-        total=len(data.df["query"]),
-        disable=disable,
-        desc="ipSAE",
-    ):
-        PAE_matrix = get_pae(data_file)
-        if PAE_matrix is None:
-            logger.warning(f"No PAE matrix found for query {query}.")
-            ipSAE_list.append(
-                {f"ipSAE_{data.chains[query][0]}_{data.chains[query][1]}": None}
-            )
-            ipSAE_matrix_list.append(None)
-            continue
-        ipSAE_values = compute_ipSAE_matrix(
-            pae_array=PAE_matrix,
-            pae_cutoff=pae_cutoff,
-            chain_ids=data.chains[query],
-            chain_length=data.chain_length[query],
-            chain_type=data.chain_type[query],
-        )
-
-        ipSAE_list.append(ipSAE_values)
-
-        # Build NxN matrix from per-pair values
-        chain_ids = data.chains[query]
-        matrix = [
-            [
-                ipSAE_values.get(f"ipSAE_{chain_ids[i]}_{chain_ids[j]}", 0.0)
-                for j in range(len(chain_ids))
-            ]
-            for i in range(len(chain_ids))
-        ]
-        ipSAE_matrix_list.append(matrix)
-
-    assert len(ipSAE_list) == len(data.df["query"])
-
-    ipSAE_df = pd.DataFrame(ipSAE_list)
-
-    for col in ipSAE_df.columns:
-        data.df.loc[:, col] = ipSAE_df.loc[:, col].to_numpy()
-
-    _set_matrix_column(data.df, "ipSAE_matrix", ipSAE_matrix_list)
+    compute(data, "ipSAE", ipSAE={"pae_cutoff": pae_cutoff})
 
 
 def compute_ipSAE_matrix(pae_array, pae_cutoff, chain_ids, chain_length, chain_type):

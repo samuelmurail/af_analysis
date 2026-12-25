@@ -5,11 +5,9 @@ import logging
 import numpy as np
 import pdb_cpp
 from pdb_cpp.geom import distance_matrix
-from tqdm.auto import tqdm
 
-from .pae import get_pae
 from .selection import TOKEN_SEL_CB
-from .utils import _flatten_1d, _set_matrix_column
+from .utils import _flatten_1d
 
 logger = logging.getLogger(__name__)
 
@@ -98,26 +96,9 @@ def LIS_matrix(data, pae_cutoff=12.0):
     None
         The dataframe is modified in place.
     """
-    LIS_matrix_list = []
+    from .pipeline import compute
 
-    disable = not getattr(data, "verbose", True)
-
-    for query, data_path in tqdm(
-        zip(data.df["query"], data.df["data_file"]),
-        total=len(data.df["query"]),
-        disable=disable,
-        desc="LIS_matrix",
-    ):
-        if data.chain_length[query] is None:
-            LIS_matrix_list.append(None)
-            continue
-
-        pae_array = get_pae(data_path)
-        LIS_matrix = compute_LIS_matrix(pae_array, data.chain_length[query], pae_cutoff)
-        LIS_matrix_list.append(LIS_matrix)
-
-    assert len(LIS_matrix_list) == len(data.df["query"])
-    _set_matrix_column(data.df, "LIS", LIS_matrix_list)
+    compute(data, "LIS", LIS={"pae_cutoff": pae_cutoff})
 
 
 def cLIS_matrix(data, pae_cutoff=12.0, dist_cutoff=8.0):
@@ -143,35 +124,9 @@ def cLIS_matrix(data, pae_cutoff=12.0, dist_cutoff=8.0):
         The dataframe is modified in place.
     """
 
-    LIA_matrix_list = []
+    from .pipeline import compute
 
-    disable = not getattr(data, "verbose", True)
-
-    for query, data_file, pdb in tqdm(
-        zip(data.df["query"], data.df["data_file"], data.df["pdb"]),
-        total=len(data.df["query"]),
-        disable=disable,
-        desc="LIA_matrix",
-    ):
-        PAE_matrix = get_pae(data_file)
-        if PAE_matrix is None:
-            logger.warning(f"No PAE matrix found for query {query}.")
-            LIA_matrix_list.append(None)
-            continue
-        LIA_matrix = compute_cLIS_matrix(
-            pdb=pdb,
-            pae_array=PAE_matrix,
-            pae_cutoff=pae_cutoff,
-            dist_cutoff=dist_cutoff,
-            chain_ids=data.chains[query],
-            chain_length=data.chain_length[query],
-        )
-
-        LIA_matrix_list.append(LIA_matrix)
-
-    assert len(LIA_matrix_list) == len(data.df["query"])
-
-    _set_matrix_column(data.df, "cLIS", LIA_matrix_list)
+    compute(data, "cLIS", cLIS={"pae_cutoff": pae_cutoff, "dist_cutoff": dist_cutoff})
 
 
 def compute_cLIS_matrix(
@@ -182,6 +137,7 @@ def compute_cLIS_matrix(
     pae_cutoff: float = 12.0,
     dist_cutoff: float = 8.0,
     sel: str = TOKEN_SEL_CB,
+    coor=None,
 ) -> np.ndarray:
     """Compute the cLIS score from the PAE matrix and pdb file.
 
@@ -201,6 +157,8 @@ def compute_cLIS_matrix(
         list of chain lengths
     sel : str
         selection string for the atoms to consider in the distance calculation, default is TOKEN_SEL_CB
+    coor : pdb_cpp.Coor, optional
+        Structure already read from `pdb`, to avoid reading it again.
 
     Returns
     -------
@@ -210,7 +168,7 @@ def compute_cLIS_matrix(
 
     chain_len_sums = np.cumsum([0] + chain_length)
 
-    model = pdb_cpp.Coor(pdb)
+    model = pdb_cpp.Coor(pdb) if coor is None else coor
     model_cb = model.select_atoms(sel)
     distance = distance_matrix(model_cb.xyz, model_cb.xyz)
     if model_cb.len == pae_array.shape[0]:

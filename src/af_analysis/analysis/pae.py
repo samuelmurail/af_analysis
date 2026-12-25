@@ -6,9 +6,38 @@ import pickle
 
 import numpy as np
 import pandas as pd
-from tqdm.auto import tqdm
+
+try:  # orjson parses the large AF3 json files about twice as fast
+    import orjson
+except ImportError:  # pragma: no cover - depends on the installation
+    orjson = None
 
 logger = logging.getLogger(__name__)
+
+
+def load_json(json_file):
+    """Read a json file, with `orjson` when it is installed.
+
+    Reading the PAE is most of the cost of a score, and the confidence
+    files of AlphaFold3-like predictors hold several large matrices, so the
+    parser matters. `orjson` is optional: install it with
+    ``pip install "af_analysis[speed]"``.
+
+    Parameters
+    ----------
+    json_file : str
+        Path to the json file.
+
+    Returns
+    -------
+    dict or list
+        Content of the file.
+    """
+    if orjson is not None:
+        with open(json_file, "rb") as f:
+            return orjson.loads(f.read())
+    with open(json_file) as f:
+        return json.load(f)
 
 
 def get_pae(data_file):
@@ -54,8 +83,7 @@ def extract_pae_json(json_file):
         PAE matrix.
     """
 
-    with open(json_file) as f:
-        local_json = json.load(f)
+    local_json = load_json(json_file)
 
     if "pae" in local_json:
         pae_array = np.array(local_json["pae"])
@@ -152,8 +180,7 @@ def extract_fields_file(data_file, fields):
         return None
 
     if data_file.endswith(".json"):
-        with open(data_file) as f:
-            local_data = json.load(f)
+        local_data = load_json(data_file)
     elif data_file.endswith(".npz"):
         local_data = np.load(data_file)
 
@@ -181,48 +208,15 @@ def inter_chain_pae(data, fun=np.mean):
     -------
     None
     """
-    pae_list = []
-
-    disable = not getattr(data, "verbose", True)
+    from .pipeline import compute
 
     if "data_file" not in data.df.columns:
         raise ValueError(
-            "No 'data_file' column found in the dataframe. pae scores are required to compute pdockq2."
+            "No 'data_file' column found in the dataframe. pae scores are "
+            "required to compute inter_chain_pae."
         )
 
-    for query, data_path in tqdm(
-        zip(data.df["query"], data.df["data_file"]),
-        total=len(data.df["data_file"]),
-        disable=disable,
-        desc="inter_chain_pae",
-    ):
-        if not pd.isna(data_path):
-            pae_array = get_pae(data_path)
-
-            chain_lens = data.chain_length[query]
-            chain_len_sums = np.cumsum([0] + chain_lens)
-            chain_ids = data.chains[query]
-
-            pae_dict = {}
-
-            for i in range(len(chain_lens)):
-                for j in range(len(chain_lens)):
-                    pae_val = fun(
-                        pae_array[
-                            chain_len_sums[i] : chain_len_sums[i + 1],
-                            chain_len_sums[j] : chain_len_sums[j + 1],
-                        ]
-                    )
-                    pae_dict[f"PAE_{chain_ids[i]}_{chain_ids[j]}"] = pae_val
-
-            pae_list.append(pae_dict)
-        else:
-            pae_list.append({})
-
-    pae_df = pd.DataFrame(pae_list)
-
-    for col in pae_df.columns:
-        data.df.loc[:, col] = pae_df.loc[:, col].to_numpy()
+    compute(data, "inter_chain_pae", inter_chain_pae={"fun": fun})
 
 
 def PAE_matrix(data, fun=np.average):
@@ -242,36 +236,6 @@ def PAE_matrix(data, fun=np.average):
         The dataframe is modified in place.
     """
 
-    PAE_avg_list = []
+    from .pipeline import compute
 
-    disable = not getattr(data, "verbose", True)
-
-    for query, data_path in tqdm(
-        zip(data.df["query"], data.df["data_file"]),
-        total=len(data.df["query"]),
-        disable=disable,
-        desc="PAE_matrix",
-    ):
-        if data.chain_length[query] is None:
-            PAE_avg_list.append(None)
-            continue
-
-        pae_array = get_pae(data_path)
-        chain_len_cum = np.cumsum([data.chain_length[query]])
-        chain_len_cum = np.insert(chain_len_cum, 0, 0)
-
-        avg_matrix = np.zeros((len(chain_len_cum) - 1, len(chain_len_cum) - 1))
-
-        for i in range(len(chain_len_cum) - 1):
-            for j in range(len(chain_len_cum) - 1):
-                avg_matrix[i, j] = fun(
-                    pae_array[
-                        chain_len_cum[i] : chain_len_cum[i + 1],
-                        chain_len_cum[j] : chain_len_cum[j + 1],
-                    ]
-                )
-
-        PAE_avg_list.append(avg_matrix)
-
-    assert len(PAE_avg_list) == len(data.df["query"])
-    data.df.loc[:, "PAE_fun"] = PAE_avg_list
+    compute(data, "PAE_matrix", PAE_matrix={"fun": fun})

@@ -293,8 +293,40 @@ def api_load_dataset():
 
     _push_end_event()
     return jsonify(
-        {"ok": True, "rows": int(len(data.df)), "reset_dataset": reset_dataset}
+        {
+            "ok": True,
+            "rows": int(len(data.df)),
+            "reset_dataset": reset_dataset,
+            "warning": _pae_warning(data),
+        }
     )
+
+
+def _pae_warning(data):
+    """Warn when the loaded results hold no PAE matrix, or only some.
+
+    Returns None when every model has one, so nothing is shown.
+    """
+    from af_analysis.analysis.pipeline import NO_PAE_HINTS
+
+    total = len(data.df)
+    if "data_file" in data.df.columns:
+        with_pae = int(data.df["data_file"].notna().sum())
+    else:
+        with_pae = 0
+    if not total or with_pae == total:
+        return None
+
+    if with_pae:
+        message = f"{total - with_pae} of the {total} models have no PAE file."
+    else:
+        message = "No PAE file was found in the results."
+    message += (
+        " The PAE plot and the scores computed from it (pdockq2, LIS/LIA,"
+        " ipTM_d0, ipSAE, ipSAE2, PAE matrix) are not available"
+    )
+    hint = NO_PAE_HINTS.get(getattr(data, "format", None))
+    return f"{message}: {hint}." if hint else f"{message}."
 
 
 @app.get("/api/browse")
@@ -676,39 +708,70 @@ def api_progress_stream():
     )
 
 
-def _compute_lis_lia(ana, data, pae_cutoff, dist_cutoff):
-    ana.LIS_matrix(data, pae_cutoff=pae_cutoff)
-    ana.cLIS_matrix(data, pae_cutoff=pae_cutoff, dist_cutoff=dist_cutoff)
-
-
-def _compute_iptm_d0(ana, data, pae_cutoff, dist_cutoff):
-    ana.ipTM_d0(data)
-    ana.ipSAE(data, pae_cutoff=pae_cutoff)
-
-
-# Scores the GUI can compute: name -> function of the analysis module, the
-# dataset and the two cutoffs.
+# Scores the Compute dialog offers: name -> the steps of `analysis.compute`
+# it runs, each with the dialog cutoffs that step takes. All the steps of one
+# request are computed in a single pass over the models, so the PAE matrix and
+# the structure of a model are read once whatever the number of scores.
 _SCORES = {
-    "pdockq": lambda ana, data, pae, dist: ana.pdockq(data),
-    "mpdockq": lambda ana, data, pae, dist: ana.mpdockq(data),
-    "pdockq2": lambda ana, data, pae, dist: ana.pdockq2(data),
-    "LIS_LIA": _compute_lis_lia,
-    "iptm_d0": _compute_iptm_d0,
-    "ipSAE2": lambda ana, data, pae, dist: ana.ipSAE2(data, pae_cutoff=pae),
-    "iptm_d0_interface": lambda ana, data, pae, dist: ana.ipTM_d0_interface(data),
-    "iplddt": lambda ana, data, pae, dist: ana.iplddt(data),
-    "chain_plddt": lambda ana, data, pae, dist: ana.chain_plddt(data),
-    "PAE_matrix": lambda ana, data, pae, dist: ana.PAE_matrix(data),
+    "pdockq": {"pdockq": ()},
+    "mpdockq": {"mpdockq": ()},
+    "pdockq2": {"pdockq2": ()},
+    "LIS_LIA": {"LIS": ("pae_cutoff",), "cLIS": ("pae_cutoff", "dist_cutoff")},
+    "iptm_d0": {"ipTM_d0": (), "ipSAE": ("pae_cutoff",)},
+    "ipSAE2": {"ipSAE2": ("pae_cutoff",)},
+    "iptm_d0_interface": {"ipTM_d0_interface": ()},
+    "iplddt": {"iplddt": ()},
+    "chain_plddt": {"chain_plddt": ()},
+    "PAE_matrix": {"PAE_matrix": ()},
 }
+
+
+def _compute_plan(scores, cutoffs):
+    """Steps of `analysis.compute` and their parameters, for GUI scores.
+
+    `cutoffs` holds one ``{"pae_cutoff": float, "dist_cutoff": float}`` dict
+    per score; only the cutoffs a step actually takes are passed on, so the
+    others keep the defaults of the analysis functions.
+    """
+    steps, params = [], {}
+    for score in scores:
+        given = cutoffs.get(score) or {}
+        for step, names in _SCORES[score].items():
+            if step in steps:
+                continue
+            steps.append(step)
+            step_params = {name: float(given[name]) for name in names if name in given}
+            if step_params:
+                params[step] = step_params
+    return steps, params
+
+
+def _skipped_scores(scores, skipped_steps):
+    """Why each GUI score could not be computed, from its skipped steps."""
+    skipped = {}
+    for score in scores:
+        reasons = [
+            skipped_steps[step] for step in _SCORES[score] if step in skipped_steps
+        ]
+        if reasons:
+            # The steps of one score fail for the same reason.
+            skipped[score] = reasons[0]
+    return skipped
 
 
 @app.post("/api/compute")
 def api_compute():
-    """Run one of the supported scoring functions on the loaded dataset.
+    """Run one or several of the supported scoring functions on the dataset.
 
-    Body JSON: { "score": one of `_SCORES`, "pae_cutoff": float,
-                 "dist_cutoff": float }
-    Returns:   { "ok": true, "columns_added": [...] }
+    Body JSON: { "scores": [ names of `_SCORES` ],
+                 "params": { score: { "pae_cutoff": float,
+                                      "dist_cutoff": float } } }
+    A single score may also be given as { "score": name, "pae_cutoff": float,
+    "dist_cutoff": float }, the two cutoffs applying to that score.
+    Returns:   { "ok": true, "columns_added": [...],
+                 "skipped": { score: reason } }
+    A score that cannot be computed, because the results hold no PAE matrix
+    for instance, is reported in `skipped`; the other scores are computed.
     """
     try:
         data = _require_data()
@@ -716,12 +779,24 @@ def api_compute():
         return jsonify({"error": str(exc)}), 404
 
     payload = request.get_json(silent=True) or {}
-    score = str(payload.get("score", "")).strip()
-    pae_cutoff = float(payload.get("pae_cutoff", 12.0))
-    dist_cutoff = float(payload.get("dist_cutoff", 8.0))
+    if payload.get("scores") is None:
+        scores = [str(payload.get("score", "")).strip()]
+        # Old body: the cutoffs at the top level apply to the single score.
+        cutoffs = {
+            scores[0]: {
+                "pae_cutoff": float(payload.get("pae_cutoff", 12.0)),
+                "dist_cutoff": float(payload.get("dist_cutoff", 8.0)),
+            }
+        }
+    else:
+        scores = [str(score).strip() for score in payload["scores"]]
+        cutoffs = payload.get("params") or {}
 
-    if score not in _SCORES:
-        return jsonify({"error": f"Unknown score '{score}'"}), 400
+    unknown = [score for score in scores if score not in _SCORES]
+    if unknown:
+        return jsonify({"error": f"Unknown score '{unknown[0]}'"}), 400
+    if not scores:
+        return jsonify({"error": "No score given"}), 400
 
     # Drain any stale events from a previous run.
     while not _PROGRESS_QUEUE.empty():
@@ -735,8 +810,11 @@ def api_compute():
         cols_before = set(data.df.columns)
         from af_analysis import analysis as ana
 
+        steps, params = _compute_plan(scores, cutoffs)
         with _stream_progress():
-            _SCORES[score](ana, data, pae_cutoff, dist_cutoff)
+            # A score that cannot be computed is skipped and reported, so the
+            # others are still computed.
+            skipped_steps = ana.compute(data, steps, on_error="skip", **params)
         cols_added = [c for c in data.df.columns if c not in cols_before]
     except Exception:
         _push_end_event()
@@ -747,7 +825,13 @@ def api_compute():
 
     # Signal the SSE stream that computation is finished.
     _push_end_event()
-    return jsonify({"ok": True, "columns_added": cols_added})
+    return jsonify(
+        {
+            "ok": True,
+            "columns_added": cols_added,
+            "skipped": _skipped_scores(scores, skipped_steps),
+        }
+    )
 
 
 @app.post("/api/cluster")

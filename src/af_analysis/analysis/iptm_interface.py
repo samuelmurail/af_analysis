@@ -3,13 +3,10 @@
 import logging
 
 import numpy as np
-import pandas as pd
 import pdb_cpp
 from pdb_cpp.geom import distance_matrix
-from tqdm.auto import tqdm
 
 from .iptm import _ptm_func
-from .pae import get_pae
 from .selection import TOKEN_SEL_CB
 
 logger = logging.getLogger(__name__)
@@ -38,45 +35,13 @@ def ipTM_d0_interface(data):
         The dataframe is modified in place.
     """
 
-    iptm_d0_list = []
+    from .pipeline import compute
 
-    disable = not getattr(data, "verbose", True)
-
-    for query, pdb, data_file in tqdm(
-        zip(data.df["query"], data.df["pdb"], data.df["data_file"]),
-        total=len(data.df["query"]),
-        disable=disable,
-        desc="ipTM_d0_interface",
-    ):
-        PAE_matrix = get_pae(data_file)
-        if PAE_matrix is None:
-            logger.warning(f"No PAE matrix found for query {query}.")
-            iptm_d0_list.append(
-                {
-                    f"ipTM_interface_{data.chains[query][0]}_{data.chains[query][1]}": None
-                }
-            )
-            continue
-        iptm_d0_values = compute_iptm_d0_interface_values(
-            pdb=pdb,
-            pae_array=PAE_matrix,
-            chain_ids=data.chains[query],
-            chain_length=data.chain_length[query],
-            chain_type=data.chain_type[query],
-        )
-
-        iptm_d0_list.append(iptm_d0_values)
-
-    assert len(iptm_d0_list) == len(data.df["query"])
-
-    iptm_d0_df = pd.DataFrame(iptm_d0_list)
-
-    for col in iptm_d0_df.columns:
-        data.df.loc[:, col] = iptm_d0_df.loc[:, col].to_numpy()
+    compute(data, "ipTM_d0_interface")
 
 
 def compute_iptm_d0_interface_values(
-    pdb, pae_array, chain_ids, chain_length, chain_type, sel=TOKEN_SEL_CB
+    pdb, pae_array, chain_ids, chain_length, chain_type, sel=TOKEN_SEL_CB, coor=None
 ):
     """Compute the ipTM_d0 score from the PAE matrix.
 
@@ -94,7 +59,8 @@ def compute_iptm_d0_interface_values(
         list of chain types (e.g. "protein", "nucleic_acid")
     sel : str
         selection string for the atoms to consider in the distance calculation, default is TOKEN_SEL_CB
-
+    coor : pdb_cpp.Coor, optional
+        Structure already read from `pdb`, to avoid reading it again.
 
     Returns
     -------
@@ -131,7 +97,7 @@ def compute_iptm_d0_interface_values(
 
     chain_len_sums = np.cumsum([0] + chain_length)
 
-    model = pdb_cpp.Coor(pdb)
+    model = pdb_cpp.Coor(pdb) if coor is None else coor
     model_cb = model.select_atoms(sel)
     assert model_cb.len == sum(
         chain_length

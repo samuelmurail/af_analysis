@@ -96,6 +96,51 @@ You can merge multiple ``Data`` objects into a single object using the ``concat_
 Scores
 ======
 
+Computing several scores at once
+--------------------------------
+
+Every score function reads the PAE matrix and the structure of each model,
+which usually costs more than the score itself. Computing several scores one
+function after the other therefore reads each file once per score.
+``analysis.compute()`` reads them once instead, and computes every requested
+score on the model in memory:
+
+.. code-block:: python
+
+    from af_analysis import analysis
+
+    analysis.compute(my_data, ["pdockq2", "ipSAE", "ipSAE2"])
+
+The columns added are the same as those of ``analysis.pdockq2(my_data)``,
+``analysis.ipSAE(my_data)`` and ``analysis.ipSAE2(my_data)``, but the files
+are read once instead of three times, which is about twice as fast on
+AlphaFold3 results. Parameters are given per score:
+
+.. code-block:: python
+
+    analysis.compute(
+        my_data,
+        ["ipSAE", "ipSAE2"],
+        ipSAE={"pae_cutoff": 8.0},
+        ipSAE2={"selections": {"CDRs": "chain B and resid 23:35 50:58"}},
+    )
+
+A score a dataset does not allow, because the results hold no PAE file for
+instance, raises by default. ``on_error="skip"`` computes the others instead
+and returns why each one was left out:
+
+.. code-block:: python
+
+    skipped = analysis.compute(my_data, scores, on_error="skip")
+    for score, reason in skipped.items():
+        print(score, reason)
+
+The available scores are ``pdockq``, ``mpdockq``, ``pdockq2``, ``LIS``,
+``cLIS``, ``ipTM_d0``, ``ipSAE``, ``ipTM_d0_interface``, ``ipSAE2``,
+``iplddt``, ``chain_plddt``, ``inter_chain_pae`` and ``PAE_matrix``. The
+score functions themselves are unchanged: each one calls ``compute()`` with
+its own score.
+
 pDockq
 ------
 
@@ -132,13 +177,27 @@ of the sigmoid.
     analysis.pdockq(my_data)
 
 
-For the *multiple* pDockQ or `mpDockQ` [#mpdockq]_ this values are used:
-:math:`L = 0.728`, :math:`x0 = 309.375`, :math:`k = 0.098` and :math:`b = 0.262`.
+For the *multiple* pDockQ or `mpDockQ` [#mpdockq]_ these values are used:
+:math:`L = 0.728`, :math:`x0 = 309.375`, :math:`k = 0.098` and :math:`b = 0.262`,
+and :math:`x` is taken over **all** the interfaces of the complex instead of a
+single one:
+
+- contacts are the beta carbons (alpha carbon for glycine) of two different
+  protein chains within 8 Å of each other,
+- their number is summed over every ordered pair of chains, so each contact
+  counts twice, as in the reference implementation,
+- the interface pLDDT of a pair is the mean pLDDT of its contacting residues,
+  each weighted by its number of contacts; that of a chain is the mean over
+  the interfaces it makes, and that of the complex the mean over the chains.
 
 .. code-block:: python
 
     from af_analysis import analysis
     analysis.mpdockq(my_data)
+
+mpDockQ was fitted on complexes of more than two protein chains; on a dimer,
+use ``pdockq()``. A model without any protein-protein interface, for instance
+a protein-DNA complex, gets ``NaN``.
 
 
 pDockq2

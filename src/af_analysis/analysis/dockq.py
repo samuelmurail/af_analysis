@@ -8,9 +8,12 @@ import pdb_cpp
 from pdb_cpp.geom import distance_matrix
 from tqdm.auto import tqdm
 
-from .pae import get_pae
-from .selection import TOKEN_SEL, TOKEN_SEL_PDOCKQ
-from .utils import _infer_chain_lengths, _scale_plddt_if_needed
+from .selection import TOKEN_SEL, TOKEN_SEL_MPDOCKQ, TOKEN_SEL_PDOCKQ
+from .utils import (
+    _infer_chain_lengths,
+    _scale_plddt_if_needed,
+    _unique_preserve_order,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -84,6 +87,75 @@ def compute_pdockQ(
         pdockq_list.append(pdockq)
 
     return pdockq_list
+
+
+def compute_mpdockQ(coor, cutoff=8.0, L=0.728, x0=309.375, k=0.098, b=0.262):
+    r"""Compute the mpDockQ score of every frame of a structure.
+
+    Unlike pDockQ, :math:`x` is taken over **all** the interfaces of the
+    complex: the contacts are summed over every ordered pair of chains, so
+    each contact is counted twice, and the interface pLDDT of a pair is the
+    mean pLDDT of its contacting atoms. The per chain values are averaged,
+    then averaged over the chains.
+
+    Implementation follows https://gitlab.com/patrickbryant1/molpc/-/blob/main/src/complex_assembly/score_entire_complex.py
+
+    Parameters
+    ----------
+    coor : pdb_cpp.Coor
+        Structure of the complex.
+    cutoff : float
+        Distance under which two CB atoms (CA for glycines) are in contact.
+    L, x0, k, b : float
+        Parameters of the sigmoid, fitted in [2]_.
+
+    Returns
+    -------
+    list
+        One mpDockQ value per frame, NaN when the complex has no
+        protein-protein interface.
+    """
+    coor_cb = coor.select_atoms(TOKEN_SEL_MPDOCKQ)
+    mpdockq_list = []
+
+    for frame_index in range(coor_cb.model_num):
+        model = coor_cb.models[frame_index]
+        chain_arr = np.asarray(model.chain_str)
+        chains = _unique_preserve_order(chain_arr.tolist())
+        plddt = _scale_plddt_if_needed(np.asarray(model.beta))
+        xyz = model.xyz
+
+        plddt_sum = {chain: 0.0 for chain in chains}
+        n_interfaces = {chain: 0 for chain in chains}
+        n_contacts = 0
+
+        for i, chain_1 in enumerate(chains):
+            mask_1 = chain_arr == chain_1
+            for chain_2 in chains[i + 1 :]:
+                mask_2 = chain_arr == chain_2
+                dist_mat = distance_matrix(xyz[mask_1], xyz[mask_2])
+                contacts = np.argwhere(dist_mat < cutoff)
+                if not len(contacts):
+                    continue
+                interface_plddt = np.concatenate(
+                    [plddt[mask_1][contacts[:, 0]], plddt[mask_2][contacts[:, 1]]]
+                ).mean()
+                for chain in (chain_1, chain_2):
+                    plddt_sum[chain] += interface_plddt
+                    n_interfaces[chain] += 1
+                # Contacts are counted once per ordered pair of chains.
+                n_contacts += 2 * len(contacts)
+
+        per_chain = [plddt_sum[c] / n_interfaces[c] for c in chains if n_interfaces[c]]
+        if not per_chain:
+            # No protein-protein interface: the score is not defined.
+            mpdockq_list.append(np.nan)
+            continue
+
+        x = np.average(per_chain) * np.log10(n_contacts + 0.001)
+        mpdockq_list.append(L / (1 + np.exp(-k * (x - x0))) + b)
+
+    return mpdockq_list
 
 
 def compute_pdockQ2(
@@ -192,21 +264,9 @@ def pdockq(data):
 
     """
 
-    pdockq_list = []
+    from .pipeline import compute
 
-    disable = not getattr(data, "verbose", True)
-
-    for pdb in tqdm(
-        data.df["pdb"], total=len(data.df["pdb"]), disable=disable, desc="pdockq"
-    ):
-        if pd.isna(pdb):
-            pdockq_list.append(None)
-            continue
-
-        model = pdb_cpp.Coor(pdb)
-        pdockq_list += compute_pdockQ(model)
-
-    data.df["pdockq"] = pdockq_list
+    compute(data, "pdockq")
 
 
 def mpdockq(data):
@@ -218,11 +278,16 @@ def mpdockq(data):
     where:
 
     .. math::
-        x = \overline{plDDT_{interface}} \cdot log(number \: of \: interface \: contacts)
+        x = \overline{plDDT_{interface}} \cdot log_{10}(number \: of \: interface \: contacts)
 
     :math:`L = 0.728`, :math:`x0 = 309.375`, :math:`k = 0.098` and :math:`b = 0.262`.
 
-    Implementation was inspired from https://gitlab.com/ElofssonLab/FoldDock/-/blob/main/src/pdockq.py
+    Unlike `pdockq`, :math:`x` is taken over **all** the interfaces of the
+    complex and not over a single one, see `compute_mpdockQ`. The score was
+    fitted on complexes of more than two protein chains; on a dimer, use
+    `pdockq` instead.
+
+    Implementation follows https://gitlab.com/patrickbryant1/molpc/-/blob/main/src/complex_assembly/score_entire_complex.py
 
     Parameters
     ----------
@@ -244,22 +309,9 @@ def mpdockq(data):
         https://www.nature.com/articles/s41467-022-33729-4
     """
 
-    pdockq_list = []
-    disable = not getattr(data, "verbose", True)
+    from .pipeline import compute
 
-    for pdb in tqdm(
-        data.df["pdb"], total=len(data.df["pdb"]), disable=disable, desc="mpdockq"
-    ):
-        if pd.isna(pdb):
-            pdockq_list.append(None)
-            continue
-
-        model = pdb_cpp.Coor(pdb)
-        pdockq_list += compute_pdockQ(
-            model, cutoff=8.0, L=0.728, x0=309.375, k=0.098, b=0.262
-        )
-
-    data.df.loc[:, "mpdockq"] = pdockq_list
+    compute(data, "mpdockq")
 
 
 def pdockq2(data):
@@ -280,51 +332,15 @@ def pdockq2(data):
 
     """
 
-    # One {chain_id: pdockq2} dict per row, keyed by the chain ID actually
-    # scored, so values always land in the matching ``pdockq2_<chain>`` column.
-    row_values = []
-
-    disable = not getattr(data, "verbose", True)
+    from .pipeline import compute
 
     if "data_file" not in data.df.columns:
         raise ValueError(
-            'No "data_file" column found in the dataframe. pae scores are required to compute pdockq2.'
+            'No "data_file" column found in the dataframe. pae scores are '
+            "required to compute pdockq2."
         )
 
-    for pdb, data_path in tqdm(
-        zip(data.df["pdb"], data.df["data_file"]),
-        total=len(data.df["pdb"]),
-        disable=disable,
-        desc="pdockq2",
-    ):
-        if pd.isna(pdb) or pd.isna(data_path):
-            row_values.append({})
-            continue
-
-        model = pdb_cpp.Coor(pdb)
-        pae_array = get_pae(data_path)
-        pdockq2 = compute_pdockQ2(model, pae_array)
-        # compute_pdockQ2 orders chains with np.unique on the same selection.
-        chain_ids = np.unique(np.asarray(model.select_atoms(TOKEN_SEL).chain_str))
-        row_values.append(
-            {chain: values[0] for chain, values in zip(chain_ids, pdockq2)}
-        )
-
-    # Column order: chains in file order per query, then any others.
-    column_chains = []
-    for query in data.df["query"].unique():
-        for chain in data.chains.get(query, []):
-            if chain not in column_chains:
-                column_chains.append(chain)
-    for values in row_values:
-        for chain in values:
-            if chain not in column_chains:
-                column_chains.append(chain)
-
-    for chain in column_chains:
-        data.df.loc[:, f"pdockq2_{chain}"] = [
-            values.get(chain) for values in row_values
-        ]
+    compute(data, "pdockq2")
 
 
 def compute_dockq(

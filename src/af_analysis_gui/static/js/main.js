@@ -210,6 +210,16 @@ function _hideDialog(id) {
   if (el && typeof bootstrap !== 'undefined') bootstrap.Modal.getInstance(el)?.hide();
 }
 
+// Banner shown under the toolbar when the loaded dataset misses something,
+// the PAE matrix for instance. Hidden again when the next load is complete.
+function showDatasetWarning(message) {
+  const bar = document.getElementById('dataset-warning');
+  const text = document.getElementById('dataset-warning-message');
+  if (!bar || !text) return;
+  text.textContent = message || '';
+  bar.style.display = message ? '' : 'none';
+}
+
 function _resetForNewDataset() {
   _clusterData = null;
   _lastPlotType = null;
@@ -686,6 +696,7 @@ function initEvents() {
       await _waitSse(sseDone, es);
       hideProgress();
       setStatus(resetDataset ? `Dataset loaded (${payload.rows} rows)` : `Dataset merged (${payload.rows} rows)`);
+      showDatasetWarning(payload.warning);
       _hideDialog('load-dialog');
       enableToolbarButtons();
       _resetForNewDataset();
@@ -696,6 +707,10 @@ function initEvents() {
       setStatus('Failed to load dataset — see the dialog for details.', true);
       showLoadError(String(err));
     }
+  });
+
+  document.getElementById('dataset-warning-close')?.addEventListener('click', () => {
+    showDatasetWarning(null);
   });
 
   document.getElementById('plot-type')?.addEventListener('change', async () => {
@@ -807,49 +822,68 @@ function initEvents() {
     hideProgress();
 
     try {
-      const added = [];
-      for (const score of scores) {
-        // Open SSE stream first, then fire the compute request.
-        let sseResolve;
-        const sseDone = new Promise(r => { sseResolve = r; });
-        const es = new EventSource('/api/progress/stream');
-        es.onmessage = (ev) => {
-          try {
-            const d = JSON.parse(ev.data);
-            if (d.desc === '__end__') {
-              es.close();
-              sseResolve();
-            } else {
-              showProgress(d.desc, d.n, d.total);
-            }
-          } catch {}
-        };
-        es.onerror = () => { es.close(); sseResolve(); };
+      // Open SSE stream first, then fire the compute request.
+      let sseResolve;
+      const sseDone = new Promise(r => { sseResolve = r; });
+      const es = new EventSource('/api/progress/stream');
+      es.onmessage = (ev) => {
+        try {
+          const d = JSON.parse(ev.data);
+          if (d.desc === '__end__') {
+            es.close();
+            sseResolve();
+          } else {
+            showProgress(d.desc, d.n, d.total);
+          }
+        } catch {}
+      };
+      es.onerror = () => { es.close(); sseResolve(); };
 
-        const lisPaeCutoff   = parseFloat(document.getElementById('lis-pae-cutoff')?.value   ?? 12);
-        const liaDistCutoff  = parseFloat(document.getElementById('lia-dist-cutoff')?.value  ?? 8);
-        const ipsaePaeCutoff = parseFloat(document.getElementById('ipsae-pae-cutoff')?.value ?? 10);
-        const ipsae2PaeCutoff = parseFloat(document.getElementById('ipsae2-pae-cutoff')?.value ?? 10);
-        const extraParams = score === 'LIS_LIA'
-          ? { pae_cutoff: lisPaeCutoff, dist_cutoff: liaDistCutoff }
-          : score === 'iptm_d0'
-            ? { pae_cutoff: ipsaePaeCutoff }
-            : score === 'ipSAE2'
-              ? { pae_cutoff: ipsae2PaeCutoff }
-              : {};
-        const res = await api('/api/compute', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ score, ...extraParams }),
-        });
-        await _waitSse(sseDone, es);  // wait for last SSE event before moving on
-        added.push(...(res.columns_added || []));
-      }
+      const lisPaeCutoff   = parseFloat(document.getElementById('lis-pae-cutoff')?.value   ?? 12);
+      const liaDistCutoff  = parseFloat(document.getElementById('lia-dist-cutoff')?.value  ?? 8);
+      const ipsaePaeCutoff = parseFloat(document.getElementById('ipsae-pae-cutoff')?.value ?? 10);
+      const ipsae2PaeCutoff = parseFloat(document.getElementById('ipsae2-pae-cutoff')?.value ?? 10);
+      const params = {
+        LIS_LIA: { pae_cutoff: lisPaeCutoff, dist_cutoff: liaDistCutoff },
+        iptm_d0: { pae_cutoff: ipsaePaeCutoff },
+        ipSAE2:  { pae_cutoff: ipsae2PaeCutoff },
+      };
+      // All the scores go in one request: the server reads the PAE matrix and
+      // the structure of each model once, whatever the number of scores.
+      const res = await api('/api/compute', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ scores, params }),
+      });
+      await _waitSse(sseDone, es);  // wait for the last SSE event
+      const added = res.columns_added || [];
+      // Scores the dataset does not allow, with the reason why.
+      const skipped = res.skipped || {};
+      const skippedNames = Object.keys(skipped);
+
       hideProgress();
-      if (statusEl) statusEl.textContent = added.length
-        ? `Done. New columns: ${added.join(', ')}`
-        : 'Done (no new columns added).';
-      _hideDialog('compute-dialog');
+      if (statusEl) {
+        const done = added.length
+          ? `Done. New columns: ${added.join(', ')}`
+          : 'Done (no new column added).';
+        if (skippedNames.length) {
+          // Scores skipped for the same reason are listed together.
+          const byReason = new Map();
+          for (const name of skippedNames) {
+            const list = byReason.get(skipped[name]) || [];
+            list.push(name);
+            byReason.set(skipped[name], list);
+          }
+          const why = [...byReason].map(([r, names]) => `${names.join(', ')} — ${r}`).join('; ');
+          statusEl.textContent = `${done} Not computed: ${why}.`;
+          statusEl.style.color = '#8a5300';
+        } else {
+          statusEl.textContent = done;
+          statusEl.style.color = '#2d3a57';
+        }
+      }
+      // The dialog stays open when something was skipped, so the reason is read.
+      if (!skippedNames.length) _hideDialog('compute-dialog');
       await refreshTableAndPanels();
     } catch (err) {
       hideProgress();

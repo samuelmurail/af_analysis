@@ -3,10 +3,7 @@
 import logging
 
 import numpy as np
-import pandas as pd
-import pdb_cpp
 from pdb_cpp.geom import distance_matrix
-from tqdm.auto import tqdm
 
 from .selection import TOKEN_SEL_IPLDDT
 
@@ -40,78 +37,65 @@ def iplddt(data, sel=TOKEN_SEL_IPLDDT, cutoff=10.0):
 
     """
 
-    iplddt_list = []
+    from .pipeline import compute
 
-    disable = not getattr(data, "verbose", True)
+    compute(data, "iplddt", iplddt={"sel": sel, "cutoff": cutoff})
 
-    for pdb, query in tqdm(
-        zip(data.df["pdb"], data.df["query"]),
-        total=len(data.df["pdb"]),
-        disable=disable,
-        desc="iplddt",
-    ):
-        if pd.isna(pdb):
-            iplddt_list.append({})
-            continue
 
-        model = pdb_cpp.Coor(pdb)
-        # if getattr(data, "format", None) in {"AF3_webserver", "AF3_local", "boltz1"}:
-        #     coor_CA_CB = model.select_atoms(
-        #         "protein or (dna and name P) or (not protein and not dna and noh)"
-        #     )
-        # else:
-        #     coor_CA_CB = model.select_atoms(
-        #         "(protein and (name CB or (resname GLY and name CA))) or (dna and name P) or (not protein and not dna and noh)"
-        #     )
-        coor_CA_CB = model.select_atoms(sel)
-        model_chains = data.chains.get(
-            query, np.unique(np.asarray(coor_CA_CB.chain_str))
-        )
-        iplddt_local = {}
+def compute_iplddt(coor, chains=None, sel=TOKEN_SEL_IPLDDT, cutoff=10.0):
+    """Compute the interface pLDDT of every pair of chains of one model.
 
-        for i, chain in enumerate(model_chains):
-            chain_sel = coor_CA_CB.select_atoms(f"chain {chain}")
+    Parameters
+    ----------
+    coor : pdb_cpp.Coor
+        Structure of the model.
+    chains : list, optional
+        Chains to score, in order; taken from the structure by default.
+    sel : str
+        Selection of the atoms used for the distance calculation.
+    cutoff : float
+        Distance under which two atoms are in contact.
 
-            for j in range(i + 1, len(model_chains)):
-                other_chain = model_chains[j]
-                other_chain_sel = coor_CA_CB.select_atoms(f"chain {other_chain}")
-                if chain_sel.len == 0 or other_chain_sel.len == 0:
-                    iplddt_local[f"iplddt_{chain}_{other_chain}"] = 0.0
-                    continue
-                distance = distance_matrix(
-                    chain_sel.xyz,
-                    other_chain_sel.xyz,
-                )
-                contact_num = np.sum(distance < cutoff)
-                if contact_num == 0:
-                    iplddt_local[f"iplddt_{chain}_{other_chain}"] = 0.0
-                    continue
+    Returns
+    -------
+    dict
+        ``{"iplddt_<chain 1>_<chain 2>": value}``.
+    """
+    coor_CA_CB = coor.select_atoms(sel)
+    if chains is None:
+        chains = np.unique(np.asarray(coor_CA_CB.chain_str))
+    iplddt_local = {}
 
-                chain_indices, other_chain_indices = np.where(distance < cutoff)
-                # chain_indices = np.unique(chain_indices)
-                # other_chain_indices = np.unique(other_chain_indices)
-                main_chain_beta = np.asarray(chain_sel.beta)[chain_indices]
-                other_chain_beta = np.asarray(other_chain_sel.beta)[other_chain_indices]
-                if main_chain_beta.size > 0 and np.nanmax(main_chain_beta) <= 1.0:
-                    main_chain_beta = main_chain_beta * 100.0
-                if other_chain_beta.size > 0 and np.nanmax(other_chain_beta) <= 1.0:
-                    other_chain_beta = other_chain_beta * 100.0
-                avg_iplddt = np.mean(
-                    np.concatenate([main_chain_beta, other_chain_beta])
-                )
-                iplddt_local[f"iplddt_{chain}_{other_chain}"] = avg_iplddt
+    for i, chain in enumerate(chains):
+        chain_sel = coor_CA_CB.select_atoms(f"chain {chain}")
 
-        iplddt_list.append(iplddt_local)
+        for j in range(i + 1, len(chains)):
+            other_chain = chains[j]
+            other_chain_sel = coor_CA_CB.select_atoms(f"chain {other_chain}")
+            if chain_sel.len == 0 or other_chain_sel.len == 0:
+                iplddt_local[f"iplddt_{chain}_{other_chain}"] = 0.0
+                continue
+            distance = distance_matrix(
+                chain_sel.xyz,
+                other_chain_sel.xyz,
+            )
+            contact_num = np.sum(distance < cutoff)
+            if contact_num == 0:
+                iplddt_local[f"iplddt_{chain}_{other_chain}"] = 0.0
+                continue
 
-    # Assign by position so rows without pdb are kept, duplicates are not
-    # multiplied and the index is preserved.
-    columns = []
-    for values in iplddt_list:
-        for col in values:
-            if col not in columns:
-                columns.append(col)
-    for col in columns:
-        data.df.loc[:, col] = [values.get(col) for values in iplddt_list]
+            chain_indices, other_chain_indices = np.where(distance < cutoff)
+            main_chain_beta = np.asarray(chain_sel.beta)[chain_indices]
+            other_chain_beta = np.asarray(other_chain_sel.beta)[other_chain_indices]
+            if main_chain_beta.size > 0 and np.nanmax(main_chain_beta) <= 1.0:
+                main_chain_beta = main_chain_beta * 100.0
+            if other_chain_beta.size > 0 and np.nanmax(other_chain_beta) <= 1.0:
+                other_chain_beta = other_chain_beta * 100.0
+            iplddt_local[f"iplddt_{chain}_{other_chain}"] = np.mean(
+                np.concatenate([main_chain_beta, other_chain_beta])
+            )
+
+    return iplddt_local
 
 
 def chain_plddt(data):
@@ -133,31 +117,6 @@ def chain_plddt(data):
 
     """
 
-    chain_plddt_list = []
+    from .pipeline import compute
 
-    disable = not getattr(data, "verbose", True)
-
-    for pos, query in tqdm(
-        enumerate(data.df["query"]),
-        total=len(data.df["query"]),
-        disable=disable,
-        desc="chain_plddt",
-    ):
-        plddt_dict = {}
-        plddt = data.get_plddt(pos)
-
-        chain_lens = data.chain_length[query]
-        chain_len_sums = np.cumsum([0] + chain_lens)
-        chain_ids = data.chains[query]
-
-        for i, chain in enumerate(chain_ids):
-            plddt_dict[f"plddt_{chain}"] = np.mean(
-                plddt[chain_len_sums[i] : chain_len_sums[i + 1]]
-            )
-
-        chain_plddt_list.append(plddt_dict)
-
-    chain_plddt_df = pd.DataFrame(chain_plddt_list)
-
-    for column in chain_plddt_df.columns:
-        data.df.loc[:, column] = chain_plddt_df.loc[:, column].to_numpy()
+    compute(data, "chain_plddt")

@@ -15,7 +15,10 @@ Every function of this package is also available directly as
 - `iptm_interface`: `ipTM_d0_interface`,
 - `ipsae2`: `ipSAE2`,
 - `plddt`: `iplddt` and `chain_plddt`,
-- `ftdmp`: the scores of the external ftdmp program.
+- `ftdmp`: the scores of the external ftdmp program,
+- `pipeline`: `compute`, which runs several scores in a single pass over the
+  models, reading the PAE matrix and the structure of each model once
+  instead of once per score.
 """
 
 # Autorship information
@@ -36,12 +39,14 @@ from . import (  # noqa: F401
     iptm_interface,
     lis,
     pae,
+    pipeline,
     plddt,
     selection,
     utils,
 )
 from .dockq import (  # noqa: F401
     compute_dockq,
+    compute_mpdockQ,
     compute_pdockQ,
     compute_pdockQ2,
     mpdockq,
@@ -57,6 +62,7 @@ from .ipsae2 import (  # noqa: F401
     ModelTokens,
     compute_ipSAE2,
     ipSAE2,
+    pairs_to_columns,
     protein_d0,
 )
 from .iptm import (  # noqa: F401
@@ -84,8 +90,10 @@ from .pae import (  # noqa: F401
     extract_pae_pkl,
     get_pae,
     inter_chain_pae,
+    load_json,
 )
-from .plddt import chain_plddt, iplddt  # noqa: F401
+from .pipeline import compute  # noqa: F401
+from .plddt import chain_plddt, compute_iplddt, iplddt  # noqa: F401
 from .selection import (  # noqa: F401
     AA_RESNAMES,
     DNA_RESNAMES,
@@ -95,6 +103,7 @@ from .selection import (  # noqa: F401
     TOKEN_SEL,
     TOKEN_SEL_CB,
     TOKEN_SEL_IPLDDT,
+    TOKEN_SEL_MPDOCKQ,
     TOKEN_SEL_PDOCKQ,
 )
 from .utils import (  # noqa: F401
@@ -117,17 +126,21 @@ __all__ = [
     "TOKEN_SEL",
     "TOKEN_SEL_CB",
     "TOKEN_SEL_IPLDDT",
+    "TOKEN_SEL_MPDOCKQ",
     "TOKEN_SEL_PDOCKQ",
     "cLIS_matrix",
     "chain_plddt",
+    "compute",
     "compute_LIS_matrix",
     "compute_cLIS_matrix",
     "compute_dockq",
     "compute_ftdmp",
     "compute_ipSAE2",
     "compute_ipSAE_matrix",
+    "compute_iplddt",
     "compute_iptm_d0_interface_values",
     "compute_iptm_d0_values",
+    "compute_mpdockQ",
     "compute_pdockQ",
     "compute_pdockQ2",
     "extract_fields_file",
@@ -138,6 +151,7 @@ __all__ = [
     "extract_pae_pkl",
     "get_pae",
     "inter_chain_pae",
+    "load_json",
     "iplddt",
     "ipSAE",
     "ipSAE2",
@@ -145,6 +159,7 @@ __all__ = [
     "ipTM_d0_interface",
     "mpdockq",
     "pdockq",
+    "pairs_to_columns",
     "pdockq2",
     "protein_d0",
     "read_ftdmp_raw_score",

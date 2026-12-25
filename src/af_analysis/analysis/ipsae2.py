@@ -18,13 +18,9 @@ Cite:
 import logging
 
 import numpy as np
-import pandas as pd
 import pdb_cpp
-from tqdm.auto import tqdm
 
-from .pae import get_pae
 from .selection import TOKEN_SEL
-from .utils import _set_matrix_column
 
 logger = logging.getLogger(__name__)
 
@@ -83,8 +79,8 @@ class ModelTokens:
         Whether a token can be used as an alignment reference.
     """
 
-    def __init__(self, pdb_path, chains=None, chain_types=None):
-        self.coor = pdb_cpp.Coor(str(pdb_path))
+    def __init__(self, pdb_path, chains=None, chain_types=None, coor=None):
+        self.coor = pdb_cpp.Coor(str(pdb_path)) if coor is None else coor
         self.model = self.coor.models[0]
         self.atom_index = np.asarray(self.coor.get_index_select(TOKEN_SEL), dtype=int)
 
@@ -495,87 +491,63 @@ def ipSAE2(
         directional scores, as well as ``ipSAE2``, the best score of the
         model, and ``ipSAE2_matrix``, the chain matrix.
     """
-    rows, matrices = [], []
-    disable = not getattr(data, "verbose", True)
+    from .pipeline import compute
 
-    for pdb, query, data_file in tqdm(
-        zip(data.df["pdb"], data.df["query"], data.df["data_file"]),
-        total=len(data.df),
-        disable=disable,
-        desc="ipSAE2",
-    ):
-        pae = None if pd.isna(pdb) else get_pae(data_file)
-        if pae is None:
-            logger.warning(f"No PAE matrix or structure found for query {query}.")
-            rows.append({})
-            matrices.append(None)
-            continue
+    compute(
+        data,
+        "ipSAE2",
+        ipSAE2={
+            "selections": selections,
+            "pae_cutoff": pae_cutoff,
+            "contact_cutoff": contact_cutoff,
+            "all_pairs": all_pairs,
+            "fixed_d0": fixed_d0,
+            "protein_min_d0": protein_min_d0,
+            "protein_fixed_d0": protein_fixed_d0,
+            "details": details,
+        },
+    )
 
-        query_selections = selections or {}
-        if query_selections and all(
-            isinstance(value, dict) for value in query_selections.values()
-        ):
-            query_selections = query_selections.get(query, {})
 
-        tokens = ModelTokens(pdb, data.chains.get(query), data.chain_type.get(query))
-        if len(tokens.atom_index) != len(pae):
-            raise ValueError(
-                f"The PAE matrix of {pdb} has {len(pae)} rows for "
-                f"{len(tokens.atom_index)} tokens in the structure."
-            )
-        pairs = compute_ipSAE2(
-            pae,
-            tokens,
-            selections=query_selections,
-            pae_cutoff=pae_cutoff,
-            contact_cutoff=contact_cutoff,
-            all_pairs=all_pairs,
-            fixed_d0=fixed_d0,
-            protein_min_d0=protein_min_d0,
-            protein_fixed_d0=protein_fixed_d0,
-        )
+def pairs_to_columns(tokens, pairs, details=False):
+    """Turn the pairs of one model into dataframe values and a chain matrix.
 
-        values = {}
-        for pair in pairs:
-            name_1, name_2 = pair["name_1"], pair["name_2"]
-            columns = ["ipSAE2"] + (
-                ["iPAE", "n0", "d0", "n_contact"] if details else []
-            )
-            for column in columns:
-                # A direction without any valid alignment frame is missing,
-                # which is not the same as a zero score.
-                values[f"{column}_{name_1}_{name_2}"] = _or_nan(pair[f"{column}_12"])
-                values[f"{column}_{name_2}_{name_1}"] = _or_nan(pair[f"{column}_21"])
-        scores = [pair["ipSAE2"] for pair in pairs if pair["ipSAE2"] is not None]
-        values["ipSAE2"] = max(scores) if scores else np.nan
-        rows.append(values)
+    Parameters
+    ----------
+    tokens : ModelTokens
+        Tokens of the model, for the chain order of the matrix.
+    pairs : list of dict
+        Pairs returned by `compute_ipSAE2`.
+    details : bool, optional
+        Also return the `iPAE`, `n0`, `d0` and contact values.
 
-        chain_ids = tokens.chain_ids
-        by_pair = {(pair["name_1"], pair["name_2"]): pair for pair in pairs}
-        matrices.append(
-            [
-                [
-                    (
-                        0.0
-                        if chain_i == chain_j
-                        else _directional(by_pair, chain_i, chain_j)
-                    )
-                    for chain_j in chain_ids
-                ]
-                for chain_i in chain_ids
-            ]
-        )
+    Returns
+    -------
+    tuple
+        ``(values, matrix)``, the columns of the model and its chain matrix.
+    """
+    values = {}
+    for pair in pairs:
+        name_1, name_2 = pair["name_1"], pair["name_2"]
+        columns = ["ipSAE2"] + (["iPAE", "n0", "d0", "n_contact"] if details else [])
+        for column in columns:
+            # A direction without any valid alignment frame is missing,
+            # which is not the same as a zero score.
+            values[f"{column}_{name_1}_{name_2}"] = _or_nan(pair[f"{column}_12"])
+            values[f"{column}_{name_2}_{name_1}"] = _or_nan(pair[f"{column}_21"])
+    scores = [pair["ipSAE2"] for pair in pairs if pair["ipSAE2"] is not None]
+    values["ipSAE2"] = max(scores) if scores else np.nan
 
-    scores_df = pd.DataFrame(rows, index=data.df.index)
-    # New columns are added at once: `details=True` adds a lot of them, and
-    # inserting them one by one fragments the dataframe.
-    existing = [column for column in scores_df.columns if column in data.df.columns]
-    for column in existing:
-        data.df[column] = scores_df[column].to_numpy()
-    added = [column for column in scores_df.columns if column not in existing]
-    if added:
-        data.df = pd.concat([data.df, scores_df[added]], axis=1)
-    _set_matrix_column(data.df, "ipSAE2_matrix", matrices)
+    chain_ids = tokens.chain_ids
+    by_pair = {(pair["name_1"], pair["name_2"]): pair for pair in pairs}
+    matrix = [
+        [
+            0.0 if chain_i == chain_j else _directional(by_pair, chain_i, chain_j)
+            for chain_j in chain_ids
+        ]
+        for chain_i in chain_ids
+    ]
+    return values, matrix
 
 
 def _contacts(direction, contact_units):

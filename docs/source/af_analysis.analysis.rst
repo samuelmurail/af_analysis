@@ -4,6 +4,14 @@ af\_analysis.analysis package
 .. automodule:: af_analysis.analysis
 
 
+af\_analysis.analysis.pipeline module
+----------------------------------------
+
+.. automodule:: af_analysis.analysis.pipeline
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
 af\_analysis.analysis.selection module
 ----------------------------------------
 

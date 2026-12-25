@@ -132,6 +132,33 @@ def test_load_and_merge(loaded_client):
     assert res.get_json()["rows"] == 10
 
 
+def test_load_warns_when_the_results_hold_no_pae(client):
+    """Loading results without PAE answers a warning for the banner."""
+    res = client.post(
+        "/api/load",
+        json={"directory": os.path.join(TEST_FILE_PATH, "chai1_prot_dna_ligand")},
+    )
+    assert res.status_code == 200
+    warning = res.get_json()["warning"]
+    assert "No PAE file" in warning
+    # The reason names what that program writes.
+    assert "Chai-1" in warning
+
+    # A dataset with a PAE for every model is not flagged.
+    res = client.post("/api/load", json={"directory": AF3_DIR, "format": "AF3_local"})
+    assert res.get_json()["warning"] is None
+
+
+def test_pae_warning_counts_the_models_without_pae():
+    """Some models with a PAE and some without: the warning says how many."""
+    my_data = af_analysis.Data(AF3_DIR, format="AF3_local", verbose=False)
+    assert flask_app._pae_warning(my_data) is None
+
+    my_data.df.loc[my_data.df.index[:2], "data_file"] = None
+    warning = flask_app._pae_warning(my_data)
+    assert warning.startswith("2 of the 5 models have no PAE file")
+
+
 def test_load_csv(client, tmp_path):
     my_data = af_analysis.Data(AF3_DIR, format="AF3_local", verbose=False)
     csv_path = tmp_path / "data.csv"
@@ -248,11 +275,90 @@ def test_compute_other_scores(loaded_client, score, column):
     assert column in res.get_json()["columns_added"]
 
 
-def test_compute_failure_is_reported(loaded_client):
+def test_compute_several_scores_in_one_request(loaded_client):
+    """The dialog sends every checked score at once, read once per model."""
+    from af_analysis.analysis import pae as pae_module
+
+    reads = []
+    original = pae_module.get_pae
+    pae_module.get_pae = lambda path: (reads.append(path), original(path))[1]
+    try:
+        res = loaded_client.post(
+            "/api/compute",
+            json={
+                "scores": ["pdockq", "LIS_LIA", "iptm_d0", "ipSAE2"],
+                "params": {
+                    "LIS_LIA": {"pae_cutoff": 12, "dist_cutoff": 8},
+                    "iptm_d0": {"pae_cutoff": 10},
+                    "ipSAE2": {"pae_cutoff": 10},
+                },
+            },
+        )
+    finally:
+        pae_module.get_pae = original
+
+    assert res.status_code == 200, res.get_json()
+    added = set(res.get_json()["columns_added"])
+    assert {
+        "pdockq",
+        "LIS",
+        "cLIS",
+        "ipTM_d0_matrix",
+        "ipSAE_matrix",
+        "ipSAE2",
+    } <= added
+    # The PAE of each model is read once, not once per score.
+    assert len(reads) == len(flask_app.STATE.af_data.df)
+
+
+def test_compute_rejects_an_unknown_score_of_a_batch(loaded_client):
+    res = loaded_client.post("/api/compute", json={"scores": ["pdockq", "nope"]})
+    assert res.status_code == 400
+    assert "nope" in res.get_json()["error"]
+
+
+def test_compute_plan_only_passes_the_cutoffs_of_each_step():
+    """Each step gets the cutoffs it takes, and no other."""
+    steps, params = flask_app._compute_plan(
+        ["LIS_LIA", "iptm_d0"],
+        {"LIS_LIA": {"pae_cutoff": 11, "dist_cutoff": 7}, "iptm_d0": {"pae_cutoff": 9}},
+    )
+    assert steps == ["LIS", "cLIS", "ipTM_d0", "ipSAE"]
+    assert params == {
+        "LIS": {"pae_cutoff": 11.0},
+        "cLIS": {"pae_cutoff": 11.0, "dist_cutoff": 7.0},
+        "ipSAE": {"pae_cutoff": 9.0},
+    }
+
+
+def test_compute_without_pae_skips_and_explains(loaded_client):
+    """Without PAE, the scores that need it are reported, the others run."""
     flask_app.STATE.af_data.df = flask_app.STATE.af_data.df.drop(columns=["data_file"])
+
+    res = loaded_client.post(
+        "/api/compute", json={"scores": ["pdockq", "pdockq2", "ipSAE2"]}
+    )
+    assert res.status_code == 200, res.get_json()
+    payload = res.get_json()
+
+    # The score that only needs the structure is computed.
+    assert "pdockq" in payload["columns_added"]
+    assert set(payload["skipped"]) == {"pdockq2", "ipSAE2"}
+    assert "PAE" in payload["skipped"]["pdockq2"]
+
+
+def test_compute_failure_is_reported(loaded_client, monkeypatch):
+    """An unexpected error still answers 500, with the traceback."""
+    from af_analysis import analysis as ana
+
+    def boom(*args, **kwargs):
+        raise RuntimeError("boom")
+
+    monkeypatch.setattr(ana, "compute", boom)
     res = loaded_client.post("/api/compute", json={"score": "pdockq2"})
     assert res.status_code == 500
     assert res.get_json()["error"] == "Computation failed"
+    assert "boom" in res.get_json()["details"]
 
 
 def test_cluster_and_superpose(loaded_client, tmp_path):
@@ -553,10 +659,10 @@ def test_tqdm_stream_pushes_progress():
 
 def test_stream_progress_patches_every_module():
     """Each af_analysis module binds its own tqdm: all of them are patched."""
-    from af_analysis.analysis import iptm, ipsae2
+    from af_analysis.analysis import dockq, pipeline
     from af_analysis import data as af_data
 
-    modules = [iptm, ipsae2, af_data]
+    modules = [pipeline, dockq, af_data]
     originals = [module.tqdm for module in modules]
     with flask_app._stream_progress():
         assert all(module.tqdm is flask_app._TqdmStream for module in modules)

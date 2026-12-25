@@ -38,6 +38,14 @@
       </div>
     </nav>
 
+    <!-- Shown after loading a dataset that misses something, the PAE for instance. -->
+    <div class="alert alert-warning alert-dismissible m-0 rounded-0 py-2 px-3 small"
+         id="dataset-warning" role="alert" style="display:none;">
+      <i class="bi bi-exclamation-triangle"></i>
+      <span id="dataset-warning-message"></span>
+      <button type="button" class="btn-close btn-sm py-2" id="dataset-warning-close" aria-label="Close"></button>
+    </div>
+
     <!-- ═══ Workspace ═══ -->
     <div class="workspace" id="layout">
 

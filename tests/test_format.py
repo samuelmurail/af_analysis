@@ -397,6 +397,34 @@ def test_chai1():
     )
 
 
+def test_chai1_local_pae(tmp_path):
+    """A local chai-lab run that wrote its PAE: the file is picked up."""
+    import shutil
+
+    data_path = os.path.join(TEST_FILE_PATH, "chai1_prot_dna_ligand")
+    run_dir = tmp_path / "chai1_run"
+    run_dir.mkdir()
+    # msa_depth.pdf is what marks a local chai-lab run.
+    for name in ["pred.model_idx_0.cif", "scores.model_idx_0.npz", "msa_depth.pdf"]:
+        shutil.copy(os.path.join(data_path, name), run_dir / name)
+
+    # Without a PAE file, there is nothing to read.
+    assert "data_file" not in af_analysis.Data(str(run_dir), verbose=False).df.columns
+
+    # chai-lab names it pae.model_idx_<n>.npy or pae.model_idx_<n>.rank_<r>.npy.
+    tokens = 657
+    pae = np.zeros((tokens, tokens), dtype=np.float32)
+    np.save(run_dir / "pae.model_idx_0.rank_0.npy", pae)
+
+    my_data = af_analysis.Data(str(run_dir), verbose=False)
+    assert my_data.format == "chai1"
+    assert my_data.df["data_file"].iloc[0].endswith("pae.model_idx_0.rank_0.npy")
+
+    # A PAE score now runs instead of being skipped.
+    assert analysis.compute(my_data, "ipSAE", on_error="skip") == {}
+    assert "ipSAE_A_B" in my_data.df.columns
+
+
 def test_chai1_webserver():
     data_path = os.path.join(TEST_FILE_PATH, "chai1_webserver_prot_dna_ligand")
 

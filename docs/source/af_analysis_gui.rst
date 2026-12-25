@@ -77,6 +77,11 @@ Typical Workflow
 
       A loaded dataset with a selected model displayed in the viewer and plot panel.
 
+   A warning banner appears under the toolbar when the loaded results have no
+   PAE file: the PAE plot and the scores computed from it are unavailable, and
+   the banner says what the program writes when its PAE output is on. Close it
+   with its cross; the next dataset that has a PAE clears it.
+
 4. To compare models, ``Ctrl``/``Cmd``\ +click rows to add or remove them from the selection, or ``Shift``\ +click to select a range. The structures and the pLDDT curves of the selected models are overlaid.
 
 5. Compute additional metrics when the current dataset does not yet contain ``pdockq``, ``pdockq2``, ``LIS``, ``LIA``, ``ipTM_d0``, ``ipSAE``, ``ipSAE2`` or pLDDT values.
@@ -87,6 +92,13 @@ Typical Workflow
       :align: center
 
       The score computation dialog for adding derived metrics to the loaded dataset.
+
+   All the checked scores are computed in a single pass over the models: the
+   PAE matrix and the structure of a model are read once, whatever the number
+   of scores, which is about twice as fast as computing them one after the
+   other. A score the dataset does not allow is left out, with the reason
+   why: results without a PAE file, such as Boltz runs without
+   ``--write_full_pae``, still get the scores read from the structure alone.
 
 6. Run clustering to generate MDS coordinates, cluster labels, dendrogram data, and superposed multi-model views.
 

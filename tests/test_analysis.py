@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # coding: utf-8
 
+import glob
 import os
 import json
 import shutil
@@ -267,17 +268,8 @@ def test_af3_webserver():
     )
 
     analysis.mpdockq(my_data)
-    expected_mpdockq = [0.262, 0.262, 0.262, 0.262, 0.262]
-
-    # print([round(i, 6) for i in my_data.df["mpdockq"]])
-    precision = 0.001
-    assert np.all(
-        [
-            my_data.df.iloc[i]["mpdockq"]
-            == pytest.approx(expected_mpdockq[i], precision)
-            for i in range(len(my_data.df))
-        ]
-    )
+    # Only one protein chain: mpDockQ scores protein-protein interfaces.
+    assert my_data.df["mpdockq"].isna().all()
 
     analysis.pdockq2(my_data)
     # print([round(i, 4) for i in my_data.df["pdockq2_A"]])
@@ -542,17 +534,8 @@ def test_af3_boltz1():
     )
 
     analysis.mpdockq(my_data)
-    expected_mpdockq = [0.262, 0.262]
-
-    # print([round(i, 6) for i in my_data.df["mpdockq"]])
-    precision = 0.001
-    assert np.all(
-        [
-            my_data.df.iloc[i]["mpdockq"]
-            == pytest.approx(expected_mpdockq[i], precision)
-            for i in range(len(my_data.df))
-        ]
-    )
+    # Only one protein chain: mpDockQ scores protein-protein interfaces.
+    assert my_data.df["mpdockq"].isna().all()
 
     analysis.pdockq2(my_data)
     # print([round(i, 6) for i in my_data.df["pdockq2_A"]])
@@ -1192,6 +1175,19 @@ def test_get_pae_formats(tmp_path):
     assert analysis.get_pae(None) is None
 
 
+def test_get_pae_without_orjson(monkeypatch):
+    """The PAE is the same with and without the optional orjson parser."""
+    from af_analysis.analysis import pae as pae_module
+
+    data_path = os.path.join(TEST_FILE_PATH, "fold_test_protein_arn_atp_mn")
+    my_data = af_analysis.Data(data_path, verbose=False)
+    data_file = my_data.df["data_file"].iloc[0]
+
+    fast = analysis.get_pae(data_file)
+    monkeypatch.setattr(pae_module, "orjson", None)
+    assert np.array_equal(analysis.get_pae(data_file), fast)
+
+
 @pytest.mark.parametrize("last", [[[5.0, 6.0], [7.0, 8.0]], None])
 def test_set_matrix_column_twice(last):
     """Matrix columns can be recomputed, including with missing matrices."""
@@ -1313,3 +1309,269 @@ def test_ipSAE2_protein_d0():
     # Short chains are clipped to the minimum.
     assert protein_d0(10) == pytest.approx(2.0)
     assert protein_d0(10, min_d0=1.0) == pytest.approx(1.0)
+
+
+def _write_trimer(path, plddt=92.0, shift=7.0):
+    """Write a three chain model: chain A of a dimer is copied as chain C.
+
+    The copy is shifted so that the three chains touch each other, which
+    gives three interfaces. Not a meaningful structure, only a complex with
+    more interfaces than the two chain test inputs.
+    """
+    dimer = sorted(
+        glob.glob(
+            os.path.join(
+                TEST_FILE_PATH, "beta_amyloid_dimer_cf_1.5.5", "*rank_001*.pdb"
+            )
+        )
+    )[0]
+    atoms = [line for line in open(dimer) if line.startswith("ATOM")]
+    with open(path, "w") as out:
+        for line in atoms:
+            out.write(line[:60] + f"{plddt:6.2f}" + line[66:])
+        out.write("TER\n")
+        for line in atoms:
+            if line[21] != "A":
+                continue
+            x = float(line[30:38]) + shift
+            y = float(line[38:46]) + shift
+            out.write(
+                line[:21] + "C" + line[22:30] + f"{x:8.3f}{y:8.3f}"
+                f"{line[46:60]}{plddt:6.2f}{line[66:]}"
+            )
+        out.write("TER\nEND\n")
+    return path
+
+
+def _reference_mpdockq(path, cutoff=8.0):
+    """mpDockQ as computed by the MoLPC reference implementation.
+
+    Transcription of ``score_complex()`` of
+    https://gitlab.com/patrickbryant1/molpc (``src/complex_assembly``),
+    followed by the sigmoid of the paper.
+    """
+    import pdb_cpp
+
+    coor = pdb_cpp.Coor(path).select_atoms(analysis.TOKEN_SEL_MPDOCKQ)
+    model = coor.models[0]
+    chain = np.asarray(model.chain_str)
+    xyz = np.asarray(model.xyz)
+    plddt = np.asarray(model.beta)
+    chains = list(dict.fromkeys(chain.tolist()))
+
+    per_chain, n_contacts = [], 0
+    for chain_1 in chains:
+        total, n_interfaces = 0.0, 0
+        for chain_2 in chains:
+            if chain_1 == chain_2:
+                continue
+            mask_1, mask_2 = chain == chain_1, chain == chain_2
+            dist = np.linalg.norm(
+                xyz[mask_1][:, None, :] - xyz[mask_2][None, :, :], axis=-1
+            )
+            contacts = np.argwhere(dist < cutoff)
+            if len(contacts):
+                n_interfaces += 1
+                total += np.concatenate(
+                    [
+                        plddt[mask_1][contacts[:, 0]],
+                        plddt[mask_2][contacts[:, 1]],
+                    ]
+                ).mean()
+                n_contacts += len(contacts)
+        if n_interfaces:
+            per_chain.append(total / n_interfaces)
+
+    x = np.average(per_chain) * np.log10(n_contacts + 0.001)
+    return 0.728 / (1 + np.exp(-0.098 * (x - 309.375))) + 0.262
+
+
+@pytest.mark.parametrize("plddt", [40.0, 92.0])
+def test_mpdockq_matches_reference_implementation(tmp_path, plddt):
+    """mpDockQ of a three chain model, against the MoLPC implementation."""
+    import pdb_cpp
+
+    path = _write_trimer(str(tmp_path / "trimer.pdb"), plddt=plddt)
+    score = analysis.compute_mpdockQ(pdb_cpp.Coor(path))
+    assert len(score) == 1
+    assert score[0] == pytest.approx(_reference_mpdockq(path), abs=1e-9)
+
+
+def test_mpdockq_uses_every_interface(tmp_path):
+    """All the interfaces are scored, not only one chain against the rest."""
+    import pdb_cpp
+
+    path = _write_trimer(str(tmp_path / "trimer.pdb"), plddt=92.0)
+    coor = pdb_cpp.Coor(path)
+    trimer = analysis.compute_mpdockQ(coor)[0]
+
+    # The pdockq way: the smallest chain against all the others merged,
+    # which leaves one of the three interfaces out and counts the contacts
+    # of the remaining one only once.
+    single = analysis.compute_pdockQ(
+        coor, cutoff=8.0, L=0.728, x0=309.375, k=0.098, b=0.262
+    )[0]
+    assert trimer > single
+
+    # Dropping a chain removes its interfaces, so the score decreases.
+    dimer_path = str(tmp_path / "dimer.pdb")
+    with open(dimer_path, "w") as out:
+        for line in open(path):
+            if not line.startswith("ATOM") or line[21] != "C":
+                out.write(line)
+    assert analysis.compute_mpdockQ(pdb_cpp.Coor(dimer_path))[0] < trimer
+
+
+def test_mpdockq_without_protein_interface():
+    """A model with a single protein chain has no mpDockQ."""
+    data_path = os.path.join(TEST_FILE_PATH, "fold_2024_07_01_12_14_prot_dna_zn")
+    my_data = af_analysis.Data(data_path, verbose=False)
+
+    analysis.mpdockq(my_data)
+
+    # Protein-DNA contacts are not interfaces for mpDockQ.
+    assert my_data.df["mpdockq"].isna().all()
+
+
+def _equal_values(left, right):
+    """Compare two dataframe values, matrices and NaN included."""
+    if left is None or right is None:
+        return left is None and right is None
+    try:
+        return np.allclose(
+            np.asarray(left, dtype=float),
+            np.asarray(right, dtype=float),
+            equal_nan=True,
+        )
+    except (TypeError, ValueError):
+        return left == right
+
+
+def test_compute_single_pass_matches_one_score_at_a_time():
+    """`compute` gives the same columns as calling each score in turn."""
+    data_path = os.path.join(TEST_FILE_PATH, "beta_amyloid_dimer_cf_1.5.5")
+    scores = [
+        "pdockq",
+        "mpdockq",
+        "pdockq2",
+        "LIS",
+        "cLIS",
+        "ipTM_d0",
+        "ipSAE",
+        "ipTM_d0_interface",
+        "ipSAE2",
+        "iplddt",
+        "chain_plddt",
+        "inter_chain_pae",
+        "PAE_matrix",
+    ]
+
+    one_by_one = af_analysis.Data(data_path, verbose=False)
+    for score in scores:
+        analysis.compute(one_by_one, score)
+
+    single_pass = af_analysis.Data(data_path, verbose=False)
+    analysis.compute(single_pass, scores)
+
+    assert set(one_by_one.df.columns) == set(single_pass.df.columns)
+    for column in one_by_one.df.columns:
+        for left, right in zip(one_by_one.df[column], single_pass.df[column]):
+            assert _equal_values(left, right), column
+
+
+def test_compute_reads_each_file_once(monkeypatch):
+    """Three PAE scores read the PAE matrix once per model, not three times."""
+    data_path = os.path.join(TEST_FILE_PATH, "beta_amyloid_dimer_cf_1.5.5")
+    my_data = af_analysis.Data(data_path, verbose=False)
+
+    from af_analysis.analysis import pae as pae_module
+
+    reads = []
+    original = pae_module.get_pae
+    monkeypatch.setattr(
+        pae_module, "get_pae", lambda path: (reads.append(path), original(path))[1]
+    )
+
+    analysis.compute(my_data, ["LIS", "ipSAE", "ipTM_d0"])
+
+    assert len(reads) == len(my_data.df)
+
+
+def test_compute_rejects_unknown_score_and_parameters():
+    data_path = os.path.join(TEST_FILE_PATH, "beta_amyloid_dimer_cf_1.5.5")
+    my_data = af_analysis.Data(data_path, verbose=False)
+
+    with pytest.raises(ValueError, match="Unknown score"):
+        analysis.compute(my_data, "not_a_score")
+
+    with pytest.raises(ValueError, match="not computed"):
+        analysis.compute(my_data, "pdockq", ipSAE={"pae_cutoff": 8.0})
+
+
+def test_compute_passes_the_parameters_of_each_score():
+    """Parameters given per score reach the right score."""
+    data_path = os.path.join(TEST_FILE_PATH, "beta_amyloid_dimer_cf_1.5.5")
+
+    default = af_analysis.Data(data_path, verbose=False)
+    analysis.compute(default, "ipSAE")
+
+    strict = af_analysis.Data(data_path, verbose=False)
+    analysis.compute(strict, ["ipSAE", "pdockq"], ipSAE={"pae_cutoff": 5.0})
+
+    assert "pdockq" in strict.df.columns
+    assert not np.allclose(
+        default.df["ipSAE_A_B"].to_numpy(dtype=float),
+        strict.df["ipSAE_A_B"].to_numpy(dtype=float),
+    )
+
+
+def test_compute_skips_the_scores_without_pae_and_says_why():
+    """Boltz-2 results without PAE: the structure scores are still computed."""
+    data_path = os.path.join(TEST_FILE_PATH, "boltz2_results_prot_dna_ligand")
+    my_data = af_analysis.Data(data_path, verbose=False)
+    assert "data_file" not in my_data.df.columns
+
+    scores = ["pdockq", "pdockq2", "ipSAE", "ipSAE2", "iplddt"]
+
+    with pytest.raises(ValueError, match="data_file"):
+        analysis.compute(my_data, scores)
+
+    skipped = analysis.compute(my_data, scores, on_error="skip")
+
+    assert set(skipped) == {"pdockq2", "ipSAE", "ipSAE2"}
+    assert all("PAE matrix" in reason for reason in skipped.values())
+    # The reason names what the program writes, when that is known.
+    assert all("--write_full_pae" in reason for reason in skipped.values())
+    # The scores that only need the structure are computed.
+    assert "pdockq" in my_data.df.columns
+    assert my_data.df["pdockq"].notna().all()
+    assert any(column.startswith("iplddt_") for column in my_data.df.columns)
+    assert not any(column.startswith("ipSAE") for column in my_data.df.columns)
+
+
+def test_compute_skips_a_score_that_fails_and_keeps_the_others(monkeypatch):
+    """A failing score is dropped with its reason, the others are written."""
+    data_path = os.path.join(TEST_FILE_PATH, "beta_amyloid_dimer_cf_1.5.5")
+    my_data = af_analysis.Data(data_path, verbose=False)
+
+    from af_analysis.analysis import pipeline
+
+    def boom(model, **params):
+        raise RuntimeError("no luck")
+
+    monkeypatch.setattr(pipeline.STEPS["ipSAE"], "run", boom)
+
+    skipped = analysis.compute(my_data, ["pdockq", "ipSAE"], on_error="skip")
+
+    assert list(skipped) == ["ipSAE"]
+    assert "no luck" in skipped["ipSAE"]
+    assert "pdockq" in my_data.df.columns
+    assert not any(column.startswith("ipSAE") for column in my_data.df.columns)
+
+
+def test_compute_rejects_an_unknown_on_error():
+    data_path = os.path.join(TEST_FILE_PATH, "beta_amyloid_dimer_cf_1.5.5")
+    my_data = af_analysis.Data(data_path, verbose=False)
+
+    with pytest.raises(ValueError, match="on_error"):
+        analysis.compute(my_data, "pdockq", on_error="ignore")

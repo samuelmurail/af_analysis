@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # coding: utf-8
 
+import glob
 import os
 import logging
 from tqdm.auto import tqdm
@@ -50,6 +51,16 @@ def read_dir(directory):
                 )
                 for key in npz_dict.keys():
                     info_dict[key] = npz_dict[key][0]
+                # chai-lab writes the PAE only when asked to, as
+                # pae.model_idx_<n>.npy or pae.model_idx_<n>.rank_<r>.npy.
+                pae_files = sorted(
+                    glob.glob(os.path.join(pred_dir, f"pae.model_idx_{model}.npy"))
+                    + glob.glob(
+                        os.path.join(pred_dir, f"pae.model_idx_{model}.rank_*.npy")
+                    )
+                )
+                if pae_files:
+                    info_dict["data_file"] = pae_files[0]
 
             elif os.path.isfile(os.path.join(pred_dir, f"scores.rank_{model}.json")):
                 with open(

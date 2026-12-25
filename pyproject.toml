@@ -52,6 +52,10 @@ gui = [
     "plotly>=5.0",
     "flask>=2.3",
 ]
+# Faster json parsing of the PAE files; af_analysis works without it.
+speed = [
+    "orjson>=3",
+]
 
 [project.urls]
 Homepage = "https://github.com/samuelmurail/af_analysis"

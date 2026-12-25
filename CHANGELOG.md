@@ -14,6 +14,15 @@ All notable changes to this project are documented in this file.
   giving a `pdb_cpp` selection, for instance
   `selections={"CDRs": "chain B and resid 23:35 50:58"}`. Scores were checked
   against the reference implementation (v0.1.13) on all the test datasets.
+- `analysis.compute(data, scores)` computes several scores in a single pass
+  over the models, reading the PAE matrix and the structure of each model
+  once instead of once per score: about 2.7x faster than calling the score
+  functions one after the other on AlphaFold3 results. Every score function
+  of the package now calls it, so their columns and behaviour are unchanged.
+  The GUI uses it too: the Compute dialog sends every checked score in one
+  request, instead of one request per score.
+- Optional `orjson` dependency (`pip install "af-analysis[speed]"`), used to
+  read the PAE json files about twice as fast when it is installed.
 - GUI: the Compute dialog runs every score of the `analysis` package, and not
   only `pdockq2`, `LIS`/`LIA` and `ipSAE`: `pdockq`, `mpdockq`, `ipSAE2`,
   `ipTM_d0_interface`, `iplddt`, `chain_plddt` and `PAE_matrix` were added.
@@ -43,6 +52,36 @@ All notable changes to this project are documented in this file.
   `affinity_pred_value`, `affinity_probability_binary` (and their per-model
   variants) columns. `format="boltz2"` and `format="boltz"` are accepted as
   aliases of `format="boltz1"`, which already read the common Boltz layout.
+
+### Fixed
+
+- GUI: loading results whose models have no PAE file now shows a warning
+  banner under the toolbar, naming what is unavailable (the PAE plot and the
+  scores computed from it) and, for Boltz and Chai-1, what the program writes
+  when its PAE output is on. A dataset with a PAE for only part of its models
+  says how many are missing.
+- GUI: computing scores on results without a PAE file, such as Boltz runs
+  without `--write_full_pae`, failed with "Computation failed" and added
+  nothing. The scores that need the PAE are now left out, with the reason
+  why, and the scores read from the structure alone are computed.
+  `analysis.compute(..., on_error="skip")` does the same from Python. The
+  reason names what the program writes, for the formats where the PAE is
+  optional (Boltz, Chai-1).
+- A local Chai-1 run that wrote its PAE (`pae.model_idx_<n>.npy` or
+  `pae.model_idx_<n>.rank_<r>.npy`) is now read: only the web server layout
+  (`pae.rank_<n>.npy`) was picked up, so the PAE scores were unavailable on
+  local runs.
+- `mpdockq()` now scores every interface of the complex, as
+  [mpDockQ](https://doi.org/10.1038/s41467-022-33729-4) is defined. It used
+  the pDockQ score of a single interface (the smallest chain against all the
+  others merged together) with the mpDockQ sigmoid, which ignored the other
+  interfaces and counted the contacts of the remaining one only once, so
+  multimers were systematically under-scored. The contacts are now summed
+  over every ordered pair of protein chains and the interface pLDDT is
+  averaged per chain, as in the reference implementation; the result matches
+  it exactly. Nucleic acids are no longer counted as interfaces, so a model
+  without any protein-protein interface gets `NaN` instead of a score, and a
+  dimer, for which mpDockQ was not fitted, logs a warning.
 
 ### Changed
 
