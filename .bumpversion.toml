@@ -1,5 +1,5 @@
 [tool.bumpversion]
-current_version = "0.2.1"
+current_version = "0.3.0"
 parse = "(?P<major>\\d+)\\.(?P<minor>\\d+)\\.(?P<patch>\\d+)"
 serialize = ["{major}.{minor}.{patch}"]
 search = "{current_version}"
@@ -26,7 +26,7 @@ filename = "pyproject.toml"
 filename = "src/af_analysis/__init__.py"
 
 [[tool.bumpversion.files]]
-filename = "src/af_analysis/analysis.py"
+filename = "src/af_analysis/analysis/__init__.py"
 
 [[tool.bumpversion.files]]
 filename = "src/af_analysis/clustering.py"

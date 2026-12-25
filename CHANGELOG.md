@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-25
+
 ### Added
 
 - `analysis.ipSAE2()` computes the [ipSAE2](https://github.com/DunbrackLab/IPSAE2)
